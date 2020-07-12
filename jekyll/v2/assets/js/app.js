@@ -14,9 +14,9 @@
     $("#search-form").on("submit", function (event) {
       window.open(
           "http://google.com/?site=kig.re&q=" +
-          $("#search-query")[0].value +
+          ("#search-query" |> $)[0].value +
           "&gws_rd=ssl#q=" +
-          $("#search-query")[0].value +
+          ("#search-query" |> $)[0].value +
           "+site:kig.re",
           "_blank",
           "width=700,height=1200,toolbar=1,resizable=1"
@@ -76,7 +76,7 @@
         }, 200);
       }
 
-      if (ga != undefined) {
+      if (ga !== undefined) {
         ga('send', {
           hitType: 'event',
           eventCategory: 'self-test',

@@ -8,7 +8,6 @@
 :page-post_image: /assets/images/posts/misc/wanelo.png
 :page-tags: ["coding"]
 :page-title: "The Big Switch How We Rebuilt Wanelo From Scratch And Lived To Tell About It"
-
 :showtitle:
 :icons: fontm
 

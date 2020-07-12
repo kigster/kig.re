@@ -6,10 +6,11 @@
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/cpp/c-cpp.jpg
-:page-tags: ["c/c++", "build-systems", "coding", "learning"]
+:page-tags: ["c++", "build-systems", "coding", "learning"]
 :page-title: "C++ Newbie Tour: Getting Started with C++ on Mac OSX"
-
+:page-toc: 
 :showtitle:
+:icons: fontm
 
 In this post we'll explore some of the things that beginner C++ programmers (but not general beginner programmers) might find useful in getting quickly up to speed. We will look at which compilers support newer C++ standards c++11 and c++14 and the difference between linker and compiler, as well as dynamic vs static library. Finally, we'll offer a C++ project template you can use in your own projects.
 
@@ -25,11 +26,82 @@ For the record, you absolutely *can* build an Arduino library or a sketch using 
 
 So with this I kick off an official "c++ Newbie Tour" set of blog posts, with which I hope to share some of the important things I've been learning as I am going through this process, and in particular figure out something that those of us who've been using Rails for too many goddamn years :) are used to having nicely laid out projects, with clearly named folders for where things should go, and a magical dependency loader.
 
-=== Getting Started with C++ on a Mac OSX
+First things first. Have you ever used a proper IDE?
 
-While I am on a Mac with Mac OS-X Sierra, and Xcode Developer tools, I much prefer to use JetBrains IDEs for programming in almost any language. I tend to resort to Atom for when I want to peek at a project, and open it quickly, but for actual development I am a big IDE fan. Using RubyMine I can out-code (in ruby) and out-refactor almost any VI user out there :) Feel free to challenge me!
+=== What's an IDE?
 
-So the components I will be using in my C++ learning quest are:
+An IDE (Integrated Graphical Environment) — is a software that is effectively a Code Editor, that typically includes many additional features that assist in things like — refactoring, writing and running unit tests, navigating to the function/method/class definition with a single click, looking up documentation for whatever is under the cursor, automatically reformatting the code, debugging step by step, and finally — compiling and packaging the software for release. 
+
+This is a lot of stuff! When people tell me they professionally code using a basic text editor, such as Sublime, I get a bit suspicious because it tells me the person is either OK with a lot of tedious manual labor (which IDEs can save you from),  or they simply don't know what's out there. If this revelation happens during an interview, you can pack up and go home. Am I being judgy? Indubitably. Am I wrong to be judgy while interviewing a candidate? No, because judging is what the job interview is all about. 
+
+This is why this section is important. It's important to get started right.
+
+While I am on a Mac with the latest Mac OS-X and the required for any development  https://developer.apple.com/xcode/[Xcode Developer tools], I much prefer to use https://www.jetbrains.com/products.html#type=ide[JetBrains IDEs] for programming in almost any language. 
+
+I lean on the more light-weight https://code.visualstudio.com/[Microsoft's Visual Studio Code] for when I want to peek at a project. But for heavy duty development (read: large codebases) I generally prefer a JetBrains IDE. For example, When coding in Ruby, using https://www.jetbrains.com/ruby/[RubyMine] I can generally out-code and out-refactor almost any VI user out there :) Feel free to challenge me!
+
+Some additional IDEs based on the Operating System:
+
+Windows:: If you are on Windows, you #1 IDE is likely to be https://visualstudio.microsoft.com/vs/mac/[Microsoft Visual Studio], often referred to as `mscode`, not to be confused with the Visual Studio Code mentioned above, which is referred to as `vscode`.
+
+Mac:: On a Mac, your default IDE is always:
+* https://developer.apple.com/xcode/ide/[XCode], and is a required install before any development may happen. 
+  {% lightbox_image {
+    "clear": "none",
+    "asciidoc": true,
+    "url": "posts/cpp/xcode-cpp.png",
+    "title": "XCode"
+} %}
+
+Cross-Platform:: Here you always have:
+
+  * https://bit.ly/eclipse-cpp[+++ Eclipse for C/C++ Developers +++]
+    {% lightbox_image {
+    "clear": "before",
+    "asciidoc": true,
+    "url": "posts/cpp/eclipse-cpp.png",
+    "title": "Eclipse for C, C++ Developers"
+    } %}
+
+  * https://www.jetbrains.com/products.html#type=ide[JetBrains IDEs] such as https://www.jetbrains.com/clion/[CLion].
+    {% lightbox_image {
+    "clear": "before",
+    "asciidoc": true,
+    "url": "posts/cpp/clion-cpp.png",
+    "title": "CLion, JetBrains"
+    } %}
+
+  * https://code.visualstudio.com/[Microsoft's Visual Studio Code] (Mac / Windows / Linux)
+    {% lightbox_image {
+    "clear": "before",
+    "asciidoc": true,
+    "url": "posts/cpp/vscode-cpp.png",
+    "title": "Visual Studio Code"
+    } %}
+
+  * https://visualstudio.microsoft.com/vs/mac[Microsoft Visual Studio] (Mac / Windows). 
+    {% lightbox_image {
+    "clear": "before",
+    "asciidoc": true,
+    "url": "posts/cpp/mscode-cpp.gif",
+    "title": "MS Visual Studio"
+    } %}
+  
+  * https://www.vim.org/[Vim] — terminal or GUI, generally an editor, but a myriad of plugins turn it in a powerful IDE.
+    {% lightbox_image {
+    "clear": "before",
+    "asciidoc": true,
+    "url": "posts/cpp/vim-cpp.gif",
+    "title": "VIM"
+    } %}
+
+  * https://atom.io/[Atom]
+  
+  * https://www.sublimetext.com/[Sublime Text] — also generally a code editor, not an IDE, but plugins help blur the line.
+
+==== What shall we use here?
+
+The components I will be using in my C++ learning quest are:
 
 * https://www.jetbrains.com/clion/[JetBrains CLion IDE] is the IDE I will use for writing C++ code.
 
@@ -39,6 +111,7 @@ So the components I will be using in my C++ learning quest are:
 
 * We'll also use `gcc` compiler, of which I have two versions installed: one comes from http://brew.sh[HomeBrew], and one comes built in by Apple.
 
+* At some point in the future, we may take an additional look at https://bazel.build[Bazel Build System] which is a fantastic open source build system from Google.
 
 ==== A Shortcut To Get Started Quickly
 
@@ -53,7 +126,7 @@ Before we go too far, I would like to bring your attention on the Github Project
 So if you need a good starting point for your projects, head over there, fork it, rename it, and off you go.
 ====
 
-==== Exploring C++ Compilers on a Mac
+=== Exploring C++ Compilers on a Mac
 
 Let's assume you ran `brew install gcc` and it worked. It most likely installed `gcc` into `/usr/local/bin` because other `/usr` folders are not writeable since some version of OS-X.
 
@@ -175,7 +248,7 @@ Compiles the same way, and hey - look at that!
 
 The files are now IDENTICAL sized (but they are not actually binary-identical, I checked).
 
-==== Conclusion
+=== Conclusion
 
 What we learned here is that Apple's built-in `gcc` does not seem to support c++11 and c++14 standards, although it's possible I would need to pass some flags to it to enable it -- not sure.
 
