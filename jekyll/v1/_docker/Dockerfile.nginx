@@ -1,5 +1,0 @@
-FROM nginx:1.11.10
-COPY ./_site /usr/share/nginx/html
-RUN chown -R nginx /usr/share/nginx/html
-RUN rm /usr/share/nginx/html/Dockerfile
-EXPOSE 80
