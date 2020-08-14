@@ -1,0 +1,82 @@
+:page-asciidoc_toc: true
+:page-author_id: 1
+:page-categories: ["politics"]
+:page-comments: true
+:page-excerpt: My analysis and a response to a very angry post by Umair Haque about How Patriarchy Keeps America Toxic.
+:page-layout: post
+:quote: "I love deadlines. I like the whooshing sound they make as they fly by." - Douglas Adamso
+:page-liquid:
+:page-post_image: "/assets/images/posts/politics/aoc-mask.jpeg"
+:page-tags: ["social change", "radicalism", "racism", "sexism", "inquality"]
+:page-subtitle: "Or, How to ignore your own toxic patriartchy while spewing vile on everyone else."
+:page-toc: 
+:page-toclevels: 5
+:page-sectnums:
+:icons: fontm
+
+== Deep Breath. We'll Need It.
+
+[blockquote]
+====
+This post is a response to a bit a raging liberal lunatic known as https://eand.co/@umairh[Umair Haque], who just published a post to his 150K+ followers, titled https://eand.co/@umairh[How Patriarchy Keeps America Toxic, Regressive, and Abusive].
+====
+
+After reading it, I am a bit speechless for a moment. It's just so fricken angry, it's hard to know where to start.
+
+Umar, first of - it seems this comes from a place of a deeply rooted pain, and however it came about - I am really sorry. Truly. I feel your anger, and you could probably obliterate a small building with it.
+
+And yet, while I understand that you are outraged at American men, its clear that much of your anger is so completely misdirected, prejudiced, and is, in the end , pretty hurtful to the very ideas of equality that you preach.
+
+First of all, grouping HALF of US population so that you can unleash your sexist barrage of angry epitaphs, and in the process make yourself feel better - unlikely, is not the answer. American society has both men and women who operate at very aggressive high stakes levels, which are not accessible to the majority of the population because most people aren't like that, and don't have what it takes. I am a man, and I don't have what it takes to be highly disciplined CEO. And that is fine with me, because we don't need a billion of CEOs, will just need a handful.
+
+We may not have equal split of CEOs today, but that's a reflection on the generation that was still fighting for equality (meaning - that present dat average CEO age is likely to be in their 50s or 60s). Millennials of either gender have equal chances of success after co-founding a company and becoming a powerful CEO. What we want is an equal opportunity for all peoples of the USA: that regardless of your gender, color of your skin, or any other birth trait, you are all the same under the law, and all the same when it comes to opportunities.
+However, that's not the same thing as saying "WE NEED 50% of CEOs be WOMEN". No we do not. Just like we don't need one member of a board to be specifically Trans, or White, or Kurd, or with one or zero testicles.
+We want a blind selection of the best fitted candidates at every level of decision making.
+This is not equality: demanding 50/50 split everywhere is absurdity. And I can prove it to you...
+
+=== Why Equality of Outcome is a Terrible Idea
+
+It's much like running a state lottery: which creates equal opportunity - everyone CAN buy a lottery ticket, but not everyone does. Also, not everyone wins, it's random.
+
+But to say that our goal is to achieve an even 50/50 split between men and women as it pertains to any profession or political position, is literally exactly like saying - among all lotery winners there must be exactly half men and half women. Also, there must be exactly 14% of African Americans, 15% of Latinos, etc.
+
+This idea is mathematically absurd. Ask any mathematician or an engineer with half a statistics degree. This logic simply does not work. It's flawed.
+
+Why?
+
+Because you can NOT control an outcome of a process (of becoming a CEO, or a politician) that is often random, unpredictable, and has million of internal and external influences. But you can control and insist on equal opportunity at every level of the game.
+
+==== What can equal opportunity be in practical terms?
+
+ * It could mean that all student exams must be anonymous (graded separately from knowing the identity of the individual).
+
+ * It must mean that nobody is given a shortcut based on a biological, physical, or psychological traits.
+
+* All job interviews must be anonymous (same deal)
+
+==== Why is everyone so offended?
+
+Being "offensive" is not a reason for hiring someone, unless they are also being abusive or inappropriate. Complaining to HR that your boss offended you by saying at a meeting "It's great to see that our group has become more diverse" - is not a firing offense. Maybe it warrants racial bias training, but not a fire. The world has gone mad around us, and it's not good. It's worse than bad.
+
+The world will become a better place to live when we can all joke about these things without everyone getting offended. Look, I too belong to a minority, and I experienced harassment as well when I was at school. But that doesn't mean that anyone saying a joke around me that might make fun of my minority would be necessarily offensive to me. Most likely it won't.
+
+Perhaps, while also developing compassion for one another, we could also grow some thick skin and stop walking around angry and offended all the time. 
+
+It's tiring! And counter-productive.
+
+==== Stop Using Biological Traits as a Target
+
+Is it despicable that an elected official is called *a +f****** b****+* by another (male official) in front of everyone? Absolutely. *It's repulsive, abusive, and highly inappropriate*. And yet, that does not give you a scientific basis to generalize this behavior to all American Men as a group.
+
+Please, everyone, stop using biological traits, which are issued once and stay with you till death, as a target for your anger. It's either sexist or racist, and in any case its inappropriate, and it doesn't help your cause of making the society more civilized.
+
+What's interesting is that your writing came across with the same exact qualities you claim belong to American Men: your tone and words are abusive (to me at least), aggressive, and filled with "toxic musculinity" to the brink of the barrel.
+
+=== Conclusion
+
+Your anger is misdirected. It needs to be directed at people - both men and women, who, like the gouls at the WH, represent everything you speak of. Be more specific and your words may get more meaning.
+And if after all said and done you are still finding yourself filled with this much hate for half of america's population, then I would suggest you compare the horrors of American patriarchy to - what it might be like to be a radical-liberal politically active woman - in Iran or Saudi Arabia.
+
+I bet the issue there will not be that of the toxic masculinity or calling someone *a +f****** b****+* however horrible it is.
+
+*It will be about survival against very, very, obscurely low, odds. And that, is not what I'd call a civilized society.*

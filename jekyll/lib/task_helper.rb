@@ -52,11 +52,11 @@ module TaskHelper
     file_title = title.gsub(/ /, '_').gsub(/[^a-zA-Z0-9\-_]/, '').downcase
     filename   = "_posts/#{Time.now.strftime('%Y-%m-%d')}-#{file_title}.md"
     b          = binding
-    h1 "Generating your new blog post!\n"
-    puts 'Filename: ' + filename.to_s.bold.green
-    puts 'Title:    ' + "'#{title}'".bold.green
+    info "Generating your new blog post!\n"
+    info 'Filename: ' + filename.to_s.bold.green
+    info 'Title:    ' + "'#{title}'".bold.green
     File.open(filename.to_s, 'w') do |f|
-      f.puts(NEW_BLOG_TEMPLATE[].result(b))
+      f.info(NEW_BLOG_TEMPLATE[].result(b))
     end
   end
 

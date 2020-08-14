@@ -50,6 +50,7 @@ const paths = {
     ],
     sourcemaps: [
       '_vendor/js/lightbox.min.map',
+      '_vendor/js/jquery-3.4.1.min.map',
       '_vendor/js/bootstrap.min.js.map',
       '_vendor/css/bootstrap.min.css.map',
     ],
