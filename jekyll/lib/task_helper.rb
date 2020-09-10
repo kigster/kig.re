@@ -12,7 +12,7 @@ require_relative 'logger_colors'
 module TaskHelper
   include UIWidgets
 
-  DEFAULT_NODE_VERSION = "v13.11.0"
+  DEFAULT_NODE_VERSION = "v14.9.0"
 
   logger       = Logger.new(STDOUT)
   logger.level = Logger::INFO
