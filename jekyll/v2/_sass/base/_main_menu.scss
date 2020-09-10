@@ -10,7 +10,8 @@ nav.navbar {
   padding-bottom: 0;
   margin-bottom: 0;
   font-family: $font-menu !important;
-  font-weight: 600;
+  font-size: $font-menu-size !important;
+  font-weight: 400;
 
   .container {
     position: relative;
@@ -36,34 +37,42 @@ nav.navbar {
 
   .post-date-menu {
     font-family: $font-monospace-family;
+    font-size: $font-monospace-size - 0.2rem;
+    letter-spacing: $font-monospace-spacing;
     font-weight: 400;
     position: relative;
     display: inline-block;
-    width: 70px;
+    width: 60px;
     padding: 0;
+    margin-left: -15px;
     border-right: 1px solid #eee;
   }
 
   .post-title {
-    display: $font-menu;
     padding: 0;
     margin: 0 0 0 10px;
-    font-family: $font-menu !important;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-family: $font-menu;
+    font-size: 1.1rem;
+    line-height: 1.4rem;
+    font-weight: 400;
   }
 
   .navbar-nav {
     padding: 8px 8px 0px;
-    font-family: $font-menu !important;
 
     a.dropdown-item {
-      color: #888 !important;
-
+      font-weight: 400;
+      font-family: $font-menu;
+      font-size: $font-menu-size - 0.2rem;
+      color: #888;
+      border-top: 1px solid #eee;
       &:hover {
         background-color: $hover !important;
         color: white !important;
       }
+    }
+    a.dropdown-item:first-child {
+      border-top-width: 0 !important;
     }
 
     @include desktop {
@@ -84,6 +93,28 @@ nav.navbar {
   nav {
     .navbar-nav {
       left: 0;
+
+      a.dropdown-item {
+        font-size: $font-menu-size - 0.2rem !important;
+      }
+
+      .post-date-menu {
+        display: none !important;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        left: 0 !important;
+        width: fit-content !important;
+        min-width: 200px !important;
+        height: fit-content !important;
+        overflow-x: hidden !important;
+        overflow-y: paged-y-controls !important;
+        max-height: 400px !important;
+      }
+      .post-title {
+        font-size: $font-menu-size - 0.3rem !important;
+      }
 
       .nav-link {
         padding-left: 10px !important;

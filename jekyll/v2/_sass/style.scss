@@ -41,13 +41,19 @@ CSS Index
 /* ################
 Banner-Area CSS
 ################ */
+
 .bannner-area {
   .banner {
-    width: 100%;
+    border-radius: 5px;
+    border: 0 solid #503757;
+    width: 100% !important;
+    box-shadow: 5px 5px 15px rgba(40, 9, 0, 0.5);
     height: 440px;
     background-size: cover;
     background-position: center center;
     position: relative;
+    margin-top: 50px !important;
+    padding: 10px;
 
     @include desktop {
       height: 555px;
@@ -341,12 +347,11 @@ Post-content-area
 }
 
 .post-content-area {
-  .post-image img {
+  img#post-image {
+    border-radius: 5px;
+    border-width: 0;
+    box-shadow: 5px 5px 15px rgba(40, 9, 0, 0.5);
     max-width: 100%;
-  }
-
-  #post-image {
-    box-shadow: none !important;
   }
 
   .post-share-icon {
@@ -1128,12 +1133,11 @@ body.paged .main-content-area .blog-list {
   display: block;
   font-size: 20px;
   background: $hover;
-  margin-bottom: 12px;
+  margin: 10px;
   color: #fff;
   text-align: center;
   float: left;
   width: calc(50% - 20px);
-  margin: 10px;
   padding: 10px;
 
   &:hover {
@@ -1156,4 +1160,12 @@ pre,
 
 code {
   padding: 0 !important;
+  font-family: $font-monospace-family !important;
+  letter-spacing: $font-monospace-spacing !important;
+  line-height: $font-monospace-line-height !important;
+  font-weight: 600;
+}
+
+body .admonitionblock table {
+  background: none !important;
 }

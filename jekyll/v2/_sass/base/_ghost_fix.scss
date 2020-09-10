@@ -214,8 +214,7 @@ body {
     min-width: 100%;
 
     code {
-      //Instead of the line below you could use @include word-break($value)
-      word-break: break-all;
+      word-break: keep-all;
     }
   }
 
@@ -236,14 +235,18 @@ body {
     overflow-x: auto;
     max-width: 100%;
     border-radius: 5px;
+  }
 
-    code {
-      font-size: $code-font-size !important;
-      line-height: inherit;
-
-      :not(span) {
-        color: inherit;
-      }
+  pre code, code{
+    word-break: keep-all;
+    font-family: $font-monospace-family !important;
+    font-size: $font-monospace-size !important;
+    letter-spacing: $font-monospace-spacing !important;
+    line-height: $font-monospace-line-height !important;
+    text-wrap: none !important;
+    overflow-x: hidden;
+    :not(span) {
+      color: inherit;
     }
   }
 
@@ -267,7 +270,7 @@ body {
 
   li {
     //Instead of the line below you could use @include word-break($value)
-    word-break: break-word;
+    word-break: keep-all;
 
     p {
       margin: 0;
@@ -279,7 +282,7 @@ body {
   }
 
   a {
-    word-break: break-word;
+    word-break: keep-all;
   }
 
   strong {
@@ -415,13 +418,13 @@ body {
 
 @media (max-width: 800px) {
   .page-header {
-    .container { 
-      .row { 
+    .container {
+      .row {
         .title h2 {
-          font-size: 30px !important;
+          font-size: 3rem !important;
           margin-top: 0;
           padding: auto 20px !important;
-        }    
+        }
       }
     }
     padding-top: 20px;

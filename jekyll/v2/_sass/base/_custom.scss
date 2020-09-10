@@ -5,39 +5,31 @@
 
 @import "variable";
 
-@media (min-width: 600px) and (max-width: 1000px) {
-  body {
-    iframe.video-frame {
-      width: 100%;
-      overflow: hidden;
-    }
-
-    main {
-      padding-left: 0px !important;
-      padding-right: 5px !important;
-    }
-  }
-}
-
 body {
   .min-w-500 {
     min-width: 500px !important;
   }
+
   .min-w-450 {
     min-width: 450px !important;
   }
+
   .min-w-350 {
     min-width: 350px !important;
   }
+
   .min-w-250 {
     min-width: 250px !important;
   }
+
   .min-w-150 {
     min-width: 150px !important;
   }
+
   .min-w-100 {
     min-width: 100px !important;
   }
+
   .min-w-50 {
     min-width: 50px !important;
   }
@@ -60,8 +52,7 @@ body {
       height: 50px !important;
       margin: -5px 20px 5px 20px;
       border-radius: 50%;
-      padding: 0px;
-      padding-left: 2px;
+      padding: 0px 0px 0px 2px;
       background: #222;
       border: 2px solid #666;
       color: #eee;
@@ -106,16 +97,6 @@ body {
     padding-right: 50px !important;
   }
 
-  .banner {
-    margin-top: 50px !important;
-  }
-
-  .banner,
-  img#post-image {
-    border-radius: 5px;
-    border: 0px solid #503757;
-    box-shadow: 5px 5px 15px rgba(40, 9, 0, 0.5);
-  }
 
   footer {
     a {
@@ -128,6 +109,11 @@ body {
         text-decoration: underline;
       }
     }
+  }
+
+  .listingblock {
+    box-shadow: 5px 5px 15px rgba(40, 9, 0, 0.5);
+    border-radius: 5px;
   }
 
   /* Override Asciidoctor CSS to get the correct background */
@@ -257,15 +243,16 @@ body {
   }
 
   .post-link-arrow {
+    display: inline;
     width: 30px;
-    float: left;
-    margin-top: -10px;
-    margin-right: 50px;
+    margin: 0;
 
     a {
+      display: inline;
       color: $hover !important;
 
       &:hover {
+        display: inline;
         color: $active !important;
       }
     }
@@ -319,31 +306,20 @@ body {
     }
   }
 
-  @media (max-width: 600px) {
-    .post-link {
-      width: 100%;
-    }
-
-    div.post-listing-image {
-      display: none;
-    }
-  }
-
   div.post-listing-image {
-    float: right !important;
-    width: 40% !important;
-    height: 150px !important;
+    float: right;
+    width: 40%;
+    max-height: 120px;
     overflow-y: hidden;
     margin: 20px 20px 40px 40px;
     position: relative;
-    display: block;
     padding: 0;
 
     img {
-      display: block;
-      border-radius: 5px;
       width: 100%;
-      height: 100%;
+      display: block;
+      position: relative;
+      border-radius: 5px;
     }
 
     &:after {
@@ -368,6 +344,38 @@ body {
           margin: 0 !important;
         }
       }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    .post-link {
+      width: 100% !important;
+    }
+
+    div.post-listing-image {
+      float: none;
+      width: 100%;
+      margin: 10px 0 30px;
+    }
+  }
+}
+
+
+@media (min-width: 600px) and (max-width: 1000px) {
+  body {
+    .post-link {
+      width: 100% !important;
+    }
+    iframe.video-frame {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    main {
+      padding-left: 0px !important;
+      padding-right: 5px !important;
     }
   }
 }

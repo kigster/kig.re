@@ -10,7 +10,7 @@
         <div class="banner-text d-flex justify-content-center">
           <div class="banner-text-wrap">
             <div class="title-text mb-4">
-              <h2 class="post-link wow fadeIn" data-wow-duration=".5s">
+              <h2 class="post-link wow fadeIn" data-wow-duration=".7s">
                 <a rel="canonical" href="{{ post.url }}">{{ post.title }}</a>
               </h2>
             </div>
@@ -35,7 +35,7 @@
       <div class="col-lg-1 col-md-1 offset-md-2 offset-lg-1"></div>
       <div class="col-lg-10 col-md-10 offset-md-2 offset-lg-2">
         {% for post in paginator.posts %} {% if forloop.index > 1 %} {% assign counter = forloop.index %}
-        <div class="blog-list wow fadeIn" data-wow-delay="100ms" data-wow-duration=".5s">
+        <div class="blog-list wow fadeIn" data-wow-delay="500ms" data-wow-duration=".7s">
           <div class="list-block block block-{{ counter | minus: 1 }}">
             {% if post.post_image %}
             <div class="post-listing-image shadow rounded">
@@ -46,8 +46,10 @@
             <h2 class="post-link">
               <a rel="canonical" href="{{ post.url }}">{{ post.title }}</a>
             </h2>
-            <p>{{ post.excerpt }}</p>
-            <div class="post-link-arrow">
+            <div class="post-link wow fadeIn" data-wow-delay="500ms" data-wow-duration=".5s" style="animation-duration: 2s; animation-delay: 300ms;">
+              {{ post.excerpt }}
+            </div>
+            <div class="post-link-arrow wow fadeIn" data-wow-delay="1000ms" data-wow-duration=".5s" style="animation-duration: 2s; animation-delay: 300ms;">
               <a href="{{ post.url }}">
                 <i class="fas fa-angle-double-right fa-2x"></i>
               </a>

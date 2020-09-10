@@ -11,9 +11,11 @@ $primary-font-family: 'Titillium Web', 'Corbel', 'Tahoma', sans-serif;
 $font-family: $primary-font-family;
 $font-preamble-family: "Yanone Kaffeesatz", sans-serif;
 $font-family-serif: "Noto Serif Myanmar", serif;
-$font-monospace-family: "Consolas", "PT Mono", "Monaco", monospace;
 
-$code-font-size: 14px;
+$font-monospace-family: "Share Tech Mono", "Consolas", "Menlo", "Monaco", monospace;
+$font-monospace-size: 1rem;
+$font-monospace-spacing:  -0.05rem;
+$font-monospace-line-height:  1.4rem;
 
 $h1-font-size: 70px;
 $h2-font-size: 24px;
@@ -33,11 +35,12 @@ $hover: #fe6061;
 
 $font-cursive: "Zilla Slab", serif;
 $font-blockquote: "Zilla Slab", serif;
-$font-menu: "Mina", sans-serif;
+$font-menu: "Yanone Kaffeesatz", sans-serif;
+$font-menu-size: 1.2rem;
 
-$nav-level1: #777;
-$nav-level2: #848484;
-$nav-level3: #919191;
+$nav-level1: #ff4040;
+$nav-level2: #ef4040;
+$nav-level3: #af2020;
 
 $active: #890a00;
 $grey-bg: #f8f9f9;
