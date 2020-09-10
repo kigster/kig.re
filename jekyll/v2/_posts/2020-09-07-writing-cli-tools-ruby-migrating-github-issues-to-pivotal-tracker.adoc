@@ -3,7 +3,7 @@
 :page-author_id: 1
 :page-categories: ["programming", "ruby"]
 :page-comments: true
-:page-title: "Writing command line utilities in Ruby"
+:page-title: "Writing command-line utilities in Ruby."
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/ruby/pt.png
@@ -11,40 +11,40 @@
 :page-tags: [github, api, gems, cli, pivotal-tracker, migration, issues]
 :icons: font
 
-You may or may not know that I love writing CLI utilities in Ruby, and open-sourcing them as "Ruby Gems". You can install a ruby gem with `gem install gem-name`, on nearly any UNIX system, including a Mac.
+You may or may not know that I love writing CLI utilities in Ruby and open-sourcing them as ruby gems. You can install a ruby gem with `gem install name` on nearly any UNIX system, including a Mac.
 
 == Git-Huh?
 
-One out of a few dozen ruby gems I that I authored is a neat little utility called https://github.com/kigster/githuh[`githuh`] — a play on words: GitHub® of course (Github is a registered trademark of Github, Inc.™).
+One out of a few dozen ruby gems I authored is a neat little utility called https://github.com/kigster/githuh[`githuh`] — a play on words: GitHub®, of course (Github is a registered trademark of Github, Inc.™).
 
-https://github.com/kigster/githuh[`Githuh`] is a CLI interface to Github's API v3, and is an extensible utility that supports any number of commands and sub-commands with optional arguments and options. 
+https://github.com/kigster/githuh[`Githuh`] is a CLI interface to Github's API v3 and is an extensible utility that supports any number of commands and sub-commands with optional arguments and options.
 
-My hope was to create an easy-to-reproduce and easy-to-extend ruby library that would let others add useful functionality important to them, and share it as a pull-request.
+I hoped to create an easy-to-extend ruby library that would let others add useful Github-related functionality and share it with others by means of this gem, by submitting a pull-request.
 
 ''''
 
-So, for the sake of this discussion, the important questions are:
+For the sake of this discussion, the questions are:
 
 * What is this https://github.com/kigster/githuh[`githuh`]?
-* Why did I write it, and can it be useful to you?
+* Why did I write it? 
+* Can it be useful to you?
 * What did I learn by writing a CLI tool in Ruby, and how can I save you some time?
 
+First of all, `githuh` is a CLI tool — a command-line interface program. You run it in the Terminal, pass it arguments and flags, and it does the thing you want it to do.
 
-First of all, `githuh` is a CLI — a command line interface program. You run it in the Terminal, pass it arguments and flags, and it does the thing you want it to do.
+When you write CLI tools, you generally want to use a library that performs argument parsing and the "help message" generation automatically. Ruby has plenty of those, from the standard library's `optparse,` to Chef's `Slop,` `Thor,` and a more recent newcomer — `Dry::CLI.`
 
-When you write CLI tools you generally want to use some sort of a library that performs argument parsing and the "usage" output generation for you automatically. Ruby has plenty of those, from the standard library's `optparse`, to Chef's `Slop`, `Thor`, and a more recent newcomer — `Dry::CLI`.
-
-I am a big fan of the https://dry-rb.org[Dry-Rb collection of gems, target="_blank"], and so I have been trying to use https://github.com/dry-rb/dry-cli[Dry-CLI] gem for some time and across several projects. Despite a few https://github.com/dry-rb/dry-cli/pull/54[small hiccups], this is perhaps the best and most versatile CLI framework I would recommend.
+I am a big fan of the https://dry-rb.org[Dry-Rb collection of gems, target="_blank"], and so I have been trying to use https://github.com/dry-rb/dry-cli[Dry-CLI] gem for some time and across several projects. Despite a few https://github.com/dry-rb/dry-cli/pull/54[small hiccups], this is perhaps the best and most versatile CLI framework I found. Should you be starting a new CLI tool today — it's the one I would recommend.
 
 === What can `githuh` do for you?
 
 `Githuh` is a CLI tool for interfacing with Github.
 
-At the moment it offers only two independent features:
+At the moment, it offers only two independent features:
 
 ==== Command `repo list`
 
-It can generate a markdown file listing all of your own "source" repositories on Github, suitable for supplying your potential employer with a https://github.com/kigster/githuh#12-repo-list[list of prior inventions], that most of the tech companies are asking for these days in employment contracts.
+It can generate a markdown file listing all of your own "source" repositories on Github, suitable for supplying your potential employer with a https://github.com/kigster/githuh#12-repo-list[list of prior inventions]. Most of the tech companies are asking for it these days in employment contracts.
 
 [source,bash]
 ----
@@ -56,9 +56,9 @@ $ githuh repo list --api-token=NNNN \
 
 ==== Command `issue export`
 
-NOTE: This functionality was written in order to migrate a bunch of Github Issues into Pivotal Tracker, using PT's CSV Import feature.
+NOTE: This functionality was written to migrate a bunch of Github Issues into Pivotal Tracker, using PT's CSV Import feature.
 
-It can help you https://github.com/kigster/githuh#11-issue-export[export Github Issues] from a repo/project to a CSV file, that can be imported into a https://www.pivotaltracker.com/[Pivotal Tracker] — arguably, the most streamlined tool for software development project management out there.
+This command allows you to https://github.com/kigster/githuh#11-issue-export[export Github Issues] from a Github repo/project into to a CSV file, so that it can be imported into a https://www.pivotaltracker.com/[Pivotal Tracker] — arguably, the most streamlined tool for software development project management out there.
 
 [source,bash]
 ----
@@ -93,8 +93,6 @@ Options:
 
 == Developing and Testing CLI scripts in Ruby
 
-=== Using `dry-cli` and `Aruba` together
-
 One of the challenges of writing CLI tools is automated testing.
 
 On one hand, we want to be rigorous with our tests, and executed our CLI command with various arguments. On the other hand, we typically want to stub and mock things, and prevent the CLI tool from actually hitting remote sites in tests. Right?
@@ -106,6 +104,8 @@ The answer is in the ingenous gem called https://github.com/cucumber/aruba[Aruba
 The only caveat of this integration — is that it can be rather slow.
 
 If Aruba testing is slow for you, don't worry — there is a trick to it. This is what I want to showcase in this post. 
+
+=== Combining `RSpec` and `Aruba`
 
 Basically, Aruba has two primary modes of integration:
 
@@ -174,7 +174,7 @@ It's important to note that once the `stdout` and `stderr` are passed into the `
 
 You can use the above template for all of your CLI ruby gems, because the benefit is that you will be able to write fast integration tests using Aruba, which use "in-process" testing. Let's take a look at how to make this happen next.
 
-==== Aruba Configuration
+==== `Aruba` and `RSpec` Configuration
 
 To make Aruba work, add the following to your `spec/spec_helper.rb` file:
 
@@ -182,6 +182,7 @@ To make Aruba work, add the following to your `spec/spec_helper.rb` file:
 ----
 # spec/spec_helper.rb
 
+require 'rspec/core'
 require 'aruba'
 require 'aruba/rspec'
 
@@ -229,6 +230,7 @@ end
 What's happening here? 
 
 * First, we create a shared context `Aruba Setup`, where we define our binary executable, the command and its arguments, as well as define the `before()` clause that runs the command we specified. 
+
 * In the context of a specific spec we can override the `args` to be sometime else, and then test that we get the exact output we'd expect.
 
 For instance, below we set the `args` to be `['--help']` and verify that the output matches the words "Usage":
@@ -257,11 +259,83 @@ Here, we are testing a particular command — "Help". Notice how all we are doin
 
 ==== Handing Exits
 
-One caveat of in-process testing is that you must never call `exit()` without a receiver. In fact, you should only call `exit` on the `kernel` attribute in `Launcher`, which may be substituted in tests by Aruba.
+One caveat of in-process testing is that your library must never call `exit()` without an explicit receiver, namely — the `kernel` attribute of the `Launcher` instance. In tests, you may want to swap out the `kernel` for a mock that allows you to verify expectations about the exit code of the program.
 
-Same applies to `puts` and `print` — use attributes `stderr` and `stdout` for this. 
+The same applies to using the versions of `puts` and `print` without explicit receiver — instead, use the attributes `stderr` and `stdout` of `Launcher` for this. 
 
-This constaint is perhaps the biggest downside of using in-process Aruba testing. You get incredible speed, but unfortunately you must deal with the fact that your standard input and output streams can be mocks, and that `exit()` should not be invoked without the `kernel.exit()`.
+In fact, you might want to make `Launcher` a Singleton, so that at most only one copy exists. Unfortunately, this may cause problems with Aruba. If you can make Singleton pattern work with Launcher, please share your code in the comments!
+
+The specialized uses of `puts`, `warn`, `print` and `exit` are perhaps the biggest downside of using the in-process Aruba mode. You get an incredible speed of your test suite, but, unfortunately you must deal with the fact that your standard input and output streams are not the real `STDIN` or `STDOUT`, and that `exit()` should never be invoked without the `@launcher.kernel.exit`.
+
+=== Using `dry-cli`
+
+NOTE: You can read the user documentation for this gem on the https://dry-rb.org/gems/dry-cli/master/[dry-rb] website.
+
+This gem supports commands and sub-commands by implementing command classes, which inherit from `Dry::CLI::Command`. 
+
+A cool pattern is to setup an abstract `Base` class for your commands, where you can place shared flags using the `self.inherited` callback, like so:
+
+```ruby
+module Commands
+  class Base < Dry::CLI::Command    
+    class << self
+      def inherited(base)
+        super
+        base.instance_eval do
+          option :api_token, 
+                required: false, 
+                desc: "Github API token"
+
+          option :per_page, 
+                required: false, 
+                default: 10, 
+                desc: "Page size"
+
+          option :verbose, 
+                type: :boolean, 
+                default: false, 
+                desc: 'Print verbose'
+        end
+      end
+    end
+  end
+
+  attr_reader :api_token, :per_page, :client
+  
+  # setup delegation to Launcher for output
+  def_delegators :@launcher, :stdout, :stderr
+
+  def call(api_token: nil,
+           per_page: 10,
+           verbose: false)
+
+    @api_token = api_token
+    @per_page  = per_page.to_i
+    @client    = Octokit::Client.new(
+      access_token: api_token
+    )
+  end
+end
+```
+
+Then, implementing individual commands becomes really easy:
+
+```ruby
+module Commands
+  class Info < Base
+    desc "Print user information"
+
+    def call(**opts)
+      super(**opts)
+      stdout.puts JSON.pretty_generate(client.user.to_hash)
+    end
+  end
+
+  register "user", aliases: ["u"] do |prefix|
+    prefix.register "info", Commands::Info
+  end
+end
+```
 
 == Summary
 

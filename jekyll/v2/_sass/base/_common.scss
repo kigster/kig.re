@@ -13,7 +13,7 @@ body {
   font-size: $primary-font-size;
   color: $primary-color;
   font-family: $font-family;
-  line-height: 1.8;
+  line-height: $primary-font-line-height;
 }
 
 .pt-100 {
