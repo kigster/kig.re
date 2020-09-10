@@ -42,7 +42,9 @@ I am a big fan of the https://dry-rb.org[Dry-Rb collection of gems, target="_bla
 
 At the moment, it offers only two independent features:
 
-==== Command `repo list`
+== How to Auto-Generate "List of Prior Inventions" based on your Open Source Repos
+
+=== Command *githuh repo list*
 
 It can generate a markdown file listing all of your own "source" repositories on Github, suitable for supplying your potential employer with a https://github.com/kigster/githuh#12-repo-list[list of prior inventions]. Most of the tech companies are asking for it these days in employment contracts.
 
@@ -54,7 +56,9 @@ $ githuh repo list --api-token=NNNN \
     --file=inventions.md
 ----
 
-==== Command `issue export`
+== How to Import Github Issues into Pivotal Tracker as Stories
+
+=== Command *githuh issue export*
 
 NOTE: This functionality was written to migrate a bunch of Github Issues into Pivotal Tracker, using PT's CSV Import feature.
 
