@@ -14,10 +14,10 @@
                 <a rel="canonical" href="{{ post.url }}">{{ post.title }}</a>
               </h2>
             </div>
-            <div class="post-link" data-wow-delay="300ms" data-wow-duration=".5s" style="animation-duration: 2s; animation-delay: 300ms;">
+            <div class="post-link" data-wow-delay="100ms" data-wow-duration=".5s" style="animation-duration: 2s; animation-delay: 300ms;">
               {{ post.excerpt }}
             </div>
-            <div class="post-link-arrow" data-wow-delay="300ms" data-wow-duration=".5s" style="animation-duration: 2s; animation-delay: 300ms;">
+            <div class="post-link-arrow" data-wow-delay="100ms" data-wow-duration=".5s" style="animation-duration: 2s; animation-delay: 300ms;">
               <a rel="canonical" href="{{ post.url }}">
                 <i class="fas fa-angle-double-right fa-2x"></i>
               </a>
@@ -35,7 +35,7 @@
       <div class="col-lg-1 col-md-1 offset-md-2 offset-lg-1"></div>
       <div class="col-lg-10 col-md-10 offset-md-2 offset-lg-2">
         {% for post in paginator.posts %} {% if forloop.index > 1 %} {% assign counter = forloop.index %}
-        <div class="blog-list wow fadeIn" data-wow-delay="500ms" data-wow-duration=".7s">
+        <div class="blog-list wow fadeIn" data-wow-delay="300ms" data-wow-duration=".3s">
           <div class="list-block block block-{{ counter | minus: 1 }}">
             {% if post.post_image %}
             <div class="post-listing-image shadow rounded">
@@ -46,10 +46,10 @@
             <h2 class="post-link">
               <a rel="canonical" href="{{ post.url }}">{{ post.title }}</a>
             </h2>
-            <div class="post-link wow fadeIn" data-wow-delay="500ms" data-wow-duration=".5s" style="animation-duration: 2s; animation-delay: 300ms;">
+            <div class="post-link wow fadeIn" data-wow-delay="100ms" data-wow-duration=".2s" style="animation-duration: 0.4s; animation-delay: 300ms;">
               {{ post.excerpt }}
             </div>
-            <div class="post-link-arrow wow fadeIn" data-wow-delay="1000ms" data-wow-duration=".5s" style="animation-duration: 2s; animation-delay: 300ms;">
+            <div class="post-link-arrow wow fadeIn" data-wow-delay="200ms" data-wow-duration=".2s" style="animation-duration: 0.4s; animation-delay: 300ms;">
               <a href="{{ post.url }}">
                 <i class="fas fa-angle-double-right fa-2x"></i>
               </a>
