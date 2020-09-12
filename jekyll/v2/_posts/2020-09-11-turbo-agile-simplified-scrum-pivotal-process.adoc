@@ -248,6 +248,10 @@ A very quick summary of common planning mistakes based on the personal experienc
 
 *The below list of Anti-Patterns is perhaps one of the most valuable parts of this document.*
 
+++++
+<div class="mistakes-were-made">
+++++
+
 . *Not every engineer is present at the planner*
 This results in a breakdown of communications or requires doing a separate planner later to discuss the missing engineer's stories.
 . *Team Lead, an Architect, or a Manager is doing story estimation instead of the group of engineers*
@@ -268,6 +272,10 @@ Some PMs love to mess with the backlog while engineers are working on it. Resist
 This is common with disorganized PM organizations or product owners working with consultants. No, story estimates do not change, but stories can be re-prioritized or simplified.
 . *Not including the necessary infrastructure automation work in story estimations.*
 For organizations with DevOps practices, some features may require changes in the infrastructure. It should be the engineers working on the story that ideally make the necessary changes to the infrastructure code, as part of the story.
+
+++++
+</div>
+++++
 
 == Pivotal Tracker -- _Overview_
 

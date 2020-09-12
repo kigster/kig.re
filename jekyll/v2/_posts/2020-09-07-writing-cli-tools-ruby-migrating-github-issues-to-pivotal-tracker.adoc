@@ -11,24 +11,24 @@
 :page-tags: [github, api, gems, cli, pivotal-tracker, migration, issues]
 :icons: font
 
-You may or may not know that I love writing CLI utilities in Ruby and open-sourcing them as ruby gems. You can install a ruby gem with `gem install name` on nearly any UNIX system, including a Mac.
+You may or may not know that I love writing CLI utilities in Ruby and open-sourcing them as ruby gems. You can install a ruby gem with *gem install name* on nearly any UNIX system, including a Mac.
 
 == Git-Huh?
 
-One out of a few dozen ruby gems I authored is a neat little utility called https://github.com/kigster/githuh[`githuh`] — a play on words: GitHub®, of course (Github is a registered trademark of Github, Inc.™).
+One out of a few dozen ruby gems I authored is a neat utility called https://github.com/kigster/githuh[`githuh`] — a play on GitHub®, of course.
 
-https://github.com/kigster/githuh[`Githuh`] is a CLI interface to Github's API v3 and is an extensible utility that supports any number of commands and sub-commands with optional arguments and options.
+Once you install the gem, the command https://github.com/kigster/githuh[`githuh`] will be in your path, offering a CLI interface to Github's API v3 and is an extensible utility that supports any number of commands and sub-commands with optional arguments and options.
 
 I hoped to create an easy-to-extend ruby library that would let others add useful Github-related functionality and share it with others by means of this gem, by submitting a pull-request.
 
-''''
+'''
 
-For the sake of this discussion, the questions are:
+A good way to kick off this post is to address the following questions:
 
 * What is this https://github.com/kigster/githuh[`githuh`]?
 * Why did I write it? 
 * Can it be useful to you?
-* What did I learn by writing a CLI tool in Ruby, and how can I save you some time?
+* And, perhaps most importantly — what did I learn by writing a CLI tool in Ruby, and how can I save you some time?
 
 First of all, `githuh` is a CLI tool — a command-line interface program. You run it in the Terminal, pass it arguments and flags, and it does the thing you want it to do.
 
@@ -40,11 +40,11 @@ I am a big fan of the https://dry-rb.org[Dry-Rb collection of gems, target="_bla
 
 `Githuh` is a CLI tool for interfacing with Github.
 
-At the moment, it offers only two independent features:
+At the moment, it offers only two useful features:
 
 == How to Auto-Generate "List of Prior Inventions" based on your Open Source Repos
 
-=== Command *githuh repo list*
+=== Command `githuh repo list`
 
 It can generate a markdown file listing all of your own "source" repositories on Github, suitable for supplying your potential employer with a https://github.com/kigster/githuh#12-repo-list[list of prior inventions]. Most of the tech companies are asking for it these days in employment contracts.
 
@@ -58,7 +58,7 @@ $ githuh repo list --api-token=NNNN \
 
 == How to Import Github Issues into Pivotal Tracker as Stories
 
-=== Command *githuh issue export*
+=== Command `githuh issue export`
 
 NOTE: This functionality was written to migrate a bunch of Github Issues into Pivotal Tracker, using PT's CSV Import feature.
 

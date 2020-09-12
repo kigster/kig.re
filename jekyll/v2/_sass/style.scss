@@ -429,6 +429,10 @@ Post-content-area
     }
   }
 
+  .mistakes-were-made strong {
+    color: #fe6061;
+  }
+
   .post-meta {
     align-items: center;
     padding: 15px 0;
@@ -1161,9 +1165,10 @@ pre,
 code {
   padding: 0 !important;
   font-family: $font-monospace-family !important;
+  font-size: inherit !important;
   letter-spacing: $font-monospace-spacing !important;
   line-height: $font-monospace-line-height !important;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 body .admonitionblock table {
