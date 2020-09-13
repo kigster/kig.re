@@ -11,26 +11,26 @@
   opacity: 1;
   padding-bottom: 0.5em;
   padding-left: 0px;
-  position: fixed !important;
-  top: 50px;
+  position: absolute !important;
   width: 100%;
+  height: 100%;
 
   #content-toc {
-    position: relative;
+    position: absolute;
     margin-left: 0;
     padding-top: 30px;
     padding-right: 10px;
     width: 100%;
+    height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
-    height: 100%;
 
     .section-nav {
       height: 100%;
       margin: 0;
       padding: 10px 0;
       display: block;
-      position: relative;
+      position: sticky;
     }
     
     ul {

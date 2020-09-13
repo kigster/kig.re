@@ -58,9 +58,7 @@
     <meta name="twitter:image" content="{{ site.cover_image }}" />
     {%- endif %}
     <!-- Site Title -->
-    <title>
-      {%- if page.title %} {{ page.title }} {%- else %} {{ site.title }} {%- endif %}
-    </title>
+    <title>{%- if page.title %} {{ page.title }} {%- else %} {{ site.title }} {%- endif %}</title>
     <link rel="shortcut icon" href="{{ site.baseurl }}/assets/images/site/favicon.png" type="image/x-icon" />
     <!-- gulp:css -->
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/vendor.min.css?t={{ now }}&r={{ random }}" />
