@@ -21,7 +21,10 @@
               {% if site.alt_logo_url %}
               <img src="{{ site.alt_logo_url }}" alt="{{ site.title }}" />
               {% else %}
-              <img src="{{ site.baseurl }}/assets/images/logo.png" alt="{{ site.title }}" />
+              <img
+                src="{{ site.baseurl }}/assets/images/logo.png"
+                alt="{{ site.title }}"
+              />
               {% endif %}
             </a>
           </div>
@@ -36,10 +39,18 @@
                 <div class="widget-text">
                   <div class="widget-link">
                     <ul>
-                      {%- for page in site.pages -%} {%- if page.add_to_menu == true %}
-                      <li><a rel="canonical" href="{{ page.url }}">{{ page.title }}</a></li>
-                      {%- endif %} {%- endfor %}
-                      <li><a rel="canonical" href="/pages/categories.html">Categories</a></li>
+                      {%- for page in site.pages -%} 
+                        {%- if page.add_to_menu == true %}
+                        <li>
+                          <a rel="canonical" href="{{ page.url }}"
+                            >{{ page.title }}</a>
+                        </li>
+                        {%- endif %} 
+                      {%- endfor %}
+                      <li>
+                        <a rel="canonical" href="/pages/categories.html"
+                          >Categories</a>
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -56,9 +67,7 @@
                   <div class="r-post">
                     <ul>
                       {% for post in site.posts limit:4 %}
-                      <li>
-                        <a href="{{ post.url }}">{{ post.title }} </a>
-                      </li>
+                        <li><a href="{{ post.url }}">{{ post.title }} </a></li>
                       {% endfor %}
                     </ul>
                   </div>
@@ -73,23 +82,29 @@
                 <div class="widget-title mt-5">
                   <h4>Stay in touch...</h4>
                 </div>
-                <div class="widget-text mt-0">{% include mailchimp_form.html %}</div>
+                <div class="widget-text mt-0">
+                  {% include mailchimp_form.html %}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="row">
-      <div class="col">
-        <div class="footer-text text-center">
-          <p class="footer-address">
-            &copy; {{ site.time | date: '%Y' }} {{ site.title }}
-          </p>
+        </div>
+
+      </div><!-- outer row -->
+
+      <div class="row">
+        <div class="col">
+          <div class="footer-text text-center">
+            <p class="footer-address">
+              &copy; {{ site.time | date: '%Y' }} {{ site.title }}
+            </p>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+
+    </div><!-- container -->
+
+  </div> <!-- footer area -->
 </footer>
 {% index_on %}
