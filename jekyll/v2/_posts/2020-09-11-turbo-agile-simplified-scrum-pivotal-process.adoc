@@ -1,14 +1,13 @@
-:doctype: book
 :favicon: /assets/images/site/favicon.png
 :page-asciidoc_toc: true
 :page-author_id: 1
 :page-categories: ["programming", "process", "agile"]
 :page-comments: true
-:page-title: Turbo Agile™: Optimizing Efficiency of the Engineering Process for Maximum Velocity.
+:page-title: "Turbo Agile™: Optimizing Efficiency of the Engineering Process for Maximum Velocity."
 :page-layout: post
 :page-liquid: true
 :page-post_image: /assets/images/posts/agile/process-00.jpg
-:page-tags: [pivotal, tracker, process, agile, planner, retrospectives]
+:page-tags: ["pivotal", "tracker", "process", "agile", "planner", "retrospectives"]
 :icons: font
 
 This post is about a software engineering process most similar to what is practiced by Pivotal Labs consultancy, with some SCRUM sprinkled in, and with some tweaks and adjustments applied.
@@ -350,7 +349,7 @@ For instance:
 
 In other words, the Delivered state is somewhat open for interpretation and can be adapted for your what works for you and your team.
 
-= TL;DR
+== TL;DR
 
 In this post I attempted to summarize the key components of the simplified Agile or SCRUM Process, into what I call "*Turbo Agile™*".
 
