@@ -57,14 +57,19 @@
     <meta content="summary" name="twitter:card" />
     <meta name="twitter:image" content="{{ site.cover_image }}" />
     {%- endif %}
+    <!-- STYLESHEETS -->
     <!-- Site Title -->
     <title>{%- if page.title %} {{ page.title }} {%- else %} {{ site.title }} {%- endif %}</title>
     <link rel="shortcut icon" href="{{ site.baseurl }}/assets/images/site/favicon.png" type="image/x-icon" />
     <!-- gulp:css -->
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/vendor.min.css?t={{ now }}&r={{ random }}" />
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/site.min.css?t={{ now }}&r={{ random }}" />
-    <!-- endgulp -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Share+Tech+Mono|Zilla+Slab:500,500i,600,600i|Titillium+Web:300,400,600|Yanone+Kaffeesatz:300,400,800&display=swap" rel="stylesheet" />
+    <!-- JAVASCRIPTS -->
+    <!-- Newrelic Browser Lite -->
+    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/newrelic.min.js?t={{ now }}&r={{ random }}" ></script>
+    <!-- font-awesome -->
     <script crossorigin="anonymous" src="https://kit.fontawesome.com/09a9169bd2.js"></script>
     <!-- gulp:js -->
     <script type="text/javascript" src="{{ site.baseurl }}/assets/js/site.min.js?t={{ now }}&r={{ random }}"></script>
