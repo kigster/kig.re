@@ -15,7 +15,7 @@
   width: 100%;
   height: 100%;
 
-  #content-toc {
+  .content-toc {
     position: absolute;
     margin-left: 0;
     padding-top: 30px;
@@ -32,13 +32,13 @@
       display: block;
       position: sticky;
     }
-    
+
     ul {
       li {
         margin: 0 !important;
         padding: 0 !important;
         line-height: 1.5rem !important;
-        
+
         a {
           font-weight: 400;
           font-family: $font-menu;
@@ -113,7 +113,7 @@
   #toc {
     display: none !important;
 
-    #content-toc {
+    .content-toc {
       display: none !important;
     }
   }
@@ -398,7 +398,7 @@
 //  overflow: hidden !important;
 //  margin-left: -20px !important;
 //
-//  #content-toc,
+//  .content-toc,
 //  #asciidoc-toc {
 //    padding-left: 0 !important;
 //    width: 90% !important;

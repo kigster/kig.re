@@ -12,7 +12,7 @@ require_relative 'logger_colors'
 module TaskHelper
   include UIWidgets
 
-  DEFAULT_NODE_VERSION = "v14.9.0"
+  DEFAULT_NODE_VERSION = "v15.0.1"
 
   logger       = Logger.new(STDOUT)
   logger.level = Logger::INFO
@@ -39,7 +39,7 @@ module TaskHelper
     sh 'command -V gulp 2>/dev/null 1>&2 || npm install --global gulp-cli'
     sh 'command -V prettier 2>/dev/null 1>&2 || npm install --global prettier'
     sh 'bash -c "set +e; npm ls >/dev/null || npm install"'
-    sh 'gulp build'
+    sh 'gulp build || { npm rebuild node-sass; gulp build; }'
   end
 
   def generate_new_post(args)

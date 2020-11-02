@@ -7,11 +7,29 @@ layout: default
 <div class="post-content-area pb-100 clearfix">
   <div class="container">
     <div class="row">
-      <main class="col-sm-12 col-md-8 col-lg-8 col-xl-9 d-content" role="main">
-        <div class="s-post-details">
+      <div class="col-sm-0 col-md-3 col-lg-3 col-xl-2">
+        <ul class="w-100" id="side-nav">
+          <!-- @formatter:off -->
+          {% for post in site.posts %}
+          <div class="content-toc">
+              <a class="d-block m-2" rel="canonical" href="{{ post.url }}">
+                <span class="">{{ post.title | truncatewords: 12 }}</span>
+<!--                <strong>{{ post.date | date: '+%F @ %T%p' }}</strong>-->
+              </a>
+          </div>
+
+          <li>
+          {% endfor %}
+          <!-- @formatter:on -->
+        </ul>
+      </div>
+
+      <main class="col-sm-12 col-md-5 col-lg-5 col-xl-7 d-content" role="main">
+        <div class="s-post-details">s
           {% if page.post_image %}
           <div class="post-image mx-auto w-75 mt-3 my-5 shadow p-0 mb-5 bg-white rounded">
-            <img id="post-image" class="mx-auto d-block w-100" src="{{ page.post_image }}" alt="{{ page.title }}" />
+            <img id="post-image" class="mx-auto d-block w-100" src="{{ page.post_image }}"
+                 alt="{{ page.title }}"/>
           </div>
           {% endif %}
           <div class="entry-content">
@@ -45,7 +63,7 @@ layout: default
       <div class="col-sm-0 col-md-3 col-lg-3 col-xl-2">
         <div class="small" id="toc">
           {% if page.asciidoc_toc %}
-          <div id="content-toc">
+          <div class="content-toc">
             <ul class="section-nav">
               {{ page.document | tocify_asciidoc: 3 }}
             </ul>
