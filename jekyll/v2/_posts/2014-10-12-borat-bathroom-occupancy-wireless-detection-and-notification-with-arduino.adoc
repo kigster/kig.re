@@ -7,9 +7,11 @@
 :page-tags: ["arduino", "occupancy", "borat", "sensor", "c++"]
 :page-asciidoc_toc: true
 :page-title: "BORAT: Bathroom Occupancy Remote Awareness Technology with Arduino"
-:page-liquid:
+:page-liquid: true
 
-A great company where I work, http://wanelo.com/[Wanelo], with all of it's 35 people, recently moved to a new office which has only two single-occupancy bathrooms, each on a separate floor.
+== The Occupancy Unawareness **Problem**
+
+A great company where I used lead Engineering Team, http://wanelo.com/[Wanelo], with all of it's 50 or people, moved to a new office on 5th street which has only two single-occupancy bathrooms, each on a separate floor.
 
 A few times a day, when the need was strong, I'd go to the downstairs bathroom only to find its door locked. I'd then run upstairs and find the other one locked too... Damn! I'd come back down only find out that someone else grabbed the first bathroom while I was upstairs. Argh!
 
@@ -17,13 +19,12 @@ You can likely see how this could be a frustrating and disruptive experience eve
 
 Given my foray into Arduino over the last few months, I knew I could come up with a solution. I got approved for a small budget of about $200, and started looking around.
 
-____
+[NOTE]
+====
 The problem was very simple: *people needed to know when each bathroom was occupied, or not*.  Just like on an airplane you can see bathroom light on/off, I wanted something similar for our two bathrooms. Something everyone could see.
-____
+====
 
-'''
-
-=== Broadcasting Occupancy Status
+== Solution: Broadcasting Occupancy Status
 
 The first question on my mind was: _"How would I let everyone know, if one or both bathrooms are occupied?"_. I decided to follow a familiar airplane concept, and introduce a display unit, which would be large enough, and bright enough, to be visible from most parts of our office. Luckily we have an open plan, so placement was not an issue.
 
@@ -33,13 +34,13 @@ which were driving
 http://www.amazon.com/Super-Bright-RGB-LED-matrix/dp/B0068K01QE/?_encoding=UTF8&tag=kiguino-20[8x8 LED Matrix displays], and I was pretty impressed with the results. I immediately knew I wanted to use these to indicate the status of occupancy. Initially I thought the green matrix should indicate that a bathroom is available, while red would mean occupied.  I basically went with this for the final version, although I added some
 https://github.com/kigster/Borat/blob/master/firmware/DisplayLED/DisplayLED.ino[lava-lamp like animations] to make things more interesting.
 
-=== Communication
+=== How can I _KNOW_ for certain that the bathroom is free?
 
 {% lightbox_image {
   "url": "https://raw.githubusercontent.com/kigster/Borat/master/images/real-life-examples/borat-at-wanelo.jpg",
   "title": "Bathroom Occupancy Wireless Notification Arduino-based System", "group": "enclosures" } %} The next question was -- how would the display unit receive information about each bathroom status? This part was easy -- I picked up a few http://www.amazon.com/nRF24L01-Wireless-Transceiver-Arduino-Compatible/dp/B00E594ZX0/?_encoding=UTF8&tag=kiguino-20[nRF24L01+ radios] for very cheap. Most excellent http://maniacbug.github.io/RF24/[RF24 communications library] has some of the best Arduino C++ code I've seen, and so it instilled confidence in this approach.  Quick test of the radios at work showed that they are more than capable of reaching through the walls.
 
-=== Detecting Occupancy Status
+=== Detecting Occupancy Status: Brainstorming Ideas...
 
 The last problem was about actual occupancy detection.
 
@@ -60,11 +61,16 @@ It was clear to me that a combination system was needed. Something that not only
 
 Shortly after, I received all the pieces in the mail, had a plan in my head, and was ready to proceed with the implementation.
 
-== The Solution
+== The Grand Solution, as Borat would say "Very Nice!"
 
 {% lightbox_image {
   "url": "https://raw.githubusercontent.com/kigster/Borat/master/images/module-display/DisplayUnit-0.jpg",
-  "title": "Display Unit", "group": "enclosures" } %} Enter the project (all of which is open sourced under an MIT License), which took good month working some nights and weekends this summer to complete: https://github.com/kigster/borat[BORAT: Bathroom Occupancy Remote Awareness Technology]. BORAT is an Arduino-based toilet occupancy notification system. It uses inexpensive wireless radios (nRF24L01+) to communicate occupancy status of one or more bathrooms to the main display unit located in a highly visible area. You may be asking -- why in the hell does the observer unit (which determines occupancy) need sonar? Well, if you're like me, you like to take your time when you are ... you know. Perhaps I don't move very much during this time. Maybe I'm reading my phone. This would cause the motion sensor to eventually give up and show a green light. This is where sonar comes in. Aimed directly at someone sitting on the toilet, sonar will read a different distance with a person there versus without. You can configure the threshold after installing Observer, and -- voila! Near 100% accuracy! Is it creepy to have a 2-eyed robot staring at you in the bathroom? I'll leave that question to the reader.
+  "title": "Display Unit", "group": "enclosures" } %} Enter the project (all of which is open sourced under an MIT License), which took good month working some nights and weekends this summer to complete:
+
+> Project — https://github.com/kigster/borat[**BORAT**]: +
+> **AKA the Bathroom Occupancy Remote Awareness Technology**.
+
+**BORAT©** is an Arduino-based toilet occupancy notification system. It uses inexpensive wireless radios `nRF24L0z+` to communicate occupancy status of one or more bathrooms to the main display unit located in a highly visible area. You may be asking -- why in the hell does the observer unit (which determines occupancy) need sonar? Well, if you're like me, you like to take your time when you are ... you know. Perhaps I don't move very much during this time. Maybe I'm reading my phone. This would cause the motion sensor to eventually give up and show a green light. This is where sonar comes in. Aimed directly at someone sitting on the toilet, sonar will read a different distance with a person there versus without. You can configure the threshold after installing Observer, and -- voila! Near 100% accuracy! Is it creepy to have a 2-eyed robot staring at you in the bathroom? I'll leave that question to the reader.
 
 My company can't live without this technology now. I took a unit home one night to fix it, and forgot to bring it back. The next day everyone I'd bump into was asking "Where is BORAT? What happened?" It's amazing how quickly humans get used to things that are actually useful.
 
@@ -72,18 +78,26 @@ My company can't live without this technology now. I took a unit home one night 
 
 BORAT consists of two logical units:
 
-. Multiple *Observer Units*, installed in each bathroom. They're based on the set of three sensors, a knob, an LCD serial port for on-premises configuration of the unit, and a wireless nRF24L01+ radio card. Up to 5 observer units are supported (this is a limitation of the radio).
-. The *Display Unit*, which uses LED Matrices to display the status of each bathroom occupancy. This unit can be additionally (and optionally) equipped with an Ethernet shield, in which case a small HTTP web server is started. This reports occupancy status over a simple JSON API.
+==== Observer Units (Up to 8 theoretically, 2 in practice)
+
+Multiple *Observer Units*, installed in each bathroom. They're based on the set of three sensors, a knob, an LCD serial port for on-premises configuration of the unit, and a wireless nRF24L01+ radio card. Up to 5 observer units are supported (this is a limitation of the radio).
+
+==== A single Display Unit
+The *Dilay Unit*, which uses LED Matrices to display the status of each bathroom occupancy. This unit can be additionally (and optionally) equipped with an Ethernet shield, in which case a small HTTP web server is started. This reports occupancy status over a simple JSON API.
 
 Here is a diagram that explains various placement options and the overall concept.
+
 
 {% lightbox_image {
   "url": "https://raw.githubusercontent.com/kigster/Borat/master/images/concept/layout-diagram.png",
   "title": "Concept Diagram", "group": "enclosures" } %} Remember, communication is wireless. These little cards are pretty damn impressive. They get through walls and significant distances (50-100 feet) when used across line of sight. I did have to move the display unit once from a place that had three walls separating it from the Observers, which made for spotty connection. Its new location has only two walls of separation, and it works flawlessly.
 
+== Gory Details
+
 === Observer Unit Logic
 
-Observers are responsible for communicating a binary status to the display unit: either *occupied* or *available*. The display unit also has third status: *disconnected*, for each observer unit. But Observers don't have that.
+Observers are responsible for communicating a binary statu
+s to the display unit: either *occupied* or *available*. The display unit also has third status: *disconnected*, for each observer unit. But Observers don't have that.
 
 How do Observers determine if the bathroom is occupied? They do so based on the following logic:
 
@@ -115,29 +129,38 @@ The diagram below shows the components used in each Observer unit. They are, for
 
 === Configuration using LCD and Rotary Encoder Knob
 
+{% lightbox_image {
+"url": "https://raw.githubusercontent.com/kigster/Borat/master/images/module-observer/Observer-Module-3-Knob.jpg",
+"title": "Knob and Serial Port", "group": "enclosures" } %}
 To make changes visible to the user of the Observer module, one must have a Serial LCD display to show the feedback and new values. I found http://www.amazon.com/gp/product/B004G4ZLQO?ie=UTF8&camp=1789&creativeASIN=B004G4ZLQO&linkCode=xm2&tag=kiguino-20[Sparkfun Serial 16x2 LCDs] to be reliable and easy to use, and I have been converting most of my Arduino projects to report status data on that serial port.
 
 Here is a picture of one of the observer units attached to the debugging LCD, which is communicates via a serial cable. The LCD is optional and can be plugged in or out at any time.
 
-Configuring Observer. Legend: D = Sonar, M = Motion, L = Light. + next to it means it's been trigger (motion), or above threshold (sonar and light). First numeric value in brackets is the sensor reading, second is the threshold:
+Configuring Observer. Legend:
+
+NOTE: D => Sonar +
+M => Motion +
+L => Light. +
+The "Plus/Minus" next to each letter indicates it's been triggered, or that the above threshold (sonar and light). First numeric value in brackets is the sensor reading, second is the threshold:
+
 
 {% lightbox_image {
   "url": "https://raw.githubusercontent.com/kigster/Borat/master/images/module-observer/Observer-Configuration-via-SerialLCD.jpg",
   "title": "Configuring Observer.",
-  "group": "enclosures" } %}  {% lightbox_image {
-  "url": "https://raw.githubusercontent.com/kigster/Borat/master/images/module-observer/Observer-Module-3-Knob.jpg",
-  "title": "Knob and Serial Port", "group": "enclosures" } %}
-
-'''
+  "group": "enclosures" } %}
 
 The settings that can be changed are (and are cycled through by pressing the button):
 
 . _Light sensitivity_ (between 0 and 1023): A light reading below the threshold will be considered "dark" and will render the overall status as "unoccupied".
+
 . _IR Sensor Delay_: This is a delay in milliseconds that "blocks" any reading of the motion sensor after any change was detected (this is so that it does not flicker). Typically set to 5000ms, it means that once motion is detected, the motion sensor reading is considered positive regardless of what the sensor actually reports.
+
 . _Sonar Distance_ (in cm): A distance threshold is used to decide if sonar is detecting someone or not. Values less than the threshold are positive (occupied), while larger values than the threshold are negative (unoccupied).
+
 . _Exit Timout_ (in seconds): If the light was left on, and we detected occupancy, but no longer do -- how long should we consider the room still occupied?  If you make this number too small, the overall status will flicker as various sensors are triggered, but are then released. Setting this to 10-30 seconds is reasonable.  Remember, if the person using the bathroom turns off the light, the timeout is not used.
+
 . _Save Settings?_: Defaults to NO, but if YES is chosen, parameters are saved to EEPROM, so even if the unit reboots they persist and are used moving forward by that unit.
-. _Disable Radio?_: Sometimes it's convenient to configure the sensors alone, without the unit attempting to connect to the mothership (the display unit).  Set that to YES and radio will temporarily deactivate. This is not saved to EEPROM.
+. _Disable Radio?_: Sometimes it's convenient to configure the sensors alone, without the unit attempting to connect to the dmothership (the display unit).  Set that to YES and radio will temporarily deactivate. This is not saved to EEPROM.
 
 === Observer Module Designs and Enclosures
 
@@ -163,7 +186,7 @@ The template files inside the enclosure folder of the project contain designs fo
   "url":  "https://raw.githubusercontent.com/kigster/Borat/master/images/module-observer/Observer-Final-Nano-Shield.jpg",
   "title": "Observer Second Module", "group": "enclosures" } %} {% lightbox_image {
   "url":  "https://raw.githubusercontent.com/kigster/Borat/master/images/module-observer/Observer-WoodenPanel-Prototype.jpg",
-  "title": "Retro Look", "group": "enclosures" } %}
+  "title": "Retro Look", "group": "enclosures", "clear": "after" } %}
 
 '''
 
@@ -177,7 +200,7 @@ The template files inside the enclosure folder of the project contain designs fo
   "url":  "https://raw.githubusercontent.com/kigster/Borat/master/images/module-observer/Observer-Module-3-Side.jpg",
   "title": "Third Module with Flexible Arm", "group": "enclosures" } %} {% lightbox_image {
   "url":  "https://raw.githubusercontent.com/kigster/Borat/master/images/module-observer/Observer-Module-3-Side.jpg",
-  "title": "Third Module with Flexible Arm", "group": "enclosures" } %}
+  "title": "Third Module with Flexible Arm", "group": "enclosures", "clear": "after" } %}
 
 '''
 
@@ -214,15 +237,16 @@ Tall spacers filled the box all the way to the top, pushed LED matrices flush wi
   "url":  "https://raw.githubusercontent.com/kigster/Borat/master/images/module-display/DisplayUnit-3.jpg",
   "title": "Display Assembly", "group": "enclosures" } %} {% lightbox_image {
   "url":  "https://raw.githubusercontent.com/kigster/Borat/master/images/module-display/DisplayUnit-4.jpg",
-  "title": "Display Assembly", "group": "enclosures" } %} {% lightbox_image {
-  "url":  "https://raw.githubusercontent.com/kigster/Borat/master/images/module-display/DisplayUnit-5.jpg",
-  "title": "Display Assembly", "group": "enclosures" } %}
-
+  "title": "Display Assembly", "group": "enclosures", "clear": "after" } %}
 '''
 
 == Conclusion
 
 What's the moral of the story?  Who am I kidding.
+
+{% lightbox_image {
+"url":  "https://raw.githubusercontent.com/kigster/Borat/master/images/module-display/DisplayUnit-5.jpg",
+"title": "Display Assembly", "group": "enclosures" } %}
 
 *It sure is nice to know if you can or can't use the restroom, without having to get up from your desk.*
 
@@ -237,3 +261,4 @@ Also -- please leave comments, feedback, and suggestions. All of those nice thin
 Thanks for reading,
 
 ---- Konstantin.
+

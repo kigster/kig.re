@@ -11,7 +11,7 @@ layout: default
         <div class="s-post-details">
           {% if page.post_image %}
           <div class="post-image mx-auto w-75 mt-3 my-5 shadow p-0 mb-5 bg-white rounded">
-            <img id="post-image" class="mx-auto d-block w-100" src="{{ page.post_image }}" alt="{{ page.title }}" />
+            <img id="post-image" class="mx-auto d-block w-100" src="{{ page.post_image }}" alt="{{ page.title }}"/>
           </div>
           {% endif %}
           <div class="entry-content">
@@ -28,6 +28,7 @@ layout: default
         </div>
 
         {% if page.comments == true %}
+        <a name="comments-discussion"></a>
         <div class="comments-area pb-60 clearfix">
           <div class="container">
             <div class="row">
@@ -46,8 +47,11 @@ layout: default
         <div class="small" id="toc">
           {% if page.asciidoc_toc %}
           <div id="content-toc">
+            <ul class="sectlevel1">
+              <li><a href="#comments">Post Comments <i class="fas fa-angle-double-right fa-1x"></i></a></li>
+            </ul>
             <ul class="section-nav">
-              {{ page.document | tocify_asciidoc: 3 }}
+              {{ page.document | tocify_asciidoc: 5 }}
             </ul>
           </div>
           {% endif %}

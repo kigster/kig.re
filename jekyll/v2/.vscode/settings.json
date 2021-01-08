@@ -10,5 +10,6 @@
     "Ventable",
     "wanelo",
     "woodham"
-  ]
+  ],
+  "asciidoc.preview.useEditorStyle": false
 }

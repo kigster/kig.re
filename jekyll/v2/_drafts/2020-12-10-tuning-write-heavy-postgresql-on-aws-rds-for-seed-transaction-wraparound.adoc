@@ -1,0 +1,80 @@
+= Preventing the dreaded PostgreSQL TXID Wraparound Downtime on AWS RDS
+:favicon: /assets/images/site/favicon.png
+:page-asciidoc_toc: true
+:page-author_id: 1
+:page-categories: ["databases", "scalability", "devops", "cloud"]
+:page-comments: true
+:page-layout: post
+:page-liquid: true
+:page-title: "Preventing the dreaded PostgreSQL TXID Wraparound Downtime on AWS RDS"
+:page-post_image: /assets/images/posts/postgres/postgresql-post.jpg
+:page-tags: ["postgresql", "freezing", "performance", "wraparound", "mvcc", "aws", "rds"]
+:icons: font
+:toc:
+:toclevels: 5
+:sectnums:
+:draft: true
+
+== Tuning Write-Heavy PostgreSQL on AWS RDS for Speed, while avoiding an impeding Transaction-Wraparound Disaster
+
+In this meaty post I hope to summarize a rather significant effort, consisting of weeks of research, in order to understand how to deal with the inevitable transaction wraparound issue on a very large (5TB+) database instance running PostgreSQL 11 on AWS RDS. This particular application is write-heavy, and not just write heavy, but "delete-heavy". Yes, deleting thousands of rows an hour is probably not the best use of an RDBMS, but in some cases there are good reasons for doing so.
+
+NOTE: I would like to thank my employer, https://fossa.com[FOSSA, Inc] for the permission to wri te and blog about this on my personal blog. A slightly edited version of this post also appears on Fossa's internal https://fossa.com/blog[Blog].
+
+== Database Size
+
+* The database in question supports an "always-on" application, where any downtime is highly undesirable.
+* Total size of the database is about 8TB.
+* The DB instance this runs on is `db.m5.24xl`, with 384GB of RAM.
+
+QUOTE: If you are having problems with a vacuum, you need to be doing more of it.
+
+
+== Post Outline
+
+1. DB Parameters and Behavior
+2. Vacuum, MVCC, TXID Wraparound Basics
+3. Key Settings
+4. Defaults
+5. Our Recommendations
+
+== Database Characteristics: Size, Load, Concurrency
+
+== Vacuum Freeze
+
+
+[source,psql]
+----
+-- autovacuum=on
+-- autovacuum_analyze_scale_factor=0.02
+-- autovacuum_analyze_threshold=5000
+-- autovacuum_freeze_max_age=750000000
+-- autovacuum_max_workers=5
+-- autovacuum_multixact_freeze_max_age=400000000
+-- autovacuum_naptime=1
+-- autovacuum_vacuum_cost_delay=0
+-- autovacuum_vacuum_cost_limit=10000
+-- autovacuum_vacuum_scale_factor=0.    05
+-- autovacuum_vacuum_threshold=10000
+-- autovacuum_work_mem=8000000
+-- log_autovacuum_min_duration=10000
+-- rds.force_autovacuum_logging_level=info
+-- vacuum_cleanup_index_scale_factor=0.1
+-- vacuum_cost_delay=0
+-- vacuum_cost_limit=200
+-- vacuum_cost_page_dirty=20
+-- vacuum_cost_page_hit=1
+-- vacuum_cost_page_miss=5
+-- vacuum_defer_cleanup_age=0
+-- vacuum_freeze_min_age=5000000
+-- vacuum_freeze_table_age=500000000
+-- vacuum_multixact_freeze_min_age=5000000
+-- vacuum_multixact_freeze_table_age=150000000
+
+set vacuum_freeze_min_age to 500000;
+set vacuum_freeze_table_age to 375000000;
+set vacuum_cost_delay to 0;
+set vacuum_cost_limit to 10000;
+set statement_timeout to 0;
+set maintenance_work_mem to '128GB';
+----

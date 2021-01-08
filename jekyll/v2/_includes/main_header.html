@@ -42,6 +42,13 @@
                 {% endfor %}
               </div>
             </div>
+              {% if page.reading_time %}
+                <div class="post-meta d-flex pt-30">
+                  <div class="post-sp-meta list-inline mx-auto my-0 text-center">
+                    <span class="btn btn-info btn-sm mb-1">#{{ page.reading_time }}</span>
+                  </div>
+                </div>
+              {% endif %}
             {% endif %}
           </div>
         </div>

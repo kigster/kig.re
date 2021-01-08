@@ -8,9 +8,12 @@ Rake.extend(TaskHelper)
 
 def ruby_environment
   env = {}
-  env['RUBYOPT'] = /^2\.7/.match?(RUBY_VERSION) ?
-      '-W:no-deprecated -W:no-experimental -W0' :
+  env['RUBYOPT'] =
+    if /^2\.7/.match?(RUBY_VERSION)
+      '-W:no-deprecated -W:no-experimental -W0'
+    else
       'W0'
+    end
   env
 end
 

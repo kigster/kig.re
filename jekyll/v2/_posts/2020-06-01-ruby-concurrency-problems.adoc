@@ -14,7 +14,6 @@
 :showtitle:
 :icons: font
 
-
 = Test your Understanding of Ruby Concurrency
 
 In one of the future blog posts, I plan on reviewing Ruby Concurrency as it stands in 2020. I have done several presentation on the subject, and what's most fascinating to me, is the wide variety of levels of understanding among engineers attending my talks. So I decided to put together this little "self-test": where you can figure out if you understand Ruby Concurrency well enough to plan a deployment for a very popular unnamed social network.
@@ -44,7 +43,7 @@ TIP: NOTE that your responses are recorded anywhere, they are just for you to se
 === Question
 
 1. **What's the ideal number of workers processes?** +
-We'll call this number of workers — `W`. + 
+We'll call this number of workers — `W`. +
 +
 2. **What's the ideal number of threads per process?** — +
 We'll call this number of threads — `T`.

@@ -12,9 +12,9 @@ require_relative 'logger_colors'
 module TaskHelper
   include UIWidgets
 
-  DEFAULT_NODE_VERSION = "v14.9.0"
+  DEFAULT_NODE_VERSION = "v15.5.1"
 
-  logger       = Logger.new(STDOUT)
+  logger       = Logger.new($stdout)
   logger.level = Logger::INFO
 
   ChildProcess.logger = logger
@@ -34,11 +34,11 @@ module TaskHelper
       raise "This task requires HomeBrew to be installed. 'which brew' returned #{brew}"
     end
 
-    sh 'command -V node 2>/dev/null 1>&2 || brew install node'
-    sh "[[ $(node --version) == '#{node_version}' ]] || brew upgrade node"
-    sh 'command -V gulp 2>/dev/null 1>&2 || npm install --global gulp-cli'
-    sh 'command -V prettier 2>/dev/null 1>&2 || npm install --global prettier'
-    sh 'bash -c "set +e; npm ls >/dev/null || npm install"'
+    sh 'command -v node 2>/dev/null 1>&2 || brew install node yarn'
+    sh "[[ $(node --version) == '#{node_version}' ]] || brew upgrade node yarn"
+    sh 'command -V gulp 2>/dev/null 1>&2 || yarn install --global gulp-cli'
+    sh 'command -V prettier 2>/dev/null 1>&2 || yarn install --global prettier'
+    sh 'yarn install'
     sh 'gulp build'
   end
 

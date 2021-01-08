@@ -123,7 +123,7 @@ module Jekyll
       private
 
       def generate_tag_html
-        %(<a href="#{image_url}"
+        %(<a href="#{image_url}"f
              style="#{a_style}"
              class="#{a_class}"
              data-lightbox="#{group}"
