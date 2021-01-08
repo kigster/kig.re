@@ -23,7 +23,6 @@
     overflow-x: visible;
     overflow-y: hidden;
 
-
     .section-nav {
       height: auto;
       margin: 0;
@@ -40,7 +39,7 @@
         padding: 0 !important;
         line-height: 0.8rem !important;
 
-        a {
+        a, a#post-comments {
           font-weight: 500;
           font-family: $font-menu;
           letter-spacing: -0.5;
@@ -84,7 +83,7 @@
       padding: 0;
       line-height: 1rem;
 
-      li > a {
+      li > a, a#post-comments {
         color: $nav-level1;
         font-weight: 1000 !important;
         font-size: 1.4rem;

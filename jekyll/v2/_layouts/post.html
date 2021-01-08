@@ -29,6 +29,7 @@ layout: default
 
         {% if page.comments == true %}
         <a name="comments-discussion"></a>
+        <h2>Disquss Forum — Participation is Welcomed!</h2>
         <div class="comments-area pb-60 clearfix">
           <div class="container">
             <div class="row">
@@ -48,9 +49,12 @@ layout: default
           {% if page.asciidoc_toc %}
           <div id="content-toc">
             {% if page.comments == true %}
-            <ul class="sectlevel1">
-              <li><a href="#comments-discussion"><i class="fas fa-angle-double-right fa-1x"> Post Comments</i></a></li>
+            <ul class="section-nav" style="margin-bottom: 50px !important;">
+              <ul class="sectlevel1">
+                <li><a href="#comments-discussion">Post Comments <i class="fas fa-angle-double-right fa-1x"></i></a></li>
+              </ul>
             </ul>
+            <div class="space"
             {% endif %}
             <ul class="section-nav">
               {{ page.document | tocify_asciidoc: 5 }}
