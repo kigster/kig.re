@@ -28,7 +28,7 @@ layout: default
         </div>
 
         {% if page.comments == true %}
-        <a name="scomments-discussion"></a>
+        <a name="comments-discussion"></a>
         <div class="comments-area pb-60 clearfix">
           <div class="container">
             <div class="row">
@@ -47,9 +47,11 @@ layout: default
         <div class="small" id="toc">
           {% if page.asciidoc_toc %}
           <div id="content-toc">
+            {% if page.comments == true %}
             <ul class="sectlevel1">
-              <li><a href="#comments-discussion">Post Comments <i class="fas fa-angle-double-right fa-1x"></i></a></li>
+              <li><a href="#comments-discussion"><i class="fas fa-angle-double-right fa-1x"> Post Comments</i></a></li>
             </ul>
+            {% endif %}
             <ul class="section-nav">
               {{ page.document | tocify_asciidoc: 5 }}
             </ul>
