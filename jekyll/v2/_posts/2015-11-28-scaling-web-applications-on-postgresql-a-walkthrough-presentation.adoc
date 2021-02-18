@@ -1,6 +1,6 @@
 :page-title: "Scaling Web Applications On Postgresql A Walkthrough Presentation"
 :page-author_id: 1
-:page-categories: ["programming"]
+:page-categories: ["programming", "ruby", "rails", "databases"]
 :page-comments: true
 :page-excerpt: "In this exciting and informative talk, presented at PgConf Silicon Valley 2015, Konstantin cut through the theory to deliver a clear set of practical solutions for scaling applications atop PostgreSQL, eventually supporting millions of active users, tens of thousands concurrently, and with the application stack that responds to requests with a 100ms average."
 :page-layout: post

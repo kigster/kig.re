@@ -97,7 +97,7 @@ pagination:
   enabled: true
   debug: false
   collection: "posts"
-  per_page: 10
+  per_page: 100
   permalink: "/pages/:num/" # Pages are simple html files
   title: ":title - page :num"
   limit: 0

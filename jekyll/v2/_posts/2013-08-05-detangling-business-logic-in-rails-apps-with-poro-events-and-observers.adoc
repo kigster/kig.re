@@ -1,7 +1,7 @@
 :page-title: "Detangling Business Logic in Rails Apps with PORO Events and Observers"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["programming"]
+:page-categories: ["programming","rails", "ruby"]
 :page-comments: true
 :page-excerpt: With any Rails app that evolves along with substantial user growth and active feature development, pretty soon a moment comes when there appears to be a decent amount of tangled logic, AKA technical debt.
 :page-layout: post

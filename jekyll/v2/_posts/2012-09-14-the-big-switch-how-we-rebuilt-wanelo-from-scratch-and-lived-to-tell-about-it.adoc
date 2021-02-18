@@ -1,6 +1,6 @@
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["devops", "programming"]
+:page-categories: ["devops", "programming", "rails", "ruby"]
 :page-comments: true
 :page-excerpt: In this post we share the details of what we did and what we learned, in case someone out there ever finds themselves in a similar situation, weighing the risks of either working with a legacy stack or going full steam ahead with a rewrite.
 :page-layout: post

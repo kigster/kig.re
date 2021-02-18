@@ -1,5 +1,5 @@
 :page-author_id: 1
-:page-categories: ["programming"]
+:page-categories: ["programming", "ruby"]
 :page-comments: true
 :date: 2014-11-21 00:00:00 +08:00
 :page-excerpt: LaserCutter & MakeABox.io — its a ruby gem and a website for making PDF designs of laser-cut boxes, which fit/snap in together at all edges using tabs that go in and out.  The output of the library is a PDF document. Typically next step would import that PDF into Adobe Illustrator for additions and touch ups, and then sent off to a laser cutter for the actual, well, cutting.

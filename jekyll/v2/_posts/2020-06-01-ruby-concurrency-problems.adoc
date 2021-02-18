@@ -1,7 +1,7 @@
 :favicon: /assets/images/site/favicon.png
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "concurrency"]
+:page-categories: ["programming", "concurrency", "ruby"]
 :page-comments: true
 :page-excerpt: "Test your understanding of how Ruby Concurrency works with these two simple multiple-choice questions."
 :page-layout: post

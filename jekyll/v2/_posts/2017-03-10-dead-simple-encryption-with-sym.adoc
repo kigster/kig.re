@@ -1,6 +1,6 @@
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming"]
+:page-categories: ["programming", "ruby"]
 :page-comments: true
 :page-excerpt: Most of us are familiar with the concept of application secrets, how important it is is not to commit those to your version control system, and how challenging it is to distribute development and production secrets across the dev team in a consistent and, most importantly, secure fashion. In this post we introduce a new Ruby Gem called 'Sym' for symmetric encryption.
 :page-layout: post

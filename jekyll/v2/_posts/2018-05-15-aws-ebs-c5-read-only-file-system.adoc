@@ -1,7 +1,7 @@
 :page-title: "C5 class instance on EC2: cannot create file: Read-only file system"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["devops"]
+:page-categories: ["devops", "cloud"]
 :page-comments: true
 :page-excerpt: In this short post I describe the read-only file system issue that happened to one of our C5 hosts, and how we fixed it.
 :page-layout: post
