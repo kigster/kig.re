@@ -72,7 +72,7 @@ namespace :jekyll do
   task serve: %i(clean deps watch)
 
   task :browser do
-    spawn 'sleep 20 && open http://0.0.0.0:4000'
+    spawn 'sleep 30 && open http://0.0.0.0:4000'
   end
 
   desc 'Starts Jekyll in serve --watch mode and opens the browser'

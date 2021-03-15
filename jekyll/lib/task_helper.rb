@@ -28,7 +28,10 @@ module TaskHelper
       'sudo apt update -yqq',
       'sudo apt install -yqq python nodejs gulp'
     ],
-    "Darwin" => [ 'command -v brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"' ]
+    "Darwin" => [ 
+      'command -v brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"',
+      'brew install --cask gulp'
+    ]
   }
 
   INSTALL = {
@@ -69,7 +72,7 @@ module TaskHelper
   end
 
   def have_command?(command)
-    result=`bash -c "source ~/.bashrc; command -v #{command} 2>/dev/null"`
+    result=`bash -c "source ~/.bash_profile; command -v #{command} 2>/dev/null"`
     result != ''
   end
 

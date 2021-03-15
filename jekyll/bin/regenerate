@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# vim: ft=bash
+
+[[ -d ${HOME}/.bashmatic ]] || bash -c "$(curl -fsSL https://bashmatic.re1.re); bashmatic-install -v"
+
+[[ -f ${HOME}/.bashmatic/init.sh ]] || {
+    echo "Can't find bashmatic even after installation."
+    exit 1
+}
+
+usage() {
+  info "USAGE: $0 <local desination folder>"
+  exit 1
+}
+
+source "${HOME}/.bashmatic/init.sh"
+[[ -z "$1" ]] && {
+  error "Top level kig.re installation folder is a required argument."
+  usage
+}
+
+export KIGRE_HOME="$( cd ${1}>/dev/null && pwd -P)"
+
+if [[ -z "${KIGRE_HOME}" || ! -d "${KIGRE_HOME}" ]] ; then
+    error "Folder ${KIGRE_HOME} not found."
+    exit 2
+fi
+
+build() {
+    set -xe
+    cd "${KIGRE_HOME}"
+    git pull --rebase
+    cd jekyll/v2
+    bundle install --path=.bundle/
+    bundle exec jekyll build
+    cd ../.. && ln -nfs jekyll/v2/_site site-v2
+    cd site-v2
+}
+
+build "$@"
+
