@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "description": "Personal blog based on primula responsive jekyll theme",
   "demo": "https://jekyll-primula.themeix.com",
-  "scripts": {},
+  "scripts": {
+    "build": "yarn run gulp"
+  },
   "repository": {
     "type": "git",
     "url": "git://github.com/kigster/kig.re"
@@ -21,7 +23,6 @@
     "del": "^4.1.1",
     "fancy-log": "^1.3.3",
     "fs": "0.0.2",
-    "gulp": "^4.0.0",
     "gulp-autoprefixer": "^6.1.0",
     "gulp-clean-css": "^4.3.0",
     "gulp-clean-dir": "^1.0.2",
@@ -46,6 +47,9 @@
   },
   "license": "MIT",
   "dependencies": {
+    "global": "^4.4.0",
+    "gulp": "^4.0.2",
+    "gulp-cli": "^2.3.0",
     "hotkeys-js": "^3.8.1"
   }
 }

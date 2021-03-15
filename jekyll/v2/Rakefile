@@ -16,3 +16,6 @@ load '../lib/tasks/jekyll.rake'
 
 task default: 'jekyll:preview'
 
+desc 'Install dependencies and generate the site into _site folder'
+task build: 'jekyll:generate'
+

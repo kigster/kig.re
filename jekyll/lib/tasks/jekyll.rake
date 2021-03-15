@@ -47,6 +47,7 @@ namespace :jekyll do
 
     threads.map(&:join)
 
+    sh 'cd _site && ln -s ~/share && cd -'
     sh 'chmod -R 755 _site/'
   end
 

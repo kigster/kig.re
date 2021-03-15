@@ -1,8 +1,10 @@
 # frozen_string_literal: true
+# vim: ft=ruby 
 
 require 'colored2'
 require 'childprocess'
 require 'forwardable'
+require 'etc'
 
 require_relative 'task_helper/executable'
 require_relative 'task_helper/runner'
@@ -19,6 +21,26 @@ module TaskHelper
 
   ChildProcess.logger = logger
 
+  BEFORE = {
+    "Linux" => [ 
+      'curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -',
+      'echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list',
+      'sudo apt update -yqq',
+      'sudo apt install -yqq python nodejs gulp'
+    ],
+    "Darwin" => [ 'command -v brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"' ]
+  }
+
+  INSTALL = {
+    "Linux" => 'sudo apt-get update -yqq; sudo apt-get -yqq install ',
+    "Darwin" => 'brew install '
+  }
+
+  UPGRADE = {
+    "Linux" => 'sudo apt-get -yqq upgrade ',
+    "Darwin" => 'brew upgrade '
+  }
+
   class << self
     def watch
       Runner.new(
@@ -28,25 +50,62 @@ module TaskHelper
     end
   end
 
+  def osname
+    @osname ||= Etc.uname[:sysname]
+  end
+
+  def install(package)
+    @install ||= INSTALL[osname]
+    sh("#{@install} #{package}")
+  end
+
+  def upgrade(package)
+    @upgrade ||= UPGRADE[osname]
+    sh("#{@upgrade} #{package}")
+  end
+
+  def osx?
+    osname == "Darwin"
+  end
+
+  def have_command?(command)
+    result=`bash -c "source ~/.bashrc; command -v #{command} 2>/dev/null"`
+    result != ''
+  end
+
   def install_nodejs_dependencies(node_version: DEFAULT_NODE_VERSION)
-    brew = `which brew`.chomp
-    if brew.nil? || !brew.end_with?('brew')
-      raise "This task requires HomeBrew to be installed. 'which brew' returned #{brew}"
+    BEFORE[osname].each do |command|
+      sh command
     end
 
-    sh 'command -v node 2>/dev/null 1>&2 || brew install node yarn'
-    sh "[[ $(node --version) == '#{node_version}' ]] || brew upgrade node yarn"
-    sh 'command -V gulp 2>/dev/null 1>&2 || yarn install --global gulp-cli'
-    sh 'command -V prettier 2>/dev/null 1>&2 || yarn install --global prettier'
+    if osx?
+      brew = `which brew`.chomp
+      if brew.nil? || !brew.end_with?('brew')
+        raise "This task requires HomeBrew to be installed. 'which brew' returned #{brew}"
+      end
+    end
+
+    install 'nodejs' unless have_command? 'node' 
+    upgrade 'nodejs'
+
+    install 'yarn' unless have_command? 'yarn'
+    upgrade 'yarn'
+
+    install 'gulp' unless have_command? 'gulp'
+    upgrade 'gulp'
+
+    sh 'yarn global add gulp-cli'
+    sh 'yarn global add prettier'
+
     sh 'yarn install'
-    sh 'gulp build'
+    sh 'yarn build'
   end
 
   def generate_new_post(args)
     title = args[:title]
     if title.nil?
       err = "Error: #{'title is required.'.red}\n" \
-            "Usage: #{'rake \'jekyll:new[My Fancy New Title]\''.bold.green}"
+        "Usage: #{'rake \'jekyll:new[My Fancy New Title]\''.bold.green}"
       raise err
     end
     file_title = title.gsub(/ /, '_').gsub(/[^a-zA-Z0-9\-_]/, '').downcase
