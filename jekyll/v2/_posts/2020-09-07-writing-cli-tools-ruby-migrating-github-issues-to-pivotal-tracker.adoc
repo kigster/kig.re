@@ -1,14 +1,14 @@
 :favicon: /assets/images/site/favicon.png
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "ruby"]
+:page-categories: [programming]
 :page-comments: true
 :page-title: "Writing command-line utilities in Ruby."
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/ruby/pt.png
 :page-quote: "I am prepared for the worst, but hope for the best." ― Benjamin Disraeli, British politician
-:page-tags: [github, api, gems, cli, pivotal-tracker, migration, issues]
+:page-tags: [github, api, rubygems, cli, pivotal-tracker, migration, issues]
 :icons: font
 
 You may or may not know that I love writing CLI utilities in Ruby and open-sourcing them as ruby gems. You can install a ruby gem with *gem install name* on nearly any UNIX system, including a Mac.
@@ -26,7 +26,7 @@ I hoped to create an easy-to-extend ruby library that would let others add usefu
 A good way to kick off this post is to address the following questions:
 
 * What is this https://github.com/kigster/githuh[`githuh`]?
-* Why did I write it? 
+* Why did I write it?
 * Can it be useful to you?
 * And, perhaps most importantly — what did I learn by writing a CLI tool in Ruby, and how can I save you some time?
 
@@ -103,18 +103,18 @@ On one hand, we want to be rigorous with our tests, and executed our CLI command
 
 So how do you accomplish this?
 
-The answer is in the ingenous gem called https://github.com/cucumber/aruba[Aruba]. It https://relishapp.com/cucumber/aruba/v/0-11-0/docs/rspec/getting-started-with-rspec-and-aruba[integrates nicely with RSpec], and offers several important matchers for verifying the result of an external command execution. 
+The answer is in the ingenous gem called https://github.com/cucumber/aruba[Aruba]. It https://relishapp.com/cucumber/aruba/v/0-11-0/docs/rspec/getting-started-with-rspec-and-aruba[integrates nicely with RSpec], and offers several important matchers for verifying the result of an external command execution.
 
 The only caveat of this integration — is that it can be rather slow.
 
-If Aruba testing is slow for you, don't worry — there is a trick to it. This is what I want to showcase in this post. 
+If Aruba testing is slow for you, don't worry — there is a trick to it. This is what I want to showcase in this post.
 
 === Combining `RSpec` and `Aruba`
 
 Basically, Aruba has two primary modes of integration:
 
  1. https://relishapp.com/cucumber/aruba/v/0-11-0/docs/command/run-command[Launching a new UNIX process each time for each test], and
- 2. https://relishapp.com/cucumber/aruba/v/0-11-0/docs/command/run-commands-in-ruby-process[Reusing the existing process] by resetting its STDOUT, STDERR, etc. 
+ 2. https://relishapp.com/cucumber/aruba/v/0-11-0/docs/command/run-commands-in-ruby-process[Reusing the existing process] by resetting its STDOUT, STDERR, etc.
 
 Clearly, number 2 is what you want for performance. In order for you to be able to use this method, you must wrap your CLI application in a particular `Application::Launcher` class, which should have the following signature and methods:
 
@@ -122,15 +122,15 @@ Clearly, number 2 is what you want for performance. In order for you to be able 
 ----
 module Appplication
   class Launcher
-    attr_accessor :argv, 
-                  :stdin, 
-                  :stdout, 
-                  :stderr, 
+    attr_accessor :argv,
+                  :stdin,
+                  :stdout,
+                  :stderr,
                   :kernel
 
-    def initialize(argv, 
-                    stdin = STDIN, 
-                    stdout = STDOUT, 
+    def initialize(argv,
+                    stdin = STDIN,
+                    stdout = STDOUT,
                     stderr = STDERR,
                     kernel = Kernel)
 
@@ -145,13 +145,13 @@ module Appplication
     end
 
     def execute!
-      code = 0 
-      # runtime logic 
+      code = 0
+      # runtime logic
       # only generate output to self.stdout or self.stderr!
       # exception handling
     rescue StandardError => e
       # handle error
-    ensure 
+    ensure
       kernel.exit(code)
     end
   end
@@ -210,7 +210,7 @@ Before you write your first spec, I strongly recommend that you create a shared 
 ----
 # spec/support/aruba_helper.rb
 
-RSpec.shared_context 'Aruba Setup', 
+RSpec.shared_context 'Aruba Setup',
                      shared_context: :aruba_setup do
 
   let(:binary)  { 'bin/my-binary' }
@@ -226,14 +226,14 @@ RSpec.shared_context 'Aruba Setup',
 end
 
 RSpec.configure do |rspec|
-  rspec.include_context 'Aruba Setup', 
+  rspec.include_context 'Aruba Setup',
                         include_shared: true
 end
 ----
 
-What's happening here? 
+What's happening here?
 
-* First, we create a shared context `Aruba Setup`, where we define our binary executable, the command and its arguments, as well as define the `before()` clause that runs the command we specified. 
+* First, we create a shared context `Aruba Setup`, where we define our binary executable, the command and its arguments, as well as define the `before()` clause that runs the command we specified.
 
 * In the context of a specific spec we can override the `args` to be sometime else, and then test that we get the exact output we'd expect.
 
@@ -244,7 +244,7 @@ For instance, below we set the `args` to be `['--help']` and verify that the out
 # spec/commands/help_spec.rb
 require 'spec_helper'
 
-RSpec.describe Application::Commands::Help, 
+RSpec.describe Application::Commands::Help,
                type: :aruba do
   include_context 'Aruba Setup'
 
@@ -265,7 +265,7 @@ Here, we are testing a particular command — "Help". Notice how all we are doin
 
 One caveat of in-process testing is that your library must never call `exit()` without an explicit receiver, namely — the `kernel` attribute of the `Launcher` instance. In tests, you may want to swap out the `kernel` for a mock that allows you to verify expectations about the exit code of the program.
 
-The same applies to using the versions of `puts` and `print` without explicit receiver — instead, use the attributes `stderr` and `stdout` of `Launcher` for this. 
+The same applies to using the versions of `puts` and `print` without explicit receiver — instead, use the attributes `stderr` and `stdout` of `Launcher` for this.
 
 In fact, you might want to make `Launcher` a Singleton, so that at most only one copy exists. Unfortunately, this may cause problems with Aruba. If you can make Singleton pattern work with Launcher, please share your code in the comments!
 
@@ -275,29 +275,30 @@ The specialized uses of `puts`, `warn`, `print` and `exit` are perhaps the bigge
 
 NOTE: You can read the user documentation for this gem on the https://dry-rb.org/gems/dry-cli/master/[dry-rb] website.
 
-This gem supports commands and sub-commands by implementing command classes, which inherit from `Dry::CLI::Command`. 
+This gem supports commands and sub-commands by implementing command classes, which inherit from `Dry::CLI::Command`.
 
 A cool pattern is to setup an abstract `Base` class for your commands, where you can place shared flags using the `self.inherited` callback, like so:
 
-```ruby
+[source,ruby]
+----
 module Commands
-  class Base < Dry::CLI::Command    
+  class Base < Dry::CLI::Command
     class << self
       def inherited(base)
         super
         base.instance_eval do
-          option :api_token, 
-                required: false, 
+          option :api_token,
+                required: false,
                 desc: "Github API token"
 
-          option :per_page, 
-                required: false, 
-                default: 10, 
+          option :per_page,
+                required: false,
+                default: 10,
                 desc: "Page size"
 
-          option :verbose, 
-                type: :boolean, 
-                default: false, 
+          option :verbose,
+                type: :boolean,
+                default: false,
                 desc: 'Print verbose'
         end
       end
@@ -305,7 +306,7 @@ module Commands
   end
 
   attr_reader :api_token, :per_page, :client
-  
+
   # setup delegation to Launcher for output
   def_delegators :@launcher, :stdout, :stderr
 
@@ -320,11 +321,12 @@ module Commands
     )
   end
 end
-```
+----
 
 Then, implementing individual commands becomes really easy:
 
-```ruby
+[source,ruby]
+----
 module Commands
   class Info < Base
     desc "Print user information"
@@ -339,7 +341,7 @@ module Commands
     prefix.register "info", Commands::Info
   end
 end
-```
+----
 
 == Summary
 
@@ -347,8 +349,8 @@ In this post I want to share a tiny tool I wrote for migrating Github Issues to 
 
 Separately, I tried to show how I setup most of my CLI libraries for fast integration testing with Aruba and RSpec.
 
-Hopefully, this example is clear enough, and can help you add the proper integration testing with RSpec and Aruba whenever you find yourself needing to implement a CLI tool. 
+Hopefully, this example is clear enough, and can help you add the proper integration testing with RSpec and Aruba whenever you find yourself needing to implement a CLI tool.
 
-Questions? Comments? Please don't be shy and post them below. 
+Questions? Comments? Please don't be shy and post them below.
 
 Thanks!

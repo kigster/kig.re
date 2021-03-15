@@ -1,28 +1,54 @@
 :page-title: "The Case For Vertical Sharding"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["programming", "databases", "scalability", "rails", "ruby"]
+:page-categories: ["scalability"]
 :page-comments: true
 :page-excerpt: In this post I share the story of overcoming a massive scalability bottleneck from too many writes ino the Analytics database table used for Event collection, using Vertical Sharding.
 :page-layout: post
 :page-post_image: /assets/images/posts/abstract/shiny-db-cylinders.jpg
-:page-tags: ["sharding", "scalability", "postgresql"]
+:page-tags: ["sharding", "scalability", "postgresql", "databases", "rails", "ruby"]
 :page-asciidoc_toc: true
+:showtitle:
+:icons: font
 
 
 == Good Problems to Have
 
 https://wanelo.co[Wanelo]'s recent surge in popularity rewarded our engineers with a healthy stream of scaling problems to solve.
 
-Among the many performance initiatives launched over the last few weeks, vertical sharding has been the most impactful and interesting so far.
+Among the many performance initiatives launched over the last few weeks, **vertical sharding** helped us get over the hump at a critical juncture, because it was relatively easy to identify, implement and deploy.
 
-By _vertical sharding_ we mean a process of increasing application scalability by separating out some number of tables from the main database and into a dedicated database instance to spread both read and write load.
+=== Sharding Horizontally
 
-Vertical sharding is often contrasted with "horizontal" sharding, where higher scalability is achieved by adding servers with identical schema to host a slice of the available data.
+**Horizontal Sharding** generally refers to the approach to scaling a high-concurrency applications by distributing its state (a.k.a. — the data) across many smaller "shards", such as database instances with identical schema, but containing a different portion of the data.
 
-Horizontal sharding is generally a great long-term solution if the architecture supports it, but vertical sharding can often be done quicker and can buy you some time to implement a longer-term redesign.
+Horizontal sharding is often the final step in scaling a large distributed system, because it requires in-depth knowledge of access patterns of the underlying data, which may be hard to know in advance.
 
-=== To the Limit
+NOTE: In fact, at Wanelo we did end up https://github.com/wanelo/sequel-schema-sharding[sharding our largest database table `saves` horizontally] using the custom-built extension gem to the https://sequel.jeremyevans.net/[Sequel Ruby Gem].
+
+
+=== What is Vertical Sharding
+
+By _vertical sharding_ we mean a **process of increasing application scalability by separating out some number of tables from the main database and into a dedicated database instance to spread both read and write load.**
+
+Vertical sharding is often contrasted with "horizontal" sharding, because vertical sharding can often be done quicker and can buy you some time to implement a longer-term scalability fixes.
+
+Some of the reasons why vertical sharding works may be obvious, but some may be less so. By moving high-read/write tables out into their own database instance you get:
+
+* Writes are now balanced between two servers.
+
+* Fewer writes to each database means that there is less data streaming to read-replicas. These now have no issues catching up to the master.
+
+* A smaller database means that a larger percentage of the database fits in RAM, reducing filesystem I/O. This makes reads less expensive.
+
+* Filesystem I/O can be cached in the ARC more efficiently, reducing physical disk I/O. This also makes reads less expensive.
+
+* Database query caching is now tuned to the load of each database. Radically different access patterns on a single database causes cache eviction.
+
+
+The downsides of vertical sharding is the fact that if your codebase relied on any SQL JOINs across the given table, they must be changed/rewritten to not to JOINs and instead do multiple operations in sequence.
+
+== How we got there
 
 Under high application load, there is a physical limit on how many writes a single database server can take per second. Of course it depends on the type of RAID, file system and so on, but regardless, there is a hard limit.
 
@@ -40,9 +66,9 @@ Splitting reads and writes made our database layer a distributed system, putting
 
 In more practical terms, we needed to reduce the write load on the master to allow our replicas to catch up, especially during peak traffic.
 
-==== Finding It
+=== Finding It
 
-We looked at where all the writes were coming from using the amazing http://www.postgresql.org/docs/9.2/static/pgstatstatements.html[pg_stat_statements] PostgreSQL library, and it was one of two tables in our schema receiving upwards of 150 inserts per second (our database was doing about 4K commits per second at the time, which can be deduced by comparing xact_commit values in the http://www.postgresql.org/docs/9.2/static/monitoring-stats.html#PG-STAT-DATABASE-VIEW[pg_stat_databases] view).
+We looked at where all the writes were coming from using the amazing http://www.postgresql.org/docs/9.2/static/pgstatstatements.html[`pg_stat_statements`] PostgreSQL library, and it was one of two tables in our schema receiving upwards of 150 inserts per second (our database was doing about 4K commits per second at the time, which can be deduced by comparing xact_commit values in the http://www.postgresql.org/docs/9.2/static/monitoring-stats.html#PG-STAT-DATABASE-VIEW[`pg_stat_databases`] view).
 
 The graph below shows the day-over-day growth of reads on one of the largest tables in our database, and the one we moved out.
 
@@ -52,18 +78,22 @@ This read- and write-heavy table was rather large in size, and also had four ind
 
 Our day-over-day growth projected over the rate of inserts was not sustainable for a database also handling every other type of read and write operation for our application.
 
-So once we identified this table as the one we wanted to split, we put together the following plan.
 
-==== Doin' It
+=== Splitting it Up
+
+So once we identified this table as the one we wanted to split, we put together the following plan:
 
 . Go through our application code (Rails 3.2) and replace any joins involving this table with a helper method on that model.
+
 . Each helper method would assume that the table "lived" in its own database, and so queries would be broken up into two or sometimes three separate fetches based on the ActiveRecord model's database connection.
+
 . Add an "establish_connection" call at the top of this ActiveRecord model, to connect it to the dedicated database defined in database.yml (even in development, and tests).
+
 . Go through the app and fix all the broken tests :)
 
 Team members http://wanelo.com/atasay[Atasay] and http://wanelo.com/kaan[Kaan] pair-programmed over the weekend and knocked out most of the required changes. Once all of the tests were passing with a 2-database configuration, we felt validated that this approach was working, and started thinking about the deployment.
 
-==== Deployinating It
+=== Deploying It
 
 Here the "a-ha" moment came when we realized that one of the replicas for our main schema could be promoted to be the master database of the new schema.
 
@@ -81,7 +111,7 @@ With some followup:
 . Delete unused tables in the sharded database.
 . Delete the sharded table from the main database.
 
-==== Measuring It
+=== Measuring It
 
 After the deploy we discovered that the new master database needed to have analyze run on the table for it to perform adequately, although it was also just warming up the filesystem ARC cache. After that initial warming period, the site hummed along as usual and the next day we were greeted by dramatically dropped I/O on all databases involved, a much faster website latency, and more blissfully obsessed users than ever.
 
@@ -89,28 +119,25 @@ In this graph below of virtual filesystem reads and writes on our master databas
 
 image::http://media.tumblr.com/ba2729c6f8738168f8a49b301d4cd5f7/tumblr_inline_mhmyeaJ9Av1qz4rgp.png[image]
 
-While this provides us with some room to grow, we know that sharding this large table horizontally is just around the corner.
+While this provides us with some room to grow, we know that a more permanent solution will be needed sooner or later.
 
-==== Understanding It
+A more permanent solution would require one of the following approaches:
 
-Some of the reasons why vertical sharding works may be obvious, but some may be less so:
+1. Using time-based partitioning so that old partitions can be dropped concurrently to free up database space.
+2. Moving the data into an alternative storage better suited for time series data
+3. Sharding the data horizontally
 
-* Writes are now balanced between two servers.
-* Fewer writes to each database means that there is less data streaming to read-replicas. These now have no issues catching up to the master.
-* A smaller database means that a larger percentage of the database fits in RAM, reducing filesystem I/O. This makes reads less expensive.
-* Filesystem I/O can be cached in the ARC more efficiently, reducing physical disk I/O. This also makes reads less expensive.
-* Database query caching is now tuned to the load of each database. Radically different access patterns on a single database causes cache eviction.
 
-==== Thinking About It
+=== Service Boundary
 
 As we keep growing, this table is destined to become a standalone web service, behind a clean JSON API which will provide an abstraction above its (future) horizontally sharded implementation. Who knows what data store it will use then. We're big fans of PostgreSQL, but that's the beauty of using APIs -- whether it's PostgreSQL, Redis, Cassandra or even a filesystem datastore, the API can stay the same. Today we made a small step toward this architecture.
 
-Feel free to leave a comment with questions or suggestions.
-
-==== Endnotes
+== Foonote: Current Stack
 
 We use PostgreSQL 9.2.2 and are happily hosted on the http://joyent.com/products/joyent-cloud[Joyent Public Cloud]. We run on Rails 3.2 and Ruby 1.9.3.
 
 For splitting database reads and writes to read-replicas, we are using https://github.com/taskrabbit/makara[Makara] (https://www.taskrabbit.com/[TaskRabbit]'s open-sourced Ruby gem), which we https://github.com/wanelo/makara[forked] for use with PostgreSQL.
 
--http://wanelo.com/kigster[Konstantin]
+'''
+
+Written by http://github.com/kigster[Konstantin Gredeskoul], 2012.

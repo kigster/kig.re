@@ -1,13 +1,16 @@
 :page-title: "C5 class instance on EC2: cannot create file: Read-only file system"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["devops", "cloud"]
+:page-categories: ["devops"]
 :page-comments: true
 :page-excerpt: In this short post I describe the read-only file system issue that happened to one of our C5 hosts, and how we fixed it.
 :page-layout: post
 :page-post_image: /assets/images/posts/aws/nvme-disks.jpg
-:page-tags: ["aws", "ec2", "ubuntu"]
+:page-tags: ["aws", "ec2", "ubuntu", "cloud", "troubleshooting"]
 :page-asciidoc_toc: true
+:page-toc:
+:showtitle:
+:icons: font
 
 This post describes how I was able to fix the "read-only filesystem" issue on one of my C5 instances in AWS EC2.
 
@@ -23,8 +26,10 @@ But I have some alternative motives too: I'd love to rant to you about how incom
 You try to run commands on your machine, but all you get back is:
 
 [source,bash]
+----
 $ touch file
 Error: read only file system
+----
 
 === What the hell is going on?
 
@@ -47,8 +52,10 @@ Well, that was a flop. Nice try AWS. Next time -- try a bit harder, will you?
 Now, if you are experiencing the same problem I suggest you run the following command:
 
 [source,bash]
- $ mount -l | grep nvme
- /dev/nvme0n1p1 on / type ext4 (ro,relatime,data=ordered) [cloudimg-rootfs]
+----
+$ mount -l | grep nvme
+/dev/nvme0n1p1 on / type ext4 (ro,relatime,data=ordered) [cloudimg-rootfs]
+----
 
 The command which assumes your instance uses SSD local drives, which are typically provided by the NVME (Non-Volatile Memory Express) drives.
 
@@ -67,6 +74,7 @@ That's a possibility. Unlikely, since they are supposed to be using SSDs that ar
 Anyway, from my early Linux days (I installed my first Linux in 1996, I think, from 80 floppy disks, really), I remember the über helpful `fsck` command. If you type `fsck<TAB><TAB>` you will see that there are a bunch of them:
 
 [source,bash]
+----
 $ fsck<TAB><TAB>
  fsck
  fsck.cramfs
@@ -81,6 +89,7 @@ $ fsck<TAB><TAB>
  fsck.btrfs
  fsck.ext2
  fsck.ext4
+----
 
 OK, so we just need to figure out which file system we are running, and then run the appropriate `fsck` utility.
 

@@ -6,11 +6,11 @@
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/cpp/c-cpp.jpg
-:page-tags: ["c++", "build-systems", "coding", "learning"]
+:page-tags: ["c++", "build-systems", "coding", "learning", "programming"]
 :page-title: "C++ Newbie Tour: Getting Started with C++ on Mac OSX"
-:page-toc: 
+:page-toc:
 :showtitle:
-:icons: fontm
+:icons: font
 
 In this post we'll explore some of the things that beginner C++ programmers (but not general beginner programmers) might find useful in getting quickly up to speed. We will look at which compilers support newer C++ standards c++11 and c++14 and the difference between linker and compiler, as well as dynamic vs static library. Finally, we'll offer a C++ project template you can use in your own projects.
 
@@ -30,13 +30,13 @@ First things first. Have you ever used a proper IDE?
 
 === What's an IDE?
 
-An IDE (Integrated Graphical Environment) — is a software that is effectively a Code Editor, that typically includes many additional features that assist in things like — refactoring, writing and running unit tests, navigating to the function/method/class definition with a single click, looking up documentation for whatever is under the cursor, automatically reformatting the code, debugging step by step, and finally — compiling and packaging the software for release. 
+An IDE (Integrated Graphical Environment) — is a software that is effectively a Code Editor, that typically includes many additional features that assist in things like — refactoring, writing and running unit tests, navigating to the function/method/class definition with a single click, looking up documentation for whatever is under the cursor, automatically reformatting the code, debugging step by step, and finally — compiling and packaging the software for release.
 
-This is a lot of stuff! When people tell me they professionally code using a basic text editor, such as Sublime, I get a bit suspicious because it tells me the person is either OK with a lot of tedious manual labor (which IDEs can save you from),  or they simply don't know what's out there. If this revelation happens during an interview, you can pack up and go home. Am I being judgy? Indubitably. Am I wrong to be judgy while interviewing a candidate? No, because judging is what the job interview is all about. 
+This is a lot of stuff! When people tell me they professionally code using a basic text editor, such as Sublime, I get a bit suspicious because it tells me the person is either OK with a lot of tedious manual labor (which IDEs can save you from),  or they simply don't know what's out there. If this revelation happens during an interview, you can pack up and go home. Am I being judgy? Indubitably. Am I wrong to be judgy while interviewing a candidate? No, because judging is what the job interview is all about.
 
 This is why this section is important. It's important to get started right.
 
-While I am on a Mac with the latest Mac OS-X and the required for any development  https://developer.apple.com/xcode/[Xcode Developer tools], I much prefer to use https://www.jetbrains.com/products.html#type=ide[JetBrains IDEs] for programming in almost any language. 
+While I am on a Mac with the latest Mac OS-X and the required for any development  https://developer.apple.com/xcode/[Xcode Developer tools], I much prefer to use https://www.jetbrains.com/products.html#type=ide[JetBrains IDEs] for programming in almost any language.
 
 I lean on the more light-weight https://code.visualstudio.com/[Microsoft's Visual Studio Code] for when I want to peek at a project. But for heavy duty development (read: large codebases) I generally prefer a JetBrains IDE. For example, When coding in Ruby, using https://www.jetbrains.com/ruby/[RubyMine] I can generally out-code and out-refactor almost any VI user out there :) Feel free to challenge me!
 
@@ -45,7 +45,7 @@ Some additional IDEs based on the Operating System:
 Windows:: If you are on Windows, you #1 IDE is likely to be https://visualstudio.microsoft.com/vs/mac/[Microsoft Visual Studio], often referred to as `mscode`, not to be confused with the Visual Studio Code mentioned above, which is referred to as `vscode`.
 
 Mac:: On a Mac, your default IDE is always:
-* https://developer.apple.com/xcode/ide/[XCode], and is a required install before any development may happen. 
+* https://developer.apple.com/xcode/ide/[XCode], and is a required install before any development may happen.
   {% lightbox_image {
     "clear": "none",
     "asciidoc": true,
@@ -79,14 +79,14 @@ Cross-Platform:: Here you always have:
     "title": "Visual Studio Code"
     } %}
 
-  * https://visualstudio.microsoft.com/vs/mac[Microsoft Visual Studio] (Mac / Windows). 
+  * https://visualstudio.microsoft.com/vs/mac[Microsoft Visual Studio] (Mac / Windows).
     {% lightbox_image {
     "clear": "before",
     "asciidoc": true,
     "url": "posts/cpp/mscode-cpp.gif",
     "title": "MS Visual Studio"
     } %}
-  
+
   * https://www.vim.org/[Vim] — terminal or GUI, generally an editor, but a myriad of plugins turn it in a powerful IDE.
     {% lightbox_image {
     "clear": "before",
@@ -96,7 +96,7 @@ Cross-Platform:: Here you always have:
     } %}
 
   * https://atom.io/[Atom]
-  
+
   * https://www.sublimetext.com/[Sublime Text] — also generally a code editor, not an IDE, but plugins help blur the line.
 
 ==== What shall we use here?
@@ -167,7 +167,7 @@ Many things have changed in C++ since it was, just c++. So it's kind of importan
 
 Our test file will be called `pass:c[c++ver.cpp]`, and it's contents will look like this below. It simply uses a macro `__cplusplus` to determine the version, and prints it out:
 
-[source,clike]
+[source,c]
 ----
 #include <iostream>
 int main(){
@@ -223,7 +223,7 @@ As a fun experiment, if we replace `std::cout` with `printf`, and instead of imp
 
 The code now looks like this:
 
-[source,clike]
+[source,c]
 ----
 #include <stdio.h>
 int main(){

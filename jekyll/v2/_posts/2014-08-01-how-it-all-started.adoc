@@ -1,13 +1,15 @@
 :page-title: "How It All Started"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["hardware", "programming"]
+:page-categories: ["arduino"]
 :page-comments: true
 :page-excerpt: In this post I share the story of how I got myself into Hardware programming with Arduino.
 :page-layout: post
 :page-post_image: /assets/images/posts/robots/robo-mania-header.jpg
-:page-tags: ["arduino", "c++", "robots"]
+:page-tags: ["robots", "c++", "electronics", "hardware"]
 :page-asciidoc_toc: true
+:showtitle:
+:icons: font
 
 
 

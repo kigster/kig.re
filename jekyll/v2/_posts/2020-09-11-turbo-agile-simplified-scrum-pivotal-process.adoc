@@ -1,7 +1,7 @@
 :favicon: /assets/images/site/favicon.png
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "process", "agile"]
+:page-categories: [process]
 :page-comments: true
 :page-title: "Turbo Agile™: Optimizing Efficiency of the Engineering Process for Maximum Velocity."
 :page-layout: post

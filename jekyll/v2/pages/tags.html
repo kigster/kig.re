@@ -9,7 +9,7 @@ add_to_menu: true
 
 <div class="main-content-area clearfix mt-100">
   <div class="tag-post-counter container">
-    {% assign tags = site.tags  %}
+    {% assign tags = site.tags %}
     {% for tag in tags %}
     {% assign tag_name = tag[0] %}
     {% assign post_count = site.tags[tag_name].size %}

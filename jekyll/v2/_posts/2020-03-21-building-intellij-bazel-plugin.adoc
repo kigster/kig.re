@@ -1,14 +1,14 @@
 = Building IntelliJ Bazel Plugin from Sources
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: [programming]
+:page-categories: ["programming"]
 :page-comments: true
 :page-excerpt: "Overview of Bazel support in IntelliJ Family of products, and instructions on how to build the plugin from sources."
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/bazel/bazel-build.png
 :page-quote: "I love deadlines. I like the whooshing sound they make as they fly by." - Douglas Adamso
-:page-tags: [bazel, intellij, docker, build-systems, ide]
+:page-tags: [bazel, intellij, docker, build-systems, ide, plugins]
 :page-title: Building IntelliJ Bazel Plugin from Sources
 :showtitle:
 :icons: font

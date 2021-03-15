@@ -1,13 +1,15 @@
 :page-title: "Twelve Step Program For Scaling Web Applications On PostgreSQL"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["programming", "databases","rails", "ruby"]
+:page-categories: ["scalability"]
 :page-comments: true
 :page-excerpt: In this exciting and informative talk, presented at PgConf Silicon Valley 2015, Konstantin cut through the theory to deliver a clear set of practical solutions for scaling applications atop PostgreSQL, eventually supporting millions of active users, tens of thousands concurrently, and with the application stack that responds to requests with a 100ms average. He will share how his team solved one of the biggest challenges they faced: effectively storing and retrieving over 3B rows of 'saves' (a Wanelo equivalent of Instagram's likes or Pinterest's pins), all in PostgreSQL, with highly concurrent random access.
 :page-layout: post
 :page-post_image: /assets/images/posts/postgres/postgresql-cover.jpg
-:page-tags: ["postgresql", "scalability", "performance"]
+:page-tags: ["postgresql", "scalability", "performance", "databases","rails", "ruby"]
 :page-asciidoc_toc: true
+:showtitle:
+:icons: font
 
 
 On Tuesday night this week Wanelo hosted a monthly meeting of http://meetup.com/postgresql-1/[S]

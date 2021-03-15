@@ -111,8 +111,8 @@ module TaskHelper
         "Usage: #{'rake \'jekyll:new[My Fancy New Title]\''.bold.green}"
       raise err
     end
-    file_title = title.gsub(/ /, '_').gsub(/[^a-zA-Z0-9\-_]/, '').downcase
-    filename   = "_posts/#{Time.now.strftime('%Y-%m-%d')}-#{file_title}.md"
+    file_title = title.gsub(/[ _]/, '-').gsub(/[^a-zA-Z0-9\-]/, '').downcase
+    filename   = "_posts/#{Time.now.strftime('%Y-%m-%d')}-#{file_title}.adoc"
     b          = binding
     info "Generating your new blog post!\n"
     info 'Filename: ' + filename.to_s.bold.green

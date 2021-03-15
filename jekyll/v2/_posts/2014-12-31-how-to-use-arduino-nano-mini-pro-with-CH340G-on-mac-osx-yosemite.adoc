@@ -1,16 +1,17 @@
 :page-author_id: 1
-:page-categories: ["programming", "hardware"]
+:page-categories: ["arduino"]
 :page-comments: true
 :date: 2014-12-31 00:00:00 +08:00
 :doctype: book
 :page-excerpt: Recent versions of cheap Arduino clones have been coming out with a different USB/Serial chip, which replaces the usual FTDI. The chipset is called CH340G and this post explains how to install the drivers for it on both Mac and Windows.
 :page-layout: post
 :page-post_image: /assets/images/posts/arduino/nano-ch340g-top.jpg
-:page-tags: ["arduino", "coding", "c++"]
+:page-tags: ["coding", "c++", "hardware", "drivers", "CH340G" ]
 :page-title: "How To Use Arduino Nano Mini Pro With CH340G On Mac Osx Yosemite"
 :page-liquid:
 :page-asciidoc_toc: true
-
+:showtitle:
+:icons: font
 :hide-uri-scheme:
 
 == Introduction -- What is CH340G?

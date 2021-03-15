@@ -67,5 +67,5 @@ module TaskHelper
 
   GULP_WATCH_COMMAND = Executable.new('gulp watch').freeze
 
-  NEW_BLOG_TEMPLATE = ->() { ERB.new(File.read('_templates/post.md.erb')) }
+  NEW_BLOG_TEMPLATE = ->() { ERB.new(File.read('_templates/post.adoc.erb')) }
 end

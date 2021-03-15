@@ -1,20 +1,20 @@
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["devops", "programming", "rails", "ruby"]
+:page-categories: ["scalability"]
 :page-comments: true
 :page-excerpt: In this post we share the details of what we did and what we learned, in case someone out there ever finds themselves in a similar situation, weighing the risks of either working with a legacy stack or going full steam ahead with a rewrite.
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/misc/wanelo.png
-:page-tags: ["coding"]
+:page-tags: ["sharding", "scalability", "postgresql", "databases", "rails", "ruby"]
 :page-title: "The Big Switch How We Rebuilt Wanelo From Scratch And Lived To Tell About It"
 :showtitle:
-:icons: fontm
+:icons: font
+
 
 The http://wanelo.com[Wanelo] you see today is a completely different website than the one that existed a few months ago. It's been rewritten and rebuilt from the ground up, as part of a process that took about two months. We thought we'd share the details of what we did and what we learned, in case someone out there ever finds themselves in a similar situation, weighing the risks of either working with a legacy stack or going full steam ahead with a rewrite.
 
 == The Cost of Success
-:sectnums!:
 
 === Wanelo Version 1
 
@@ -138,4 +138,6 @@ Hope this post helps you make the right decision in your situation, if you ever 
 
 Stay tuned for more juicy tidbits about Wanelo's technology and team on this blog.
 
--http://wanelo.com/kigster[Konstantin]
+'''
+
+Written by http://github.com/kigster[Konstantin Gredeskoul], 2012.

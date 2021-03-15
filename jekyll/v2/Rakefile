@@ -1,14 +1,13 @@
 # frozen_string_literal: true
 
-ENV['RUBYOPT'] = 'W0'
+ENV['RUBYOPT'] = "W0 -I #{ File.expand_path('../lib', __dir__)}"
 
 require 'colored2'
 require 'rake'
 require 'erb'
 require 'yaml'
-# require 'hashie/mash'
 
-require_relative '../lib/task_helper'
+require File.expand_path('../lib/task_helper', __dir__)
 
 load '../lib/tasks/deploy.rake'
 load '../lib/tasks/docker.rake'
@@ -19,3 +18,13 @@ task default: 'jekyll:preview'
 desc 'Install dependencies and generate the site into _site folder'
 task build: 'jekyll:generate'
 
+namespace :posts do
+  task :bashmatic do
+    system("bash -c '[[ -d #{Dir.home}/.bashmatic ]] || curl -fsSL https://bashmatic.re1.re | bash -c'")
+  end
+
+  desc 'Convert ADOC to PDF'
+  task :pdf, [:title] => [:bashmatic] do |_t, args|
+    generate_new_post(args)
+  end
+end

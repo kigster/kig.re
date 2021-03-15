@@ -1,13 +1,16 @@
 :page-title: "Traktor File Management Fixing Could Not Read Collection Playlist File Error"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["music"]
+:page-categories: ["making-music"]
 :page-comments: true
 :page-excerpt: Wrestling with Native Instruments Traktor file management — playlists and organizing music.
 :page-layout: post
 :page-post_image: /assets/images/posts/traktor/traktor-screenshot.png
-:page-tags: ["traktor", "dj", "file-management"]
+:page-tags: ["traktor", "making-music", "file-management", "native-instruments"]
 :page-asciidoc_toc: true
+:showtitle:
+:icons: font
+
 
 I'll begin by saying that I love Native Instruments, and software and hardware that they make. Not all of it is a hit, but overall, the company is definitely one of the undisputed leaders and innovators in the Digital Audio space.  I own Komplete versions 2 to 10, Traktor S4, S5, F1, Kore2 and a few others.
 

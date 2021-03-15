@@ -1,17 +1,17 @@
 :favicon: "/assets/images/site/favicon.png"
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "ruby", "rails"]
+:page-categories: ["programming"]
 :page-comments: true
 :page-title: "Yes! It's 2021, and Ruby 3.0, and Ruby on Rails 6.1 are alive and thriving. Are you?"
 :page-layout: post
 :page-liquid: true
 :page-post_image: /assets/images/posts/rails/ruby-on-rails.png
-:page-tags: ["ruby", "rails", "software"]
+:page-tags: ["ruby", "rails", "software", "open-source", "web", "frameworks", "startups"]
 :icons: font
 
 
-The decision of which framework or language to choose from is not a simple one and rests on both the company values and project values. For simplicity's sake, we can refer to values or priorities. 
+The decision of which framework or language to choose from is not a simple one and rests on both the company values and project values. For simplicity's sake, we can refer to values or priorities.
 
 == What's more important?
 
@@ -33,7 +33,7 @@ Other languages don't have a single comprehensive web dev framework that automat
 
 === Hiring for Rails
 
-NOTE: Rails today is used to power nearly 3M websites worldwide according to the website https://trends.builtwith.com/. 
+NOTE: Rails today is used to power nearly 3M websites worldwide according to the website https://trends.builtwith.com/.
 
 Where do all of these engineers go? They will all be available for hire for decades to come.
 
@@ -52,16 +52,13 @@ New Rails sites come online all the time. 37Signals just recently launched a red
 
 NOTE: Personally, I would never use MySQL — I am a big PostgreSQL proponent for various reasons, from licensing to features, to scaling it. So that this blog post is my take on web development and Rails.
 
-== Summary 
+== So, is Rails Dying?
 
 So, NO — **I don't think it's dying, if anything it changed from being the cool new kid on the block to a "pro" athlete that nobody can beat at the game. Yet.**
 
-Look, people thought that NodeJS would beat Rails, but the poor value system in Javascript, a heavily fragmented ecosystem, poor testing practices, and the async hell leads to unreliable code throughout. I've seen this again and again. 
+Look, people thought that NodeJS would beat Rails, but the poor value system in Javascript, a heavily fragmented ecosystem, poor testing practices, and the async hell leads to unreliable code throughout. I've seen this again and again.
 
 Django is probably 2nd best choice of all shown, but it was always copying Rails' features to Python, and always a step behind, but never ahead. If you have a lot of people with Python knowledge, then, by all means, Django is a good choice. But that applies equally to Go and Rust. If you are outsourcing these apps, you want to optimize the cost of development, which is likely to be the cheapest with Rails and the fastest with Rails.
 
-— Konstantin
-
-February 1st, 2021.
-
+== Building with Rails in 2021.
 

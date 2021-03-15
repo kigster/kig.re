@@ -1,13 +1,15 @@
-:page-title: "Detangling Business Logic in Rails Apps with PORO Events and Observers"
+:page-title: "De-tangling Business Logic in Rails Apps with PORO Events and Observers"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["programming","rails", "ruby"]
+:page-categories: [programming]
 :page-comments: true
 :page-excerpt: With any Rails app that evolves along with substantial user growth and active feature development, pretty soon a moment comes when there appears to be a decent amount of tangled logic, AKA technical debt.
 :page-layout: post
 :page-post_image: /assets/images/posts/ruby/rails-models.png
-:page-tags: ["ruby", "rails", "observable", "ventable"]
+:page-tags: ["ruby", "rails", "observable", "events", "publish-subscribe"]
 :page-asciidoc_toc: true
+:showtitle:
+:icons: font
 
 
 == Business Logic in Rails.. Oh my!
@@ -222,3 +224,7 @@ In this case, there are a couple I can think of:
 * If "around" blocks are used, such as in a transaction, nested events may further obscure what happens inside the outer or inner transaction boundary.
 
 Having said that, our experience shows that a healthy mix of the Service design pattern and the events, provides the best-of-breed solution and achieving very modular approach to business logic modeling. It allows us to easily create new event types, and even more easily to configure any part of our app to be notified when the event fires.
+
+'''
+
+Written by http://github.com/kigster[Konstantin Gredeskoul], 2012.

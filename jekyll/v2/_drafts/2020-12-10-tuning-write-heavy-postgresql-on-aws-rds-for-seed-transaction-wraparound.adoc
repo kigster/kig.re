@@ -10,9 +10,7 @@
 :page-post_image: /assets/images/posts/postgres/postgresql-post.jpg
 :page-tags: ["postgresql", "freezing", "performance", "wraparound", "mvcc", "aws", "rds"]
 :icons: font
-:toc:
 :toclevels: 5
-:sectnums:
 :draft: true
 
 == Tuning Write-Heavy PostgreSQL on AWS RDS for Speed, while avoiding an impeding Transaction-Wraparound Disaster

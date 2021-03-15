@@ -6,6 +6,7 @@
 :page-title: "Short Bio"
 :page-add_to_menu: true
 :page-asciidoc_toc: true
+:icons: font
 
 == Short Bio
 
@@ -13,13 +14,13 @@ Me — is Konstantin Gredeskoul.  This is a, not-so-formal BIO.
 
 {% lightbox_image { "url" : "posts/misc/arkanoid.jpg",  "title": "Arkanoid for MS-DOS" } %}
 
-My first foray into computers came through my Dad, who was a computer programmer back in the USSR. His job required programming giant mainframes that controlled Soviet Nuclear power stations. And, in case you are wondering, no, not Chernobyl.
+My first foray into computers came through my dad, who was a computer programmer back in the USSR. His job required programming giant mainframes that controlled Soviet Nuclear power stations. And, in case you are wondering, no, not Chernobyl.
 
 When I was about 13 my school received a set of new computers, mostly dumb graphical terminals connected to a central computer under the teachers desk. For the following year I mastered the entire network, and even managed to write a drawing program sort of like "Paint", except you had to use keyboard to draw, since we didnt' have the mouse just yet.
 
 {% lightbox_image { "url" : "pages/ibm-pc.jpg",  "title": "IBM X86" } %}
 
-A few years later, my mothers Physics department acquired a clone of IBM x86, and I instantly fell in love. For years, a 14 yo boy was the only one who knew how to use the new and expensive computer that the department acquired. And use it I did. In the process, becoming the grand master of the incredible game called "Arkanoid".
+A few years later, my mother's physics department acquired a clone of IBM x86, and I instantly fell in love. For a few years that followed, a skinny 14-year old teenager was the only one who knew how to use the new and expensive computer that the department acquired. And use it I did. In the process, becoming the grand master of the incredible game called "Arkanoid".
 
 == College
 
@@ -27,12 +28,10 @@ During the years 1992-1995 I completed a mathematics degree from the https://www
 
 I was hacking on computers the entire time, but still manage to pass my exams. As soon as I was done with college, I decided I want to write software for a living.
 
-There was one particular influencer that I must acknowledge: sometime around 1995 I read a long and very detailed article about the career of Bill Gates. The very respectable magazine in question is... Playboy.
+There was one particular published piece that I must acknowledge as the core influence: sometime around 1995 I read a detailed article about the career of Bill Gates, titled **The Core Memory**. The very respectable magazine in question is... https://playboy.com[Playboy].
 
-[quote]
-"Remarkably, I found the entire interview online, and so if you care to read an article that changed my life, go ahead, {{ site.url }}assets/pdfs/bill-gates-interview.pdf[Interview with Bill Gates]".
 
----
+NOTE: Remarkably, I found the entire interview online, and so if you care to read an article that changed my life, go ahead, {{ site.url }}assets/pdfs/bill-gates-interview.pdf[Interview with Bill Gates (PDF)].
 
 == **Software Engineering Career**
 
@@ -44,7 +43,13 @@ Imagine being flown on a corporate helicopter across the gorgeous city of Sydney
 
 === Distributing Email in San Francisco
 
-I took my knowledge of distributed systems to the US, where I was hired to build Topica, a hot new startup in San Francisco creating a new generation of listservs, or email groups (aka. mailing lists). The year was 1998, and there sure wasn't any open source distributed networking software that gave us the incredible reliability and versatility that the middleware like Tuxedo provided, so we bought a license. Whether this was the right choice for the company as at time is not for me to judge. But the system we built ended up using Tuxedo (ANSI C with Tuxedo SDK), Perl (with native bindings for C), and horizontally distributed Oracle databases. This beast ended up being so damn scalable that at a point in time someone mentioned Topica as a source of more than 1% of *all daily internet* at that time! And sure enough, we were sending several hundred million messages per day.  This second experience with Tuxedo forever changed the way I approach distributed application development.
+I took my knowledge of distributed systems to the US, where I was hired to build Topica, a hot new startup in San Francisco creating a new generation of "listservs", or email groups (aka. mailing lists). The year was 1998, and there sure wasn't any open source distributed networking software that gave us the incredible reliability and versatility that the middleware like Tuxedo provided, so we bought a license. Whether this was the right choice for the company as at time is not for me to judge. But the system we built ended up using Tuxedo (ANSI C with Tuxedo SDK), Perl (with native bindings for C), and horizontally distributed Oracle databases.
+
+This beast ended up being so damn scalable that at a point in time circa 2001 someone estimated that Topica was a source of more than **1% of all daily internet**! And sure enough, we were sending several hundred million messages per day.
+
+This second experience with Tuxedo forever changed the way I approach distributed application development:
+
+ * It taught me to use asynchronous communications (aka "queues") as much as possible versus synchronous, because
 
 === Ruby, I love you.
 

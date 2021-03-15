@@ -1,0 +1,14 @@
+
+echo "creating array1 with 4th element 'good bye' containinig a space."
+declare -a array1
+export array1=(one two three "good bye")
+echo "third element of array1 is now:"
+echo "${array1[3]}"
+
+echo "creating array2 as=(\${array1[@]})"
+declare -a array2
+export array2=(${array1[@]})
+
+echo "third element of array2 is now:"
+echo "${array2[3]}"
+

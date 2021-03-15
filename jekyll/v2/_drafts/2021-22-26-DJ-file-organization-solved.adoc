@@ -1,0 +1,28 @@
+= How do you organize 100,000K DJ tracks for rapid recall? Label them? Put them in the right folders? Create a custom database?
+:favicon: "/assets/images/site/favicon.png"
+:page-asciidoc_toc: true
+:page-author_id: 1
+:page-categories: ["music", "audio"]
+:page-comments: true
+:page-title: "So you've accummulated 50K DJ tracks. How do you organize them? Label them? Put them in the right folders?"
+:page-layout: post
+:page-liquid: true
+:page-post_image: /assets/images/posts/rails/ruby-on-rails.png
+:page-tags: ["music production", "music organization", "DJ automation"]
+:sectnums: 4
+:icons: font
+
+If these questions are familiar to you, you are not alone. There are thousands of DJs that struggle with the concept of classifying, grouping and DJ-ing out of a "crate of vinyl", which in the 2000s was replaced by my bag of CDs, which in mid-2005 got replaced by "My giant and out-of-control 1Tb collection of MPs", and,  which is now finally being replaced with getting to be "my 100GB collection of uncompressed AIFF files", because there are some crazy pants out there who swear they can hear the difference between 320Kbs MP3 and an uncpompressed AIFF or a WAV file.
+
+Long story short, this problem existed for the last few decades, but perhaps we can now agree that we've arrived a an equillibrium: we have music represented by files, reading the file often produces useful metedata about the file (with the exception of WAV format), and all we need is a way to organize these files on the file system AND separately in the database of the software we are using.
+
+* If you are, like the majority, has sold your soul to Pinomeer DJ controllers, you are then thinking about the 128GB USB Stick, formatted as FAT32 only, that you will stick inside of your CDJ, use the browse button, and as quickly as possible try to find the next fitting track. You must remenber which arist, which label, and the track name to find what you want — most of the time.
+
+* Throw into the mix the one additional problem — Pioneer DJ Controllers do not (AFAIK) allow automatic pitch correction of the track being mixed in, and thefore you are either paying a lot of attention at which potential next track has a compatible key. Or, you are give it two shits, and when the two mixes sound like Golum dragging his nails on the rock, you wonder why both songs, perfect in isolation, sound so terrible together.. So to avoid ridicule you rapidly mix out the previous song, and genuenoly hope that the DJs in the audioece did not notice your mishap. Well, too bad. **The better they are, the notice they did**. They are just like you — "...insecure little bitches w ith the ego size of Eifell Tower...". If you think I am being harsh, you are probably not a DJ, especially not an up and coming DJ.
+
+
+— Konstantin
+
+February 1st, 2021.
+
+

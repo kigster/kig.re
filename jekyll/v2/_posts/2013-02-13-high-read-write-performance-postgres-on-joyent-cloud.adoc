@@ -1,13 +1,15 @@
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "devops", "cloud", "databases"]
+:page-categories: ["scalability"]
 :page-comments: true
 :page-excerpt: In this post, I'll go over some of our settings in postgresql.conf, which have been adjusted for high-performance/throughput and large RAM sizes. I would like to credit Josh Berkus and his PGExperts consultancy for providing us with timely and necessary assistance in tuning PostgreSQL these last few months.
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/postgres/animated-distributed-postgres.svg
-:page-tags: ["postgresql"]
+:page-tags: ["postgresql", "devops", "cloud", "databases"]
 :page-title: "How to configure PostgreSQL for very high read/write throughput"
+:showtitle:
+:icons: font
 
 
 == PostgreSQL All the Way
@@ -48,3 +50,6 @@ image::http://media.tumblr.com/f8d00535aa1759fb037d32fc598f82d0/tumblr_inline_mi
 
 Please let us know if you have any questions about any of the values in this config file. Discussion welcome :)
 
+'''
+
+Written by http://github.com/kigster[Konstantin Gredeskoul], 2012.

@@ -1,13 +1,16 @@
 :page-title: "Books on Being a Maker"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["hardware"]
+:page-categories: [arduino]
 :page-comments: true
 :page-excerpt: Review of the list of books on being a Maker that I've been reading and thoroughly enjoying.
 :page-layout: post
 :page-post_image: /assets/images/posts/misc/books-to-read.jpg
-:page-tags: ["arduino", "hardware", "books", "c++"]
+:page-tags: ["hardware", "reading", books", "c++"]
 :page-asciidoc_toc: true
+:showtitle:
+:icons: font
+
 
 This post is about the books I am reading right now, with short reviews.
 
