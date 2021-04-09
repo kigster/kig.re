@@ -10,4 +10,8 @@ git status -s || {
   run.ui.ask "Deploy anyway?"
 }
 
-ssh kig.re "bash -l -c 'kigre'"
+if [[ $(uname -s) == "Linux" ]]; then
+  echo "Unsupported."
+else
+  ssh kig.re "bash -l -c 'kigre'"
+fi
