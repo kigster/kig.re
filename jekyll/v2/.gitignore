@@ -6,3 +6,4 @@ package-lock.json
 dist
 Gemfile.lock
 .idea
+site.tgz

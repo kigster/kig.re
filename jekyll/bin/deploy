@@ -1,17 +1,99 @@
 #!/usr/bin/env bash
 # vim: ft=bash
 
-set -e
-source ~/.bashmatic/init.sh
+# shellcheck disable=2155
+export SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+export BASHMATIC_HOME="${BASHMATIC_HOME:-${HOME}/.bashmatic}"
+[[ -d ${BASHMATIC_HOME} ]] || bash -c "$(curl -fsSL https://bashmatic.re1.re); bashmatic-install -q"
+# shellcheck disable=1090
+source "${BASHMATIC_HOME}/init.sh"
 
-git status -s || { 
-  warning "You have locally modified unstaged or uncommitted changes."
-  git status --long
-  run.ui.ask "Deploy anyway?"
+export os=${BASHMATIC_OS}
+
+export REMOTE_HOST=kig.re
+export REMOTE_USER=kig
+# shellcheck disable=2088
+export REMOTE_PATH='~/workspace/kig.re'
+export SCP_PATH="${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_PATH}/jekyll/v2"
+
+export DEPLOY_TAG="$(git.repo.next-local-tag)"
+
+h() {
+  arrow.blk-on-ylw "$@"
 }
 
-if [[ $(uname -s) == "Linux" ]]; then
-  echo "Unsupported."
-else
-  ssh kig.re "bash -l -c 'kigre'"
-fi
+function deploy.tar() {
+  [[ -d _site ]] || deploy.build
+  [[ -d _site ]] || {
+    error "Can't find directory _site, abort."
+    return 1
+  }
+
+  h "Archiving a local _site folder, size is: $(du -hs _site | awk '{print $1}')"
+
+  run.set-all abort-on-error
+  run "cd ${SCRIPT_PATH}/../v2"
+  run "rm -f site.tgz && tar cvzf site.tgz _site"
+  run "scp site.tgz ${SCP_PATH}/jekyll/v2"
+  run "ssh kig@kig.re \"bash -l -c 'cd ${REMOTE_PATH}/jekyll/v2 && rm -rf _site && tar xvzf site.tgz && ln -s ~/share _site'\""
+}
+
+function deploy.linux() {
+  deploy.build
+}
+
+function deploy.darwin() {
+  deploy.tag
+  deploy.build
+  deploy.tar
+}
+
+function deploy.build() {
+  run "cd ${SCRIPT_PATH}/../v2"
+  run "bundle config set --local path '.bundle'"
+  run "bundle check || bundle install"
+  run "bundle exec rake jekyll:generate"
+}
+
+function deploy.validate() {
+  git.repo-is-clean || {
+    error "You have locally modified unstaged or uncommitted changes."
+    git status --long
+    run.config.is-dry-run || exit 1
+  }
+}
+
+function deploy.tag() {
+  run "git tag ${DEPLOY_TAG} -f"
+  run "git push --tags -f"
+}
+
+function deploy() {
+  deploy.validate || return 1
+  h1 "Starting deploy of ${DEPLOY_TAG} to ${REMOTE_HOST}..."
+  time.with-duration.start deploy
+
+  local f="deploy.${os}"
+  is.a-function "$f" && {
+    eval "${f} \"\$@\""
+  }
+
+  local duration=$(time.with-duration deploy)
+
+  success "Deploy took ${bldylw}${duration}"
+}
+
+[[ $1 == "-n" ]] && { 
+  run.set-all dry-run-on
+  shift
+}
+
+[[ $1 == "-h" ]] && { 
+  usage-box "deploy [ -h | -n ] © Deploys the code to production" \
+  " " " " \
+  "-n" "Dry run" \
+  "-h" "Print this help message"
+  exit 0
+}
+
+bashmatic.run-if-subshell && deploy "$@"
