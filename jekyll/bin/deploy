@@ -15,7 +15,7 @@ export REMOTE_USER=kig
 # shellcheck disable=2088
 export REMOTE_PATH='~/workspace/kig.re'
 export SCP_PATH="${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_PATH}/jekyll/v2"
-
+export NOW=$(time.now.db)
 export DEPLOY_TAG="$(git.repo.next-local-tag)"
 
 h() {
@@ -33,9 +33,17 @@ function deploy.tar() {
 
   run.set-all abort-on-error
   run "cd ${SCRIPT_PATH}/../v2"
-  run "rm -f site.tgz && tar cvzf site.tgz _site"
-  run "scp site.tgz ${SCP_PATH}/jekyll/v2"
-  run "ssh kig@kig.re \"bash -l -c 'cd ${REMOTE_PATH}/jekyll/v2 && rm -rf _site && tar xvzf site.tgz && ln -s ~/share _site'\""
+  run "rm -f site.tgz && tar cvzf site.tgz --exclude ./node_modules/ _site"
+  local site_backup="_site.${NOW}"
+  run.set-all show-output-on
+  run.set-all continue-on-error
+  run "scp site.tgz ${SCP_PATH}"
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${REMOTE_PATH}/jekyll/v2 && mv _site ${site_backup} && tar xzf site.tgz'\""
+  if [[ ${LibRun__LastExitCode} -ne 0 ]] ; then
+    run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${REMOTE_PATH}/jekyll/v2 && mv ${site_backup} _site'\""
+    error "ERROR during deploy. The site folder had been restored."
+  fi
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${REMOTE_PATH}/jekyll/v2/_site && ln -nfs /home/kig/share; cd .. && rm -rf ${site_backup} site.tgz'\""
 }
 
 function deploy.linux() {

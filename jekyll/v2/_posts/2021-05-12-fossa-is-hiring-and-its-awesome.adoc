@@ -11,7 +11,7 @@
 :page-tags: ["golang", "haskell", "devops", "k8s", "aws", "hiring"]
 :icons: font
 
-INFO: I know you are tired of COVID and social distancing. We all are. But — are you also tired of the old job? Ready to do something fun, learn something new, work with great people, AND serve open source community at large? Doesn't get much better than that.
+NOTE: I know you are tired of COVID and social distancing. We all are. But — are you also tired of the old job? Ready to do something fun, learn something new, work with great people, AND serve open source community at large? Doesn't get much better than that.
 
 Perhaps you need to come work with us and join FOSSA!
 
@@ -29,16 +29,27 @@ FOSSA did not have much Ruby work, as their stack is predominately NodeJS / Type
 
 As a senior engineer, my early job was to absorb the existing processes together with any inneficiencies and gently, politely nudge the engineering team into to a more productive processes, as I've done numerous times as a CTO.
 
-What surprised me from the start was not just the lack of resistance to new proposals, but the completel open-mindedness of both the engineers and the management! There was some confusion around "what and how" Agile Methodologies work, so I wrote a https://kig.re/2020/09/11/turbo-agile-simplified-scrum-pivotal-process.html[blog post] as well as the internal Notion doc, summarizing nearly a decade of building web software with high-performance teams, observing how Pivotal Labs did it, and applying their techniques peace-meal to our own process.
+What surprised me from the start was not just the lack of resistance to new proposals, but the complete open-mindedness of both the engineers and the management! There was some confusion around "what and how" Agile Methodologies work, so I wrote a https://kig.re/2020/09/11/turbo-agile-simplified-scrum-pivotal-process.html[blog post] as well as the internal Notion doc, summarizing nearly a decade of experience building web software with high-performance teams, leaning on how Pivotal Labs did it, and applying their techniques peace-meal to our own process.
 
-Within weeks two teams adopted my proposed "Modified Pivotal Method", switched to Pivotal Tracker, and started doing weekly planners and retrospectives. No other company I've been at was so effifient at absorbing, understanding the benefits and applying the new methods.
+Within weeks two teams adopted my proposed "Modified Pivotal Method", switched to Pivotal Tracker, and started doing weekly planners and retrospectives. No other company I've been at was so efficient at pondering, understanding, and ultimately deciding to adopt and reap the benefits of the new methods.
 
 === Open Source will Become You
 
-As my friend Bryan Cantrill said in the https://fossa.com/blog/how-oss-conquered-world-insight-veteran-developers/[highly entertaining podcast] that we recorded together early this year, "...Open Source will Eat the World...". This means only more work for companies like ours, that help large corporations understand their legal and licensing requirements towards the components they use. The business model is solid, the team is phenomenal, and great things are yet to come.
+As my friend and a colleague Bryan Cantrill said in the https://fossa.com/blog/how-oss-conquered-world-insight-veteran-developers/[highly entertaining podcast], which we recorded together early this year, "...Open Source will Eat the World...".
 
-=== My Linked In Post
+This means only more work for companies like ours that help large corporations understand their legal and licensing requirements towards the components they use. The business model is solid, the team is phenomenal, and great things are yet to come.
+
+NOTE: You can watch the video of the "podcast" on https://www.youtube.com/watch?v=AMz647sTlsU&t=50[my YouTube Channel] — thanks Bryan!
+
+=== My LinkedIn Post
 
 Below is little blurb I posted to LinkedIn — if you are interested, please email me directly at `kigster AT gmail.com`.
 
 +++<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:6798394030037303296" height="643" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>+++
+
+
+=== Open Positions
+
+Please take a quick stroll through the https://fossa.com/careers[open positions]. If you like something, please email me your resume and we'll take it from there.
+
+Thanks!
