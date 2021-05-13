@@ -4,6 +4,22 @@
 
 == Usage:
 
+
+=== Automated Way via `rake`
+
+We've put together a bunch of useful Rake tasks for all of your needs.
+
+==== Static Site Generation
+
+[source,bash]
+----
+brew install rbenv ruby-build
+cd jekyll/v2
+rbenv install -s $(cat .ruby-version)
+bundle check || bundle install --jobs 10
+bundle exec rake --trace
+----
+
 === Generating the Static Site Manually:
 
 [source,bash]
@@ -15,18 +31,6 @@ bundle exec jekyll build
 ----
 
 Serve from `_site` folder.
-
-=== Automated Way via `rake`
-
-We've put together a bunch of useful Rake tasks for all of your needs.
-
-==== Static Site Generation
-
-[source,bash]
-----
-bundle install
-bundle exec rake jekyll:generate
-----
 
 ==== Live Editing
 
@@ -61,6 +65,4 @@ Which starts both Jekyll in a "watch" mode, as well as Gulp in the watch mode.
 
 === Copyright
 
-This blog is © 2020 Konstantin Gredeskoul, all rights reserved.
-
-
+This blog is © 2010-2021 Konstantin Gredeskoul, All rights reserved.

@@ -1,9 +1,16 @@
 # [kig.re](https://kig.re) static site generators
 
- * [Version 1](/jekyll/v1): Jekyll v3.8.6 + Bootstrap v3.3.6, Loosely based on [Clean Blog](https://startbootstrap.com/previews/clean-blog/) theme.
+## Usage
 
- * [Version 2](/jekyll/v2): Jekyll + Primula Jekyll Theme (v3.1.1), developed by https://themeix.com/
+1. Install XCode, Dev Tools, etc.
+2. Install VSCode 
+
+Then:
+
+```bash
+make code
+```
 
 ## Copyright
 
-&copy; Copyright 2020 Konstantin Gredeskoul, all rights reserved.
+&copy; Copyright 2010-2021 Konstantin Gredeskoul, all rights reserved.

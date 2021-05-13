@@ -3,15 +3,15 @@ layout: default
 ---
 
 {% include main_header.html %} {% assign author = site.authors | where: 'author_id', page.author_id | first %}
-
+{% assign post_image = page.post_header_image | default: page.post_image %}
 <div class="post-content-area pb-100 clearfix">
   <div class="container">
     <div class="row">
       <main class="col-sm-12 col-md-8 col-lg-8 col-xl-9 d-content" role="main">
         <div class="s-post-details">
-          {% if page.post_image %}
-          <div class="post-image mx-auto w-75 mt-3 my-5 shadow p-0 mb-5 bg-white rounded">
-            <img id="post-image" class="mx-auto d-block w-100" src="{{ page.post_image }}" alt="{{ page.title }}"/>
+          {% if post_image %}
+          <div class="post-image mx-auto w-100 mt-3 my-5 shadow p-0 mb-5 bg-white rounded">
+            <img id="post-image" class="mx-auto d-block w-100" src="{{ post_image }}" alt="{{ page.title }}"/>
           </div>
           {% endif %}
           <div class="entry-content">

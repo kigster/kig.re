@@ -30,7 +30,10 @@ module TaskHelper
     ],
     "Darwin" => [ 
       'command -v brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"',
-      'brew install --cask gulp'
+      'brew install --cask gulp',
+      'rbenv install -s $(cat .ruby-version)',
+      'gem install bundler -N',
+      'bundle check || bundle install -J 20'
     ]
   }
 

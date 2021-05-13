@@ -1,0 +1,44 @@
+:favicon: "/assets/images/site/favicon.png"
+:page-asciidoc_toc: true
+:page-author_id: 1
+:page-categories: ["programming", "hiring"]
+:page-comments: true
+:page-title: "FOSSA, Inc. is Hiring Talented Engineers, remote or not, and trust me — Its Awesome!"
+:page-layout: post
+:page-liquid: true
+:page-post_image: /assets/images/posts/fossa/fossa-square.png
+:page-post_header_image: /assets/images/posts/fossa/fossa-logo.png
+:page-tags: ["golang", "haskell", "devops", "k8s", "aws", "hiring"]
+:icons: font
+
+INFO: I know you are tired of COVID and social distancing. We all are. But — are you also tired of the old job? Ready to do something fun, learn something new, work with great people, AND serve open source community at large? Doesn't get much better than that.
+
+Perhaps you need to come work with us and join FOSSA!
+
+== What is FOSSA and Why I love it....
+
+I joined FOSSA in September 2019, and after a couple of mismatched engagements I was ready for a new home. Despite having been looking for Ruby-based jobs, I wanted to keep an open mind and learn something new along the way.
+
+FOSSA did not have much Ruby work, as their stack is predominately NodeJS / TypeScript, and the more recent stuff is Haskell and Go. But the attitude towards other languages is healthy, and I've been able to contribute in multiple areas, starting with preventing a PostgreSQL Transaction ID Wraparound on the primary database with only a month left to spare before a very long https://blog.sentry.io/2015/07/23/transaction-id-wraparound-in-postgres[downtime would occur to to forced vacuuming].
+
+=== Your Ego vs Continuous Learning
+
+> We all have an Ego. The earlier in life you cam get rid of it, the better — the more likely you will  challenge the Status Quo, the more likely you will engage in a Continuous Learning Practices, continue making valuable contributions resulting in an outsided impact on your organization, and perhaps even pave the way to the Journey to the Unknown.
+
+> **Unfortunately, you can't have both.**
+
+As a senior engineer, my early job was to absorb the existing processes together with any inneficiencies and gently, politely nudge the engineering team into to a more productive processes, as I've done numerous times as a CTO.
+
+What surprised me from the start was not just the lack of resistance to new proposals, but the completel open-mindedness of both the engineers and the management! There was some confusion around "what and how" Agile Methodologies work, so I wrote a https://kig.re/2020/09/11/turbo-agile-simplified-scrum-pivotal-process.html[blog post] as well as the internal Notion doc, summarizing nearly a decade of building web software with high-performance teams, observing how Pivotal Labs did it, and applying their techniques peace-meal to our own process.
+
+Within weeks two teams adopted my proposed "Modified Pivotal Method", switched to Pivotal Tracker, and started doing weekly planners and retrospectives. No other company I've been at was so effifient at absorbing, understanding the benefits and applying the new methods.
+
+=== Open Source will Become You
+
+As my friend Bryan Cantrill said in the https://fossa.com/blog/how-oss-conquered-world-insight-veteran-developers/[highly entertaining podcast] that we recorded together early this year, "...Open Source will Eat the World...". This means only more work for companies like ours, that help large corporations understand their legal and licensing requirements towards the components they use. The business model is solid, the team is phenomenal, and great things are yet to come.
+
+=== My Linked In Post
+
+Below is little blurb I posted to LinkedIn — if you are interested, please email me directly at `kigster AT gmail.com`.
+
++++<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:6798394030037303296" height="643" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>+++
