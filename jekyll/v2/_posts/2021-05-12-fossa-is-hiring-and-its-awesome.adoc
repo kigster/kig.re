@@ -6,7 +6,7 @@
 :page-title: "FOSSA, Inc. is Hiring Talented Engineers, remote or not, and trust me — Its Awesome!"
 :page-layout: post
 :page-liquid: true
-:page-post_image: /assets/images/posts/fossa/fossa-square.png
+:page-post_image: /assets/images/posts/fossa/fossa-logo.png
 :page-post_header_image: /assets/images/posts/fossa/fossa-logo.png
 :page-tags: ["golang", "haskell", "devops", "k8s", "aws", "hiring"]
 :icons: font
