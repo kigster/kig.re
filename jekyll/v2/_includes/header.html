@@ -1,3 +1,5 @@
+{% include sidenav.html %}
+
 <nav class="navbar navbar-expand-md navbar-light bg-light fixed-top pb-0" id="top-nav">
   <div class="container d-flex flex-sm-wrap flex-row justify-content-center pb-0">
     <a class="navbar-brand float-left" href="/" id="site-logo"> </a>
@@ -15,23 +17,31 @@
     </button>
 
     <div class="collapse navbar-collapse align-content-center ml-auto pb-0" id="navbarSupportedContent">
-      <ul class="navbar-nav nav-tabs navbar-light bg-light mb-0 pb-0" id="nav-ul">
-        {% if page.url == "/index.html" %} {% assign active_class="active" %} {% endif %}
+      <ul class="nav nav-pills navbar-light bg-light mb-0 pb-0 navbar-nav nav-tabs" id="nav-ul">
+        {% if page.url != "/index.html" %}
+        <li class="nav-item">
+          <a class="px-2 nav-link {{ active_class }}" aria-current="page" href="/">
+            Home
+          </a>
+        </li>
+        {% endif %}
 
         <li class="nav-item">
-          <a class="px-2 nav-link {{ active_class }}" href="/">Home</a>
+          <a class="px-2 nav-link"
+             aria-controls="offcanvasWithBackdrop"
+             aria-current="page"
+             data-bs-toggle="offcanvas"
+             data-bs-target="#offCanvasArchive" href="#">
+            Archive
+          </a>
         </li>
 
         <li class="nav-item dropdown">
-          <a
-            aria-expanded="false"
-            aria-haspopup="true"
-            class="nav-link btn-outline-light dropdown-toggle px-2"
-            data-toggle="dropdown"
-            href="#"
-            role="button"
-            >Pages</a
-          >
+          <a class="nav-link dropdown-toggle btn-outline-info dropdown-toggle px-2"
+             data-bs-toggle="dropdown"
+             href="#"
+             role="button"
+             aria-expanded="false">Pages</a>
 
           <div class="dropdown-menu">
             {%- for menu_page in site.pages %} {%- if menu_page.add_to_menu == true %} {%- if page.title == menu_page.title %} {%- assign
@@ -44,15 +54,11 @@
         {%- if page.url contains 'category' %} {%- assign cat_active_class="active" %} {%- else %} {%- assign cat_active_class="" %} {%- endif %}
 
         <li class="nav-item dropdown {{ cat_active_class }}">
-          <a
-            aria-expanded="false"
-            aria-haspopup="true"
-            class="nav-link btn-outline-light dropdown-toggle px-2"
-            data-toggle="dropdown"
-            href="#"
-            role="button"
-            >Categories</a
-          >
+          <a class="nav-link dropdown-toggle btn-outline-info dropdown-toggle px-2"
+             data-bs-toggle="dropdown"
+             href="#"
+             role="button"
+             aria-expanded="false">Categories</a>
 
           <div class="dropdown-menu">
             {%- assign categories = site.categories | sort "[0]" %} {%- for category in categories %} {%- assign category_name = category[0] %}
@@ -63,19 +69,15 @@
           </div>
         </li>
 
-        <li class="nav-item dropdown mt-0">
-          <a
-            aria-expanded="false"
-            aria-haspopup="true"
-            class="nav-link btn-outline-light dropdown-toggle px-2"
-            data-toggle="dropdown"
-            href="#"
-            role="button"
-            >Post Archive</a
-          >
+        <li class="nav-item dropdown {{ cat_active_class }}">
+          <a class="nav-link dropdown-toggle btn-outline-info dropdown-toggle px-2"
+             data-bs-toggle="dropdown"
+             href="#"
+             role="button"
+             aria-expanded="false">Recent Posts</a>
 
-          <div class="dropdown-menu pre-scrollable">
-            {% for post in site.posts %}
+          <div class="dropdown-menu border rounded p-2">
+            {% for post in site.posts limit:15 %}
             <a class="dropdown-item small" rel="canonical" href="{{ post.url }}">
               <div class="post-date-menu">
                 <strong>{{ post.date | date: '%b %Y' }}</strong>
@@ -85,18 +87,9 @@
             {% endfor %}
           </div>
         </li>
-        <li class="nav-item">
-          <a class="px-2 nav-link" href="https://gitter.im/kig-re/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge" target="_blankish">
-            <img alt="Gitter" src="https://badges.gitter.im/kig-re/community.svg"/>
-          </a>
-        </li>
 
       </ul>
-
-      <form class="form-inline d-flex flex-row flex-nowrap bd-highlight ml-auto float-right" id="search-form">
-        <input id="search-query" class="form-control p-3 bd-highlight" type="search" placeholder="search" aria-label="Search" />
-        <button class="btn btn-outline-success p-2 bd-highlight ml-2" type="submit"><i class="fas fa-search"></i></button>
-      </form>
+      <script async src="https://cse.google.com/cse.js?cx=5c9915c46abc4abbc"></script>
     </div>
   </div>
 </nav>

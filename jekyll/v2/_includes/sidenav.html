@@ -1,0 +1,28 @@
+<div class="container py-lg-3" id="sidebar-offcanvas">
+  <div class="row">
+    <div class="col">
+      <div class="offcanvas offcanvas-start" tabindex="-1"
+           id="offCanvasArchive" data-bs-keyboard="true" data-bs-backdrop="true" aria-labelledby="offCanvasArchiveLabel">
+
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offCanvasArchiveLabel">Chronological Archive</h5>
+          <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+
+        <div class="gcse-search"></div>
+
+        <div class="offcanvas-body">
+          <div id="sidebar" class="border rounded">
+            <div class="nav flex-column py-1">
+              {% for post in site.posts %}
+              <a class="nav-link small" rel="canonical" href="{{ post.url }}" style="padding-bottom: 0">
+                <code>{{ post.date | date: '%b %Y' }}</code> — <span clas="post-title">{{ post.title | truncatewords: 10 }}</span>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

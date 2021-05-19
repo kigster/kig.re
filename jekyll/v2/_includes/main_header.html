@@ -7,15 +7,15 @@
             <div class="title">
               {% if category %}
               <h2 class="mb-0 text-center">
-                <span class="badge badge-pill badge-secondary">{{ category }}</span>
+                <span class="badge badge-pill text-secondary">{{ category }}</span>
               </h2>
               {% else %}
               <h2 class="mb-5 text-center">{{ page.title | capitalize }}</h2>
               {% if page.subtitle %}
               <h3 class="mb-1 text-center">
-                <span class="badge badge-pill badge-secondary">{{ page.subtitle }}</span>
+                <span class="badge text-success">{{ page.subtitle }}</span>
               </h3>
-              {% endif %} 
+              {% endif %}
               {% endif %}
             </div>
             {% if page.layout == "post" %}

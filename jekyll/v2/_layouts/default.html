@@ -1,99 +1,95 @@
 {% assign random = site.time | date: "%s%N" | times: 97 | modulo: site.posts.size %} {% assign now = site.time | date: "%Y%m%d%H%M%S" %}
-
-<html lang="zxx">
-  <head>
-    <!-- meta -->
-    <meta charset="utf-8" />
-    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
-    <meta " content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-    <meta
-      name="description"
-      content="{%- if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{%- else  %}{{ site.description }}{%- endif   %}"
-    />
-    <meta name="keywords" content="{%- if page.keywords %}{{ page.keywords }}{%- else  %}{{ site.keywords }}{%- endif   %}" />
-    <!-- Facebook Open Graph -->
-    <meta content="{{ site.title }}" property="og:site_name" />
-    <meta content="en_US" property="og:locale" />
-    {%- if page.title %}
-    <meta content="{{ page.title }}" property="og:title" />
-    {%- else %}
-    <meta content="{{ site.title }}" property="og:title" />
-    {%- endif %} {%- if page.title %}
-    <meta content="article" property="og:type" />
-    {%- else %}
-    <meta content="website" property="og:type" />
-    {%- endif %} {%- if page.description %}
-    <meta content="{{ page.description }}" property="og:description" />
-    {%- else %}
-    <meta content="{{ site.description }}" property="og:description" />
-    {%- endif %} {%- if page.url %}
-    <meta content="{{ site.url }}{{ page.url }}" property="og:url" />
-    {%- endif %} {%- if page.post_image %}
-    <meta content="{{ page.post_image }}" property="og:image" />
-    {%- else %}
-    <meta content="{{ site.cover_image }}" property="og:image" />
-    {%- endif %} {%- if page.tag %} {%- for tag in page.tag %}
-    <meta content="{{ tag }}" property="article:tag" />
-    {%- endfor %} {%- endif %} {%- if page.categories %} {%- for category in page.categories limit:1 %}
-    <meta content="{{ category }}" property="article:section" />
-    {%- endfor %} {%- endif %} {%- if page.date %}
-    <meta content="{{ page.date | date_to_xmlschema }}" property="article:published_time" />
-    {%- endif %}
-    <!-- Twitter cards -->
-    <meta content="@{{ site.twitter_username }}" name="twitter:site" />
-    <meta content="@{{ page.twitter_username }}" name="twitter:creator" />
-    {%- if page.title %}
-    <meta name="twitter:title" content="{{ page.title }}" />
-    {%- else %}
-    <meta name="twitter:title" content="{{ site.title }}" />
-    {%- endif %} {%- if page.description %}
-    <meta name="twitter:description" content="{{ page.description }}" />
-    {%- else %}
-    <meta name="twitter:description" content="{{ site.description }}" />
-    {%- endif %} {%- if page.post_image %}
-    <meta content="summary_large_image" name="twitter:card" />
-    <meta name="twitter:image" content="{{ site.url }}{{ page.post_image }}" />
-    {%- else %}
-    <meta content="summary" name="twitter:card" />
-    <meta name="twitter:image" content="{{ site.cover_image }}" />
-    {%- endif %}
-    <!-- STYLESHEETS -->
-    <!-- Site Title -->
-    <title>{%- if page.title %} {{ page.title }} {%- else %} {{ site.title }} {%- endif %}</title>
-    <link rel="shortcut icon" href="{{ site.baseurl }}/assets/images/site/favicon.png" type="image/x-icon" />
-    <!-- gulp:css -->
-    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/vendor.min.css?t={{ now }}&r={{ random }}" />
-    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/site.min.css?t={{ now }}&r={{ random }}" />
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Share+Tech+Mono|Zilla+Slab:500,500i,600,600i|Titillium+Web:300,400,600|Yanone+Kaffeesatz:300,400,800&display=swap" rel="stylesheet" />
-    <!-- JAVASCRIPTS -->
-    <!-- Newrelic Browser Lite -->
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/newrelic.min.js?t={{ now }}&r={{ random }}" ></script>
-    <!-- font-awesome -->
-    <script crossorigin="anonymous" src="https://kit.fontawesome.com/09a9169bd2.js"></script>
-    <!-- gulp:js -->
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/site.min.js?t={{ now }}&r={{ random }}"></script>
-    <!-- endgulp -->
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/disquss_embed.js" data-dojo-config="usePlainJson: true, isDebug: false"></script>
-    <script type="text/javascript">
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+  <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+  <meta name="description" content="{%- if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{%- else  %}{{ site.description }}{%- endif   %}" />
+  <meta name="keywords" content="{%- if page.keywords %}{{ page.keywords }}{%- else  %}{{ site.keywords }}{%- endif   %}"/>
+  <!-- Facebook Open Graph -->
+  <meta content="{{ site.title }}" property="og:site_name"/>
+  <meta content="en_US" property="og:locale"/>
+  {%- if page.title %}
+  <meta content="{{ page.title }}" property="og:title"/>
+  {%- else %}
+  <meta content="{{ site.title }}" property="og:title"/>
+  {%- endif %} {%- if page.title %}
+  <meta content="article" property="og:type"/>
+  {%- else %}
+  <meta content="website" property="og:type"/>
+  {%- endif %} {%- if page.description %}
+  <meta content="{{ page.description }}" property="og:description"/>
+  {%- else %}
+  <meta content="{{ site.description }}" property="og:description"/>
+  {%- endif %} {%- if page.url %}
+  <meta content="{{ site.url }}{{ page.url }}" property="og:url"/>
+  {%- endif %} {%- if page.post_image %}
+  <meta content="{{ page.post_image }}" property="og:image"/>
+  {%- else %}
+  <meta content="{{ site.cover_image }}" property="og:image"/>
+  {%- endif %} {%- if page.tag %} {%- for tag in page.tag %}
+  <meta content="{{ tag }}" property="article:tag"/>
+  {%- endfor %} {%- endif %} {%- if page.categories %} {%- for category in page.categories limit:1 %}
+  <meta content="{{ category }}" property="article:section"/>
+  {%- endfor %} {%- endif %} {%- if page.date %}
+  <meta content="{{ page.date | date_to_xmlschema }}" property="article:published_time"/>
+  {%- endif %}
+  <!-- Twitter cards -->
+  <meta content="@{{ site.twitter_username }}" name="twitter:site"/>
+  <meta content="@{{ page.twitter_username }}" name="twitter:creator"/>
+  {%- if page.title %}
+  <meta name="twitter:title" content="{{ page.title }}"/>
+  {%- else %}
+  <meta name="twitter:title" content="{{ site.title }}"/>
+  {%- endif %} {%- if page.description %}
+  <meta name="twitter:description" content="{{ page.description }}"/>
+  {%- else %}
+  <meta name="twitter:description" content="{{ site.description }}"/>
+  {%- endif %} {%- if page.post_image %}
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta name="twitter:image" content="{{ site.url }}{{ page.post_image }}"/>
+  {%- else %}
+  <meta content="summary" name="twitter:card"/>
+  <meta name="twitter:image" content="{{ site.cover_image }}"/>
+  {%- endif %}
+  <!-- STYLESHEETS -->
+  <!-- Site Title -->
+  <title>{%- if page.title %} {{ page.title }} {%- else %} {{ site.title }} {%- endif %}</title>
+  <link rel="shortcut icon" href="{{ site.baseurl }}/assets/images/site/favicon.png" type="image/x-icon"/>
+  <!-- gulp:css -->
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/vendor.min.css?t={{ now }}&r={{ random }}"/>
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/site.min.css?t={{ now }}&r={{ random }}"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Share+Tech+Mono|Zilla+Slab:500,500i,600,600i|Titillium+Web:300,400,600|Yanone+Kaffeesatz:300,400,800&display=swap" rel="stylesheet"/>
+  <!-- JAVASCRIPTS -->
+  <!-- Newrelic Browser Lite -->
+  <script type="text/javascript" src="{{ site.baseurl }}/assets/js/newrelic.min.js?t={{ now }}&r={{ random }}"></script>
+  <!-- font-awesome -->
+  <script crossorigin="anonymous" src="https://kit.fontawesome.com/09a9169bd2.js"></script>
+  <!-- gulp:js -->
+  <script type="text/javascript" src="{{ site.baseurl }}/assets/js/site.min.js?t={{ now }}&r={{ random }}"></script>
+  <!-- endgulp -->
+  <script type="text/javascript" src="{{ site.baseurl }}/assets/js/disquss_embed.js" data-dojo-config="usePlainJson: true, isDebug: false"></script>
+  <script type="text/javascript">
       window.dojoRequire(["mojo/signup-forms/Loader"], function (L) {
-        L.start({ baseUrl: "mc.us19.list-manage.com", uuid: "ab7fddab964c6ba596338bf84", lid: "d7802cdf53", uniqueMethods: true });
+          L.start({baseUrl: "mc.us19.list-manage.com", uuid: "ab7fddab964c6ba596338bf84", lid: "d7802cdf53", uniqueMethods: true});
       });
-      </script>
-    <!-- Amplitude -->
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/amplitude.min.js?t={{ now }}&r={{ random }}"></script>
-    <!-- Amazon -->
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/amplitude.min.js?t={{ now }}&r={{ random }}"></script>
-  </head>
-  <body
-    class="{%- if page.layout == 'post' %}post-template{%- endif %}{%- if page.url == '/index.html' %} home-template{%- endif%}{%- if page.layout == 'tag_page' %} tag-template{%- endif%}{%- if page.parmalink %} page-template {%- endif %}"
-  >
-    <header class="head-main">
-      {% include header.html %}
-    </header>
-    <div class="clearfix"></div>
-    {{ content }} {% include footer.html %}
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/app.js?t={{ now }}&r={{ random }}"></script>
-    {% include analytics.html %}
-  </body>
+  </script>
+  <!-- Amplitude -->
+  <script type="text/javascript" src="{{ site.baseurl }}/assets/js/amplitude.min.js?t={{ now }}&r={{ random }}"></script>
+  <!-- Amazon -->
+  <script type="text/javascript" src="{{ site.baseurl }}/assets/js/amplitude.min.js?t={{ now }}&r={{ random }}"></script>
+</head>
+<body class="{%- if page.layout == 'post' %}post-template{%- endif %}{%- if page.url == '/index.html' %} home-template{%- endif%}{%- if page.layout == 'tag_page' %} tag-template{%- endif%}{%- if page.parmalink %} page-template {%- endif %}">
+<header class="head-main">
+  {% include header.html %}
+</header>
+<div class="clearfix"></div>
+{{ content }} {% include footer.html %}
+<script type="text/javascript" src="{{ site.baseurl }}/assets/js/app.js?t={{ now }}&r={{ random }}"></script>
+{% include analytics.html %}
+</body>
 </html>
