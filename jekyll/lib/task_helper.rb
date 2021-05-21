@@ -90,6 +90,8 @@ module TaskHelper
         raise "This task requires HomeBrew to be installed. 'which brew' returned #{brew}"
       end
     end
+    
+    sh 'bash -c "source ~/.nvm/nvm.sh; nvm use"' if File.exist?(Dir.home + '/.nvm/nvm.sh')
 
     install 'nodejs' unless have_command? 'node' 
     upgrade 'nodejs'

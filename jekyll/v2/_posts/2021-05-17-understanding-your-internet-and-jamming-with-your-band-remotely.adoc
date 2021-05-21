@@ -1,14 +1,14 @@
 :favicon: "/assets/images/site/favicon.png"
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["music", "network"]
+:page-categories: ["music"]
 :page-comments: true
-:page-title: "Understanding Your Internet Quality, Bandwith, Ping/Jitter, and Jamming with your Mates over JackTrip Remotely!"
+:page-title: "Understanding Your Internet Quality, Bandwidth, Ping/Jitter, and Jamming with your Mates over JackTrip Remotely!"
 :page-layout: post
 :page-liquid: true
 :page-post_image: /assets/images/posts/speedtest/kig-ethernet.png
 :page-post_header_image: /assets/images/posts/speedtest/kig-iphone-5g.png
-:page-tags: ["speedtest", "jacktrip", "music", "rehearsal", "drumming"]
+:page-tags: ["speedtest", "jacktrip", "music", "rehearsal", "drumming", "networking"]
 :icons: font
 
 **From what I can tell, nearly everyone struggles with their Home Network sooner or later. Having gone through numerous routers and setups, I am going to be posting a series of articles on the subject, with one goal: how to get the best out of your Internet Provider Connection.**
@@ -33,10 +33,20 @@ Over the summer 2020 a bunch of Stanford folks https://www.jacktrip.org/[got tog
 
 And while you can certainly install and run JackTrip locally on your computer, if your goal is to actually spend sometime jamming some tunes with your buddies, don't bother. Head over to Amazon and grab this box: it's seriously worth it. The box itself runs Raspberry PI Linux Computer, that's probably more powerful than the top-of-the-line Desktop Computer of, say 1998, the year I came to the USA.
 
-[title=JackTrip Components,width="50%",align="left",float="left"]
-====
-https://www.amazon.com/gp/product/B08L9LDW35/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B08L9LDW35&linkCode=as2&tag=kigster-20&linkId=56ee8d864757628286b2185dadeb6198[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B08L9LDW35&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[JackTrip,title="JackTrip"],float="left",align="left",width="50%"] https://www.amazon.com/gp/product/B07XYCN1SH/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B07XYCN1SH&linkCode=as2&tag=kigster-20&linkId=92bcd2a6ad75625a5f18f548f78a7327[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B07XYCN1SH&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[Cables,float="left",align="left"],float="left",align="left",width="50%"] https://www.amazon.com/gp/product/B07PR3SGHM/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B07PR3SGHM&linkCode=as2&tag=kigster-20&linkId=cfca65980e73e63dd92a30045c2df796[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B07PR3SGHM&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[Cables],float="left",align="left",width="50%"] https://www.amazon.com/gp/product/B07LBZR7CR/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B07LBZR7CR&linkCode=as2&tag=kigster-20&linkId=e64a809e312b9215d570dd4965d8e976[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B07LBZR7CR&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[BeyerDynamics 770 DT],float="left",align="left",width="50%"] https://www.amazon.com/gp/product/B00EDHWLFI/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B00EDHWLFI&linkCode=as2&tag=kigster-20&linkId=ddeda591039ac6d06b43d70217abd3eb[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B00EDHWLFI&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[image],float="left",align="left",width="50%"  ]
-====
+.JackTrip Studio BOM
+[width="100%",cols="4,6,^10,>2m",frame="topbot",options="header,footer"]
+|==========================
+|Item|Description|Image|Price
+|https://www.amazon.com/gp/product/B08L9LDW35/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B08L9LDW35&linkCode=as2&tag=kigster-20&linkId=56ee8d864757628286b2185dadeb6198[JackTrip Box]|Heavy-duty metal box wapping Raspberry PI Linux Computer, with the software pre-installed and ready to go.| https://www.amazon.com/gp/product/B08L9LDW35/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B08L9LDW35&linkCode=as2&tag=kigster-20&linkId=56ee8d864757628286b2185dadeb6198[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B08L9LDW35&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[JackTrip,title="JackTrip",width="80%",align="center"]] | $149.99
+|https://www.amazon.com/gp/product/B07XYCN1SH/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B07XYCN1SH&linkCode=as2&tag=kigster-20&linkId=92bcd2a6ad75625a5f18f548f78a7327[Output Audio Cable]|High quality unbalanced cable to go from JackTrip's RCA to your Mixer's 1/4"| https://www.amazon.com/gp/product/B07XYCN1SH/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B07XYCN1SH&linkCode=as2&tag=kigster-20&linkId=92bcd2a6ad75625a5f18f548f78a7327[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B07XYCN1SH&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[Cables,width="80%",align="center"],width="80%",align="center"] | $14.99
+|https://www.amazon.com/gp/product/B07PR3SGHM/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B07PR3SGHM&linkCode=as2&tag=kigster-20&linkId=cfca65980e73e63dd92a30045c2df796[Input Audio Cable]|High quality balanced cable to go from your mixer's AUX Sends to JackTrip's 1/8" Headphone Jacsk|https://www.amazon.com/gp/product/B07PR3SGHM/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B07PR3SGHM&linkCode=as2&tag=kigster-20&linkId=cfca65980e73e63dd92a30045c2df796[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B07PR3SGHM&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[Cables,width="80%",align="center"]] | $11.69
+|https://www.amazon.com/gp/product/B07LBZR7CR/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B07LBZR7CR&linkCode=as2&tag=kigster-20&linkId=e64a809e312b9215d570dd4965d8e976[High Quality, Sound Blocking Headphones]|You need good headphones that can be both loud and comfortable over a period of time.| https://www.amazon.com/gp/product/B07LBZR7CR/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B07LBZR7CR&linkCode=as2&tag=kigster-20&linkId=e64a809e312b9215d570dd4965d8e976[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B07LBZR7CR&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[BeyerDynamics 770 DT,width="80%",align="center"]]
+ | $177.99
+|https://www.amazon.com/gp/product/B00EDHWLFI/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B00EDHWLFI&linkCode=as2&tag=kigster-20&linkId=ddeda591039ac6d06b43d70217abd3eb[Low Noise Analog Mixer]|Mackie VLZ Series is unbeatable here.|https://www.amazon.com/gp/product/B00EDHWLFI/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B00EDHWLFI&linkCode=as2&tag=kigster-20&linkId=ddeda591039ac6d06b43d70217abd3eb[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B00EDHWLFI&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[image,width="80%",align="center"]] | $199.99
+|Total 2+| | **$554.65**
+|==========================
+
+
 
 === Band Rehersals
 
@@ -109,15 +119,43 @@ If your SpeedTest numbers are showing a very good connection, but during JackTri
 
 When in doubt: always restart all network gear including cable modems and routers and Jacktrip. If this does not help, replace all cables one by one to see if you have a faulty one.
 
+== Your Home Network
+
+One of the most important factors in your journey, is the quality, speed and the cost of your Internet Connection.
+
+If you can get one of these in your location, and you currently do not have a fiber connection — drop everything and check if they are available. They are in big cities, but in smaller cities you may have to wait.
+
+1. https://www.sonic.com/fiber-optic-internet[Sonic Fiber] — symmetric 1GB/sec for ~$60/month
+2. https://webpass.net/signup?[Google Fiber | Webpass]
+3. https://www.att.com/offers/advert/fiber/localoffer/[AT&T Fiber] - nearly symmetric 1GB/sec, for $30/month for 12 months.
+
+Now, I have Sonic Fiber 1GB symmetric Internet connection.
+
+[NOTE,Speed Example]
+====
+image::/assets/images/posts/speedtest/kig-ethernet.png[SpeedTest over Ethernet,width="50%",float="right"]
+
+As you see from this image, I am not seeing 1000MB/s numbers on my Ethernet Test.
+
+This is because I also have a powerful firewall that operates at almost 1GB/s but not quite. So some numbers are sacrificed due to security.
+====
+
+In a nutshell, you want to have your ISP connection go straight into the WAN port on on your firewall, which is (ideally) USA-made. If you are using a gaming router as your primary firewall, expect a bunch of trolls on your local network at all times.
+
+Want to get a decent protection? Use something US-made, something with low CVE numbers, and a transparent company culture, based on accountability.
+
+.Home Networking Components
+[width="100%",cols="4,6,^10,>2m",frame="topbot",options="header"]
+|==========================
+|Item|Description|Image|Price
+|https://www.amazon.com/gp/product/B089LK39GN/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B089LK39GN&linkCode=as2&tag=kigster-20&linkId=57cd830057c96362f31d2902af5a1828[WatchGuard Firebox T20 Security Appliance]|Excellent and recently released firewall that can inspect up to 1GB/sec| https://www.amazon.com/gp/product/B089LK39GN/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B089LK39GN&linkCode=as2&tag=kigster-20&linkId=57cd830057c96362f31d2902af5a1828[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B089LK39GN&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[width="80%",align="center"]] | $363.23
+
+|Total 2+| | **$554.65**
+|==========================
 
 == SpeedTest by Ookla
 
 This is one of the oldest apps and perhaps the most user-friendly.
-
-IMPORTANT: **Now, I have Sonic Fiber 1GB symmetric Internet connection. As you see, I am not seeing 1000MB/s numbers on either test. This is because I also have a powerful firewall that operates at almost 1GB/s but not quite. So some numbers are sacrificed due to security.**
-
-This Firewall is one helluval powerferhouse and I highly recommend it: +
-https://www.amazon.com/gp/product/B089LK39GN/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B089LK39GN&linkCode=as2&tag=kigster-20&linkId=57cd830057c96362f31d2902af5a1828[image:https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN=B089LK39GN&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL260_&tag=kigster-20[image]]
 
 === Imperical Measurements
 

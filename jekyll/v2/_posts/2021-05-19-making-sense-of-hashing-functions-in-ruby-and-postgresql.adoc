@@ -1,0 +1,12 @@
+:favicon: "/assets/images/site/favicon.png"
+:page-asciidoc_toc: true
+:page-author_id: 1
+:page-categories: ["programming", "postgresql", "ruby"]
+:page-comments: true
+:page-title: "Making Sense of the Hashing Functions, such as SHA256, etc, and their length, in Ruby and PostgreSQL"
+:page-layout: post
+:page-liquid: true
+:page-post_image: /assets/images/posts/postgres/sha256-1.png
+:page-tags: ["speedtest", "jacktrip", "music", "rehearsal", "drumming"]
+:icons: font
+
