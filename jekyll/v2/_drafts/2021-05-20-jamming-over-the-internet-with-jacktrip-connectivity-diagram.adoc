@@ -1,0 +1,18 @@
+:favicon: "/assets/images/site/favicon.png"
+:page-asciidoc_toc: true
+:page-author_id: 1
+:page-categories: ["music"]
+:page-comments: true
+:page-title: "Jamming Over the Internet using JackTrip... A Connectivity Diagram."
+:page-layout: post
+:page-liquid: true
+:page-post_image: /assets/images/posts/jacktrip/jacktrip.jpg
+:page-post_header_image: /assets/images/posts/jacktrip/jacktrip.jpg
+:page-tags: ["mackie", "jacktrip", "music", "rehearsal", "drumming", "connectivity"]
+:icons: font
+
+
+
+image::/assets/images/posts/jacktrip/hookup.png[Hooking Up JackTrip]
+
+image::/assets/images/posts/jacktrip/mackie.png[Mackie Wiring Diagram]
