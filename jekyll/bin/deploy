@@ -68,7 +68,7 @@ function deploy.validate() {
   git.repo-is-clean . || {
     error "You have locally modified unstaged or uncommitted changes."
     git status --long
-    run.config.is-dry-run || exit 1
+    run.ui.ask "Continue despite uncommitted changes?"
   }
 }
 

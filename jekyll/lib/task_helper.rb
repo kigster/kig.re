@@ -112,11 +112,9 @@ module TaskHelper
     install "gulp" unless have_command? "gulp"
     upgrade "gulp"
 
-    sh "yarn global add gulp-cli"
-    sh "yarn global add prettier"
-
-    sh "yarn install"
-    sh "yarn build"
+    sh "bash -c 'source ~/.nvm/nvm.sh; nvm use #{NODE_VERSION}; yarn global add gulp-cli prettier'"
+    sh "bash -c 'source ~/.nvm/nvm.sh; nvm use #{NODE_VERSION}; yarn install'"
+    sh "bash -c 'source ~/.nvm/nvm.sh; nvm use #{NODE_VERSION}; yarn build'"
   end
 
   def generate_new_post(args)

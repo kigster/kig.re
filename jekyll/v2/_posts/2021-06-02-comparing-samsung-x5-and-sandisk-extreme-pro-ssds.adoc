@@ -93,7 +93,7 @@ Anyway, we digress.
 
 === 1. SanDisk Extreme Pro Portable SSD, 2TB
 
-image::/assets/images/posts/ssds/SanDisk-pro-v2.jpg[SanDisk]
+image::/assets/images/posts/ssds/sandisk-pro-v2.jpg[SanDisk]
 
 [cols=",>"]
 |===
@@ -157,7 +157,7 @@ This test is based on the time it took to copy 53GB folder using `cp -rp` in the
 
 ==== Disk Speed App Rating
 
-image::/assets/images/posts/ssds/diskspeed-SanDisk-pro-v2.png[diskspeed]
+image::/assets/images/posts/ssds/diskspeed-sandisk-pro-v2.png[diskspeed]
 
 '''
 
