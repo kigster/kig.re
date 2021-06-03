@@ -32,8 +32,8 @@ function deploy.tar() {
   h "Archiving a local _site folder, size is: $(du -hs _site | awk '{print $1}')"
 
   run.set-all abort-on-error
-  run "cd ${SCRIPT_PATH}/../v2"
-  run "rm -f site.tgz && tar cvzf site.tgz --exclude ./node_modules _site"
+  run "cd ${SCRIPT_PATH} && find . -name 'site.tgz' -delete"
+  run "cd ${SCRIPT_PATH}/../v2 && && tar cvzf site.tgz --exclude ./node_modules _site"
   local site_backup="_site.${NOW}"
   run.set-all show-output-on
   run.set-all continue-on-error
