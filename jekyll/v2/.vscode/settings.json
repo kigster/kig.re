@@ -11,5 +11,9 @@
     "wanelo",
     "woodham"
   ],
-  "asciidoc.preview.useEditorStyle": false
+  "asciidoc.preview.useEditorStyle": false,
+  "workbench.colorTheme": "Visual Studio Light",
+  "editor.fontWeight": "normal",
+  "window.zoomLevel": 2,
+  "customPresentationMode.backup": {}
 }

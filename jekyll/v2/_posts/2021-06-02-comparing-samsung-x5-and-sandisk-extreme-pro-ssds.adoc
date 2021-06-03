@@ -60,7 +60,7 @@ For each drive:
 * Noted the _block size_ of each file system
 * Captured the output of `diskutil info <device>` command
 * Performed a copy test of a 53GB folder, containing 111 binary files sized around 0.5GB each.
-* Ran a https://apps.apple.com/us/app/blackmagic-disk-speed-test/id425264550?mt=12[Disk Speed Test App] by BackMagicDesign.
+* Ran a https://apps.apple.com/us/app/blackmagic-disk-speed-test/id425264550?mt=12[Disk Speed Test App] by BlackMagicDesign.
 
 === Example
 
@@ -91,7 +91,7 @@ While the operating system may show you this file as being 2 bytes only, on the 
 
 Anyway, we digress.
 
-=== 1. SanDisk Extreme Pro Portable SSD, 2TB
+=== Testing SanDisk Extreme Pro Portable SSD, 2TB
 
 image::/assets/images/posts/ssds/sandisk-pro-v2.jpg[SanDisk]
 
@@ -134,7 +134,7 @@ image::/assets/images/posts/ssds/sandisk-pro-v2.jpg[SanDisk]
 | 929
 |===
 
-==== Speed & Block Size by File System
+==== Write Speed by File System
 
 This test is based on the time it took to copy 53GB folder using `cp -rp` in the Terminal Window.
 
@@ -161,7 +161,7 @@ image::/assets/images/posts/ssds/diskspeed-sandisk-pro-v2.png[diskspeed]
 
 '''
 
-=== 2. Samsung X5 Thunderbolt 3 Portable SSD 2TB
+=== Testing Samsung X5 Thunderbolt 3 Portable SSD 2TB
 
 image::/assets/images/posts/ssds/samsung-x5.png[,300px]
 
@@ -185,7 +185,7 @@ image::/assets/images/posts/ssds/samsung-x5.png[,300px]
 | $594
 |===
 
-=== Read/Write Speeds
+==== Read/Write Speeds
 
 [cols=",>,>"]
 |===
@@ -204,7 +204,7 @@ image::/assets/images/posts/ssds/samsung-x5.png[,300px]
 | 1.76
 |===
 
-=== File System Tests
+==== Write Speed by File System
 
 [cols=",>,>"]
 |===
@@ -223,11 +223,17 @@ image::/assets/images/posts/ssds/samsung-x5.png[,300px]
 | --
 |===
 
-== The Bottom Line
+==== Disk Speed App Rating
+
+image::/assets/images/posts/ssds/diskspeed-samsung-x5.png[diskspeed]
+
+== Conclusion
+
+I summarized the results and pricing in the table below:
 
 [cols=",>,>,>,>"]
 |===
-| Product | Write Speed | Price | MB/sec Cost | Storage Cost per 1TB
+| Product | Write Speed | Price | Speed $/MB/sec | Storage $/TB
 
 | SanDisk Extreme-Pro V2
 | 0.93 GB/sec
@@ -242,39 +248,38 @@ image::/assets/images/posts/ssds/samsung-x5.png[,300px]
 | $297
 |===
 
-[discrete]
-
-==== Disk Speed App Rating
-
-image::/assets/images/posts/ssds/diskspeed-samsung-x5.png[diskspeed]
-
-== Summary
-
-I summarized the results and pricing in the table above.
 
 But what does it all mean?
 
-=== You should buy a Samsung X5, if...
+=== You should buy a Samsung X5, if…
 
-If you are looking to buy an external drive for high performance I/O applications: such as https://www.native-instruments.com/en/products/komplete/bundles/komplete-13/compare/[Native Instruments Komplete] plugin collection (720GB), or working with video.
+**Buy this drive if**:
 
+* You are looking to buy an external drive for very high I/O performance applications: such as https://www.native-instruments.com/en/products/komplete/bundles/komplete-13/compare/[Native Instruments Komplete] plugin collection (720GB), or if you are working with video. +
+ +
 For these applications Samsung is a clear winner here. The transfer speed of 2.14GB/sec is absolutely stunning. To be able to copy a 53GB folder in 30 seconds is phenomenal. But this comes with a hefty price tag of nearly $600.
 
-You should note that Samsung X5 does not seem to support the newer AFP file system type on Mac OS-X and that I was only able to format it as Mac OS Extended Journaled.
+* This drive also supports https://bit.ly/3uJrWL3[S.M.A.R.T.] protocol, and therefore may benefit from early warning systems, and https://osxdaily.com/2018/05/31/how-check-smart-status-mac-hard-disk/[Apple's SMART integration].
 
-This drive also support
+**Cons**:
 
-=== You should buy SanDisk Extreme Pro, if...
+* This drive's major con is its price tag: at $600 it's not going to be a runaway hit.
 
-If your goal is the ultimate speed -- you probably shouldn't buy this drive.
+* The second issue with this drive is that it tends to get really warm, even hot. Not sure how this will affect durability,  but this is something to keep in mind.
 
-Why? *Because it claims 2000MB/sec, and delivers 929MB/sec.*
+As most SSD drives in its class, this is a completely quiet, motionless drive powered entirely via USB-C connector (which is Thunderbolt underneath).
 
-If your goal is to increase storage and speed is not as important, you can get a much cheaper 2TB drive that won't write 928MB/sec, but may be able to do 500MB/sec.
+=== You should buy SanDisk Extreme Pro, if…
 
-Don't get me wrong, it's not a bad drive, and it *is fast*, clocking max write test at 929MB/sec. It's lighter than Samsung.
+Hmm, I've thought about this and I can't think why you'd want to buy this drive — here is why:
 
-I am not sure, to be honest. It's price is still pretty high for a 2TB drive, and I am not a big fan of over-specification.
+* If your goal is the ultimate speed, this drive is simply not as fast as Samsung, and not even close to its own rating. +
+  +
+It claims to be more than double it's actual real life performance. This type of sleazy marketing tactic earns zero points in my book.
+
+* If your goal is to increase storage, and the read/write speed is not as important to you, then you can buy a much cheaper 2TB drive that may be able to do 500MB/sec at half price.
+
+Don't get me wrong, it's not a bad drive, and it *is fast*, clocking max write test at 929MB/sec. It's lighter than Samsung, because it's made of plastic and it doesn't seem to be getting as hot as the Samsung.
 
 == Appendix
 

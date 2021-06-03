@@ -86,7 +86,7 @@ module TaskHelper
   end
 
   def have_command?(command)
-    result = `bash -c "source ~/.bash_profile; command -v #{command} 2>/dev/null"`
+    result = `bash -c "source ~/.bash_profile 2>&1 >/dev/null; command -v #{command} 2>/dev/null"`
     result != ""
   end
 
@@ -107,10 +107,7 @@ module TaskHelper
     end
 
     install "yarn" unless have_command? "yarn"
-    upgrade "yarn"
-
     install "gulp" unless have_command? "gulp"
-    upgrade "gulp"
 
     sh "bash -c 'source ~/.nvm/nvm.sh; nvm use #{NODE_VERSION}; yarn global add gulp-cli prettier'"
     sh "bash -c 'source ~/.nvm/nvm.sh; nvm use #{NODE_VERSION}; yarn install'"
