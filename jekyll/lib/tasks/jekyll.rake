@@ -3,7 +3,7 @@
 require_relative '../task_helper'
 require 'childprocess'
 
-extend(TaskHelper)
+Kernel.extend(TaskHelper)
 Rake.extend(TaskHelper)
 
 def ruby_environment
