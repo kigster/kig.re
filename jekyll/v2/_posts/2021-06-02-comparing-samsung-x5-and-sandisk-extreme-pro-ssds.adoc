@@ -210,17 +210,17 @@ image::/assets/images/posts/ssds/samsung-x5.png[,300px]
 |===
 | File System | Write Speed (GB/sec) | Block Size (Kb)
 
+| AFPS
+| 2.14
+| 4
+
 | ExFAT
 | 1.76
-| 128.0
+| 128
 
-| Mac OS Extended (Journaled
+| Mac OS Extended (Journaled)
 | 1.65
-| 4.0
-
-| AFP
-| Not Supported
-| --
+| 4
 |===
 
 ==== Disk Speed App Rating
