@@ -60,6 +60,7 @@ function deploy.build() {
   run "cd ${SCRIPT_PATH}/../v2"
   run "bundle config set --local path '.bundle'"
   run "bundle check || bundle install"
+  run.set-next show-output-on
   run "bundle exec rake jekyll:generate"
 }
 
