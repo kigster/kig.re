@@ -1,8 +1,15 @@
 'use strict';
 
-const sass = require('gulp-sass');
+var gulp = require('gulp');
+var sass = require('gulp-sass')(require('sass'));
 
-const {series, parallel, watch, src, dest} = require('gulp');
+const {
+  series,
+  parallel,
+  watch,
+  src,
+  dest
+} = require('gulp');
 const log = require('fancy-log');
 
 sass.compiler = require('node-sass');
@@ -19,7 +26,11 @@ const size = require('gulp-size');
 const del = require('del');
 const fs = require('fs');
 
-const options = {sourcemaps: true, buffer: true, allowEmpty: false};
+const options = {
+  sourcemaps: true,
+  buffer: true,
+  allowEmpty: false
+};
 
 const paths = {
   css: {
@@ -95,7 +106,9 @@ function mkdirs(folders) {
 
 function rm_rf(files) {
   return (async () => {
-    const deletedPaths = del.sync(files, {dryRun: false});
+    const deletedPaths = del.sync(files, {
+      dryRun: false
+    });
     if (deletedPaths.length > 0)
       log.info('🧨 Deleted: ', deletedPaths)
   })();
@@ -113,8 +126,8 @@ function clean() {
 }
 
 function site_css(cb) {
-  return src(paths.sass.src, options)
-      .pipe(sass.sync()
+  return gulp.src(paths.sass.src, options)
+      .pipe(sass()
           .on('error', callbackError("Sass.compile()", cb))
           .on('end', callback('Sass.compile()', 'OK'))
       )
@@ -127,30 +140,50 @@ function site_css(cb) {
 }
 
 function vendor_css() {
-  return src(paths.css.src, {sourcemaps: true, buffer: true, allowEmpty: false})
-      .pipe(concat(paths.css.file))
-      .pipe(autoprefixer())
-      .pipe(cleanCSS())
-      .pipe(size().on('end', callback('CSS size()', 'OK')))
-      .pipe(dest(paths.css.dest));
+  return src(paths.css.src, {
+      sourcemaps: true,
+      buffer: true,
+      allowEmpty: false
+    })
+    .pipe(concat(paths.css.file))
+    .pipe(autoprefixer())
+    .pipe(cleanCSS())
+    .pipe(size().on('end', callback('CSS size()', 'OK')))
+    .pipe(dest(paths.css.dest));
 }
 
 function vendor_js() {
-  return src(paths.js.src, {sourcemaps: true, buffer: true, allowEmpty: false})
-      .pipe(concat(paths.js.file).on('end', callback('JS.concat()', 'OK')))
-      .pipe(terser( {ecma: 6} ).on('end', callback('JS.terser()', 'OK')))
-      .pipe(dest(paths.js.dest).on('end', callback('JS.terser()', 'OK')))
+  return src(paths.js.src, {
+      sourcemaps: true,
+      buffer: true,
+      allowEmpty: false
+    })
+    .pipe(concat(paths.js.file).on('end', callback('JS.concat()', 'OK')))
+    .pipe(terser({
+      ecma: 6
+    }).on('end', callback('JS.terser()', 'OK')))
+    .pipe(dest(paths.js.dest).on('end', callback('JS.terser()', 'OK')))
 }
 
 function vendor_js_sourcemaps(cb) {
-  return src(paths.js.sourcemaps, {sourcemaps: true, buffer: true, allowEmpty: false})
-      .pipe(dest(paths.js.dest).on('end', callback('JS Source Maps.dest()', 'OK')))
+  return src(paths.js.sourcemaps, {
+      sourcemaps: true,
+      buffer: true,
+      allowEmpty: false
+    })
+    .pipe(dest(paths.js.dest).on('end', callback('JS Source Maps.dest()', 'OK')))
 }
 
 function assets() {
-  return src(paths.assets.src, {sourcemaps: true, buffer: true, allowEmpty: true})
-      .pipe(copy(paths.assets.dest, {prefix: 0}).on('end', callback('Assets.copy()', 'OK')))
-      .pipe(dest(paths.assets.dest).on('end', callback('Assets.dest()', 'OK')))
+  return src(paths.assets.src, {
+      sourcemaps: true,
+      buffer: true,
+      allowEmpty: true
+    })
+    .pipe(copy(paths.assets.dest, {
+      prefix: 0
+    }).on('end', callback('Assets.copy()', 'OK')))
+    .pipe(dest(paths.assets.dest).on('end', callback('Assets.dest()', 'OK')))
 }
 
 
@@ -164,39 +197,39 @@ exports.site_css = site_css;
 exports.vendor_css = vendor_css;
 
 exports.css = series(
-    folders,
-    parallel(
-        site_css,
-        vendor_css,
-    ),
+  folders,
+  parallel(
+    site_css,
+    vendor_css,
+  ),
 );
 
 exports.js = vendor_js;
 exports.folders = folders;
 
 exports.build_assets = series(
-    folders,
-    parallel(
-        site_css,
-        vendor_css,
-        vendor_js,
-    ),
-    assets
+  folders,
+  parallel(
+    site_css,
+    vendor_css,
+    vendor_js,
+  ),
+  assets
 );
 
 exports.clean = clean;
 exports.watch = series(
-    folders,
-    watch_files
+  folders,
+  watch_files
 );
 
 exports.default = exports.build = series(
-    clean,
-    folders,
-    parallel(
-        site_css,
-        vendor_css,
-        vendor_js,
-    ),
-    assets
+  clean,
+  folders,
+  parallel(
+    site_css,
+    vendor_css,
+    vendor_js,
+  ),
+  assets
 );

@@ -1,10 +1,4 @@
 {
-  "favorites.resources": [
-    "assets/scss",
-    "_posts",
-    "pages",
-    "_config.yml"
-  ],
   "cSpell.words": [
     "Gredeskoul",
     "Ventable",
@@ -12,8 +6,5 @@
     "woodham"
   ],
   "asciidoc.preview.useEditorStyle": false,
-  "workbench.colorTheme": "Visual Studio Light",
-  "editor.fontWeight": "normal",
   "window.zoomLevel": 2,
-  "customPresentationMode.backup": {}
 }
