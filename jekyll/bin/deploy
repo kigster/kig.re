@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # vim: ft=bash
 
+eval "$(rbenv init bash)"
+rbenv local $(cat .ruby-version)
+
 # shellcheck disable=2155
 export SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 export BASHMATIC_HOME="${BASHMATIC_HOME:-${HOME}/.bashmatic}"
