@@ -14,11 +14,11 @@ load '../lib/tasks/deploy.rake'
 load '../lib/tasks/docker.rake'
 load '../lib/tasks/jekyll.rake'
 
-task :nvm do 
-  system 'bash -c "source ~/.nvm/nvm.sh; nvm use $(cat .nvmrc)"'
+task :node do 
+  system 'bash -c "source .envrc"'
 end
 
-task default: %w[nvm jekyll:preview]
+task default: %w[node jekyll:preview]
 
 desc 'Install dependencies and generate the site into _site folder'
 task build: 'jekyll:generate'

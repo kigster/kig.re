@@ -34,7 +34,7 @@ module TaskHelper
     ],
     'Darwin' => [
       'command -v brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"',
-      "bash -c \"source ~/.nvm/nvm.sh && nvm install #{NODE_VERSION} && nvm use #{NODE_VERSION}\"",
+      "bash -c .envrc",
       "command -v node && VERSION=$(node --version) && [[ ${VERSION} == v#{NODE_VERSION} ]] && echo 'Node Versions match [✔]' || echo 'Node Versions do NOT match, got ${VERSION}'",
       'rbenv install -s $(cat .ruby-version); ',
       'gem install bundler -N',
@@ -109,9 +109,7 @@ module TaskHelper
     install 'yarn' unless have_command? 'yarn'
     install 'gulp' unless have_command? 'gulp'
 
-    sh "bash -c 'source ~/.nvm/nvm.sh && nvm use v#{NODE_VERSION}'"
-    sh "bash -c 'source ~/.nvm/nvm.sh && nvm use v#{NODE_VERSION}'"
-    sh 'yarn global add gulp-cli prettier && yarn install && yarn build'
+    sh 'source .envrc && yarn global add gulp-cli prettier && yarn install && yarn build'
   end
 
   def generate_new_post(args)

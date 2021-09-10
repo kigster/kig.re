@@ -13,16 +13,13 @@
       $("#search-form").submit();
     });
     $("#search-form").on("submit", function (event) {
-      var _searchQuery, _searchQuery2;
-
+      var searchQuery;
+      var searchTerms = $('#search-query')[0].value;
       window.open(
-        "http://google.com/?site=kig.re&q=" +
-          ((_searchQuery = "#search-query"), $(_searchQuery))[0].value +
-          "&gws_rd=ssl#q=" +
-          ((_searchQuery2 = "#search-query"), $(_searchQuery2))[0].value +
-          "+site:kig.re",
+        "https://www.google.com/search?hl=en&as_epq=&as_oq=&as_eq=&as_nlo=&as_nhi=&lr=&cr=&as_qdr=all&as_sitesearch=kig.re&as_occt=title&safe=images&as_filetype=&tbs=&as_q=" +
+        encodeURIComponent(searchTerms),
         "_blank",
-        "width=700,height=1200,toolbar=1,resizable=1"
+        "width=800,height=1000,toolbar=0,resizable=1,margin=auto,left=1000"
       );
       return false;
     });
