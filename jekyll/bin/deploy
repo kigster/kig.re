@@ -26,8 +26,7 @@ h() {
 }
 
 function deploy.setup() {
-  eval "$(rbenv init bash)"
-  run "rbenv local $(cat .ruby-version)"
+
   if [[ $(command -v bundle) =~ shims ]] ; then
     info: "Ruby path is set correctly, bundler is ${bldylw}$(command -v bundle)"
   else
@@ -71,6 +70,8 @@ function deploy.darwin() {
 
 function deploy.build() {
   run "cd ${SCRIPT_PATH}/../v2"
+  eval "$(rbenv init bash)"
+  run "rbenv local $(cat .ruby-version)"
   run "bundle config set --local path '.bundle'"
   run "bundle check || bundle install"
   run.set-next show-output-on
