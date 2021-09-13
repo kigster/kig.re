@@ -88,14 +88,14 @@
   <body
     class="{%- if page.layout == 'post' %}post-template{%- endif %}{%- if page.url == '/index.html' %} home-template{%- endif%}{%- if page.layout == 'tag_page' %} tag-template{%- endif%}{%- if page.parmalink %} page-template {%- endif %}"
   >
+    {% include google/google.before-body.html %}
+    {% include google/google.after-head.html %}
     <header class="head-main">
-      {% include google/google.after-head.html %}
       {% include header.html %}
     </header>
     <div class="clearfix"></div>
     {{ content }} {% include footer.html %}
     <script type="text/javascript" src="{{ site.baseurl }}/assets/js/app.js?t={{ now }}&r={{ random }}"></script>
     {% include analytics.html %}
-    {% include google/google.before-body.html %}
   </body>
 </html>
