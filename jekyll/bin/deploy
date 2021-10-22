@@ -5,29 +5,33 @@ set +xe
 
 # shellcheck disable=2155
 export SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+export PROJ=$(dirname $(dirname ${SCRIPT_PATH}))
+
 export BASHMATIC_HOME="${BASHMATIC_HOME:-${HOME}/.bashmatic}"
+
 [[ -d ${BASHMATIC_HOME} ]] || bash -c "$(curl -fsSL https://bashmatic.re1.re); bashmatic-install -q"
 # shellcheck disable=1090
 source "${BASHMATIC_HOME}/init.sh"
 
-export os=${BASHMATIC_OS}
+export os="${BASHMATIC_OS}"
 
 export REMOTE_HOST=kig.re
 export REMOTE_USER=kig
 # shellcheck disable=2088
 export REMOTE_PATH='~/workspace/kig.re'
+export PROJECT_PATH='~/workspace/kig.re/jekyll/v2'
 export SCP_PATH="${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_PATH}/jekyll/v2"
-export NOW=$(time.now.db)
+# shellcheck disable=SC2155
+export NOW="$(time.now.db)"
+# shellcheck disable=SC2155
 export DEPLOY_TAG="$(git.repo.next-local-tag)"
-
 
 h() {
   arrow.blk-on-ylw "$@"
 }
 
 function deploy.setup() {
-
-  if [[ $(command -v bundle) =~ shims ]] ; then
+  if [[ $(command -v bundle) =~ shims ]]; then
     info: "Ruby path is set correctly, bundler is ${bldylw}$(command -v bundle)"
   else
     export PATH="${HOME}/.rbenv/shims:${PATH}"
@@ -47,15 +51,16 @@ function deploy.tar() {
   run "cd ${SCRIPT_PATH} && find . -name 'site.tgz' -delete"
   run "cd ${SCRIPT_PATH}/../v2 && tar cvzf site.tgz --exclude ./node_modules _site"
   local site_backup="_site.${NOW}"
-  run.set-all show-output-on
-  run.set-all continue-on-error
+  run.set-all show-output-off
+  run.set-all abort-on-error
+  h "Pushing the TAR ball over the wire..."
   run "scp site.tgz ${SCP_PATH}"
-  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${REMOTE_PATH}/jekyll/v2 && mv _site ${site_backup} && tar xzf site.tgz'\""
-  if [[ ${LibRun__LastExitCode} -ne 0 ]] ; then
-    run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${REMOTE_PATH}/jekyll/v2 && mv ${site_backup} _site'\""
-    error "ERROR during deploy. The site folder had been restored."
-  fi
-  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${REMOTE_PATH}/jekyll/v2/_site && ln -nfs /home/kig/share; cd .. && rm -rf ${site_backup} site.tgz'\""
+  h "Making a backup of the existing"
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && mv _site ${site_backup}'\""
+  h "Unpacking archive..."
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && tar xzf site.tgz'\""
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH}/_site && ln -nfs ~/share;'\""
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && rm -rf ${site_backup} site.tgz ;'\""
 }
 
 function deploy.linux() {
@@ -70,10 +75,10 @@ function deploy.darwin() {
 
 function deploy.build() {
   run "cd ${SCRIPT_PATH}/../v2"
-  eval "$(rbenv init bash)"
+  export PATH="${HOME}/.rbenv/shims:${PATH}"
   run "rbenv local $(cat .ruby-version)"
   run "bundle config set --local path '.bundle'"
-  run "bundle check || bundle install"
+  run "bundle check || bundle install --jobs 20"
   run.set-next show-output-on
   run "bundle exec rake jekyll:generate"
 }
@@ -82,7 +87,12 @@ function deploy.validate() {
   git.repo-is-clean . || {
     error "You have locally modified unstaged or uncommitted changes."
     git status --long
-    run.ui.ask "Continue despite uncommitted changes?"
+    [[ "$*" =~ -y || "$*" =~ --yes ]] && {
+      note "Since you passed -y, we deploy anyway..."
+      return 0
+    }
+    run.ui.ask "Continue and commit the changes?"
+    run "cd ${PROJ} && git add . && git commit -m 'Automatic commit by deploy'; git push"
   }
 }
 
@@ -91,8 +101,7 @@ function deploy.tag() {
   run "git push --tags -f"
 }
 
-function deploy() {
-  deploy.validate || return 1
+function deploy.do() {
   h1 "Starting deploy of ${DEPLOY_TAG} to ${REMOTE_HOST}..."
   deploy.setup
   time.with-duration.start deploy
@@ -102,22 +111,28 @@ function deploy() {
     eval "${f} \"\$@\""
   }
 
-  local duration=$(time.with-duration deploy)
+  local duration
+  duration=$(time.with-duration deploy)
 
   success "Deploy took ${bldylw}${duration}"
 }
 
-[[ $1 == "-n" ]] && { 
+[[ $1 == "-n" ]] && {
   run.set-all dry-run-on
   shift
 }
 
-[[ $1 == "-h" ]] && { 
+[[ $1 == "-h" ]] && {
   usage-box "deploy [ -h | -n ] © Deploys the code to production" \
-  " " " " \
-  "-n" "Dry run" \
-  "-h" "Print this help message"
+    " " " " \
+    "-n" "Dry run" \
+    "-h" "Print this help message"
   exit 0
 }
 
-bashmatic.run-if-subshell && deploy "$@"
+deploy.validate "$@" || 
+  return 1
+
+bashmatic.run-if-subshell && 
+  deploy.do "$@"
+ 

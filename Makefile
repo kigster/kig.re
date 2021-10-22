@@ -31,3 +31,6 @@ code: 		## Opens the project in VSCode
 		cd $(DIR) && command -v code >/dev/null || brew install cask vscode 
 		cd $(DIR) && command -v code >/dev/null && code . || true
 		cd $(DIR) && bundle exec rake 
+
+deploy:		## Deploys the current master branch to production
+		cd $(DIR) && ../bin/deploy
