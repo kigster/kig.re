@@ -9,10 +9,11 @@
 
 .PHONY: 	help code
 
-BIN_PATH	:= $(shell pwd)/bin
+CWD		:= $(shell pwd -P)
+DIR		:= $(shell echo "$(CWD)/jekyll/v2")
 BASHMATIC_HOME	:= $(shell if [[ -d ${HOME}/.bashmatic ]]; then echo ${HOME}/.bashmatic; else echo ${BASHMATIC_HOME}; fi)
 PATH 		:= $(PATH):$(BIN_PATH)
-RUBY_VERSION    := $(shell cat jekyll/v2/.ruby-version | tr -d "\n")
+RUBY_VERSION    := $(shell if [[ -f jekyll/v2/.ruby-version ]] ; then cat jekyll/v2/.ruby-version | tr -d "\n"; else echo "3.0.2"; fi)
 
 red		:= \033[0;31m
 yellow		:= \033[0;33m
@@ -25,8 +26,8 @@ help:		## Prints help message auto-generated from the comments.
 
 code: 		## Opens the project in VSCode
 		brew install rbenv ruby-build || brew upgrade rbenv ruby-build || true; 
-		cd jekyll/v2 && rbenv install -s $(RUBY_VERSION); 
-		cd jekyll/v2 && bundle check && bundle install --jobs 20 
-		cd jekyll/v2 && command -v code >/dev/null || brew install cask vscode 
-		cd jekyll/v2 && command -v code >/dev/null && code . || true
-		cd jekyll/v2 && bundle exec rake 
+		cd $(DIR) && rbenv install -s $(RUBY_VERSION); 
+		cd $(DIR) && bundle check || bundle install --jobs 20 
+		cd $(DIR) && command -v code >/dev/null || brew install cask vscode 
+		cd $(DIR) && command -v code >/dev/null && code . || true
+		cd $(DIR) && bundle exec rake 

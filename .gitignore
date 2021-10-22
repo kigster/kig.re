@@ -8,7 +8,6 @@ pkg/
 **/.bundle/
 **/.DS_Store
 **/coverage
-**/.ruby-version
 **/.sass-cache
 site-v*
 # gulp-generated files:
