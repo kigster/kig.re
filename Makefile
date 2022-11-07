@@ -1,28 +1,35 @@
-# vim: ft=make
-# vim: ts=8
-# vim: sw=8
-#
-# This Makefile is provided as a complement to the scripts in the ./bin folder.
-#
-# WARNING: remember to use actual tabs in this file, not spaces, otherwise 
-# the Makefile will not be valid.
+# vim: tabstop=8
+# vim: shiftwidth=8
+# vim: noexpandtab
 
-.PHONY: 	help code
+# grep '^[a-z\-]*:' Makefile | cut -d: -f 1 | tr '\n' ' '
+.PHONY:	 help install fonts-setup fonts-clean update-changelog update-functions update-usage update-readme regenerate-readme reduce-size-readme open-readme git-add update setup test docker-build docker-run docker-run-bash docker-run-zsh docker-run-fish file-stats-git file-stats-local shell-files release tag
 
-CWD		:= $(shell pwd -P)
-DIR		:= $(shell echo "$(CWD)/jekyll/v2")
-BASHMATIC_HOME	:= $(shell if [[ -d ${HOME}/.bashmatic ]]; then echo ${HOME}/.bashmatic; else echo ${BASHMATIC_HOME}; fi)
-PATH 		:= $(PATH):$(BIN_PATH)
-RUBY_VERSION    := $(shell if [[ -f jekyll/v2/.ruby-version ]] ; then cat jekyll/v2/.ruby-version | tr -d "\n"; else echo "3.0.2"; fi)
+red             		:= \033[0;31m
+bold             		:= \033[1;45m
+yellow          		:= \033[0;33m
+blue            		:= \033[0;34m
+green           		:= \033[0;35m
+clear           		:= \033[0m
 
-red		:= \033[0;31m
-yellow		:= \033[0;33m
-blue 		:= \033[0;34m
-green		:= \033[0;35m
-clear		:= \033[0m
+RUBY_VERSION    		:= $(cat .ruby-version)
+OS	 		 	:= $(shell uname -s | tr '[:upper:]' '[:lower:]')
 
-help:		## Prints help message auto-generated from the comments.
-		@grep -E '^[a-zA-Z_-]+:.*?##.*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?##"}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}' 
+# see: https://stackoverflow.com/questions/18136918/how-to-get-current-relative-directory-of-your-makefile/18137056#18137056
+SCREEN_WIDTH			:= 100
+MAKEFILE_PATH 			:= $(abspath $(lastword $(MAKEFILE_LIST)))
+CURRENT_DIR 			:= $(notdir $(patsubst %/,%,$(dir $(MAKEFILE_PATH))))
+
+help:	   			## Prints help message auto-generated from the comments.
+				@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+
+ruby:		## Installs Ruby using rbenv
+		@bash -c " \
+			source ~/.bashmatic/init.sh; \
+			run \" $(INSTALLER) install rbenv ruby-build || $(INSTALLER) upgrade rbenv ruby-build || true; \" \
+
+			run \" cd jekyll/v2 && rbenv install -s $(RUBY_VERSION); \" \
+		"
 
 code: 		## Opens the project in VSCode
 		brew install rbenv ruby-build || brew upgrade rbenv ruby-build || true; 
@@ -34,3 +41,28 @@ code: 		## Opens the project in VSCode
 
 deploy:		## Deploys the current master branch to production
 		cd $(DIR) && ../bin/deploy
+		@bash -c " \
+			source ~/.bashmatic/init.sh; \
+			run \" source $(HOME)/.bashatic/init.sh\" ; \
+			run \" cd jekyll/v2 && bundle check && bundle install --jobs 20 \"; \
+			run \" cd jekyll/v2 && command -v code >/dev/null || $(INSTALLER) install cask vscode\" ; \
+			run \" cd jekyll/v2 && command -v code >/dev/null && code . || true \" \
+		"
+
+start:	 	## starts the website locally on a non-standard port		
+		@bash -c " \
+			source ~/.bashmatic/init.sh; \
+			cd jekyll/v2 && bundle exec rake serve \
+		"
+
+
+cap-deploy:	ruby code ## deploy the latest version to production
+		@echo "Starting the deployment..."
+		@bash -c " \
+			source $(BASHMATIC_HOME:~/.bashmatic)/init.sh; \
+			bundle install; \
+			bundle exec cap exec production status \
+		"
+	
+
+		

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # vim: ft=bash
 
-[[ -d ${HOME}/.bashmatic ]] || bash -c "$(curl -fsSL http://bit.ly/bashmatic-1-0-1)"
+[[ -d ${HOME}/.bashmatic ]] || bash -c "$(curl -fsSL http://bashmatic.re1.re)"
 
 [[ -f ${HOME}/.bashmatic/init.sh ]] || {
   echo "Can't find or install Bashmatic. Exiting."
@@ -9,7 +9,6 @@
 }
 
 export NEWDIR="$(pwd -P)/_new_posts"
-
 source ~/.bashmatic/init.sh
 
 function post-rename() {
