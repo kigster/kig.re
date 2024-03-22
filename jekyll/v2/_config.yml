@@ -44,11 +44,13 @@ exclude:
 
 sass:
   sass_dir: _sass
+  quiet_deps: true
 
 markdown: kramdown
 markdown_ext: md
 
-asciidoc: {}
+
+asciidoc: { }
 asciidoctor:
   base_dir: :docdir
   safe: unsafe
@@ -68,7 +70,7 @@ kramdown:
   auto_ids: true
   parse_block_html: true
   entity_output: as_char
-  toc_levels: [1, 2, 3, 4, 5, 6]
+  toc_levels: [ 1, 2, 3, 4, 5, 6 ]
   smart_quotes:
   hard_wrap: false
   footnote_nr: 1
@@ -80,19 +82,37 @@ highlighter: rouge
 permalink: /:year/:month/:day/:title:output_ext
 
 theme: minima
+
+gems: [ jekyll-paginate-v2 ]
+
 plugins:
   - jekyll-archives
   - jekyll-feed
+  - jekyll-paginate
   - jekyll-paginate-v2
   - jekyll-sass-converter
   - jekyll-asciidoc
   - jekyll-liquify
-  - jekyll-last-modified-at
   - jekyll-sitemap
+  - jekyll-category-pages
+
+safe: false
+
+whitelist:
+  - jekyll-archives
+  - jekyll-feed
+  - jekyll-paginate
+  - jekyll-paginate-v2
+  - jekyll-sass-converter
+  - jekyll-asciidoc
+  - jekyll-liquify
+  - jekyll-sitemap
+  - jekyll-category-pages
 
 ###################################################################
 # Site configuration for the Jekyll 2 Pagination Gem
 ###################################################################
+
 pagination:
   enabled: true
   debug: false
@@ -103,38 +123,55 @@ pagination:
   limit: 0
   sort_field: "date"
   sort_reverse: true
-  category: "posts"
+  category: ""
   tag: ""
   locale: ""
   trail:
     before: 2
     after: 2
-  #extension: 'html'
+  extension: 'html'
   indexpage: "index"
+
+#  enabled: true
+#  debug: false
+#  per_page: 100            # maximum number of items per page
+#  collection:   posts
+#  limit:        false          # Maximum number of pages to paginate (false for unlimited)
+#  permalink:    /pages/:num/   # pagination path (relative to template page)
+#  title_suffix: " - page :num" # Append to template's page title
+#  category:     ''             # Paginate items in this category
+#  categories:   []             # Paginate items in any of these categories
+#  tag:          ''             # Paginate items tagged with this tag
+#  tags:         []             # Paginate items tagged with any of these tags
+#  reversed:     true           # Reverse the order of the documents
+#  indexpage:    "index"
+
 
 autopages:
   enabled: true
+
   categories:
     layouts:
-      - "category.html"
-    title: "Category"
-    subtitle: ":cat"
-    permalink: "/category/:cat"
-  collections:
-    layouts:
-      - "category.html"
-    title: " :coll" # :coll is replaced by the collection name
-    subtitle: ":coll"
-    permalink: "/:coll/"
+      - 'category.html'
+    title: ':cat'
+    permalink: '/category/:cat'
+    silent: false
+    slugify:
+      mode: 'default'   # :cat is slugified. Modes: default, raw, pretty, ascii, latin
+      case: false       # Whether to replace all uppercase letters with their lowercase counterparts
+
   tags:
     layouts:
       - "tags.html"
     title: "#:tag" # :tag is replaced by the tag name
     permalink: "/tag/:tag"
 
-tag_page_layout: tag_page
-tag_page_dir: tag
-#tag_permalink_style: pretty
+  collections:
+    layouts:
+      - "category.html"
+    title: ":coll" # :coll is replaced by the collection name
+    subtitle: ":coll"
+    permalink: "/:coll/"
 
 jekyll-archives:
   enabled: all

@@ -1,3 +1,5 @@
+require 'liquid'
+
 module Jekyll
   module CustomExtensionsFilter
     def long_date(date)

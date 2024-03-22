@@ -1,0 +1,24 @@
+---
+layout: nil
+---
+
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="https://www.w3.org/2005/Atom">
+ <title>Konstantin Gredeskoul, All rights reserved. Kig.Re™. - {{ page.tag }}</title>
+ <link href="https://kig.re{{ page.url }}" rel="self"/>
+ <link href="https://kig.re/tag/{{ page.tag }}.html"/>
+ <updated>{{ site.time | date_to_xmlschema }}</updated>
+ <id>https://kig.re/tag/{{ page.tag }}.html</id>
+ <author>
+   <name>Author Here</name>
+ </author>
+ {% for post in page.posts %}
+ <entry>
+   <title>{{ post.title }}</title>
+   <link href="https://kig.re{{ post.url }}"/>
+   <updated>{{ post.date | date_to_xmlschema }}</updated>
+   <id>https://kig.re{{ post.id }}</id>
+   <content type="html">{{ post.content | xml_escape }}</content>
+ </entry>
+ {% endfor %}
+</feed>

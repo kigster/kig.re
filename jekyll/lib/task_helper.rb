@@ -109,7 +109,7 @@ module TaskHelper
     install 'yarn' unless have_command? 'yarn'
     install 'gulp' unless have_command? 'gulp'
 
-    sh 'source .envrc && yarn global add gulp-cli prettier && yarn install && yarn build'
+    sh 'source .envrc && yarn install && yarn build'
   end
 
   def generate_new_post(args)

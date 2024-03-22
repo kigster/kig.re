@@ -150,15 +150,6 @@ module Jekyll
     end
   end
 end
-
-Liquid::Template.register_tag('index_off', Jekyll::Tags::IndexOff)
-Liquid::Template.register_tag('index_on', Jekyll::Tags::IndexOn)
-
-Liquid::Template.register_tag('link_to', Jekyll::Tags::LinkToTag)
-Liquid::Template.register_tag('render_time', Jekyll::Tags::RenderTimeTag)
-Liquid::Template.register_tag('lightbox_image', Jekyll::Tags::LightboxImageTag)
-Liquid::Template.register_tag('macro', Jekyll::Tags::MacroTag)
-
 # rubocop: enable Metrics/CyclomaticComplexity
 # rubocop: enable Metrics/MethodLength
 # rubocop: enable Style/Documentation

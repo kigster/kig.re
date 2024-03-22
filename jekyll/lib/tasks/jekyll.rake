@@ -36,17 +36,8 @@ namespace :jekyll do
 
   desc 'Generate all static pages into _site folder'
   task :generate do
-    threads = []
-    threads << Thread.new do
-      install_nodejs_dependencies
-    end
-
-    threads << Thread.new do
-      TaskHelper::Executable.new('bundle exec jekyll build', **ruby_environment).start
-    end
-
-    threads.map(&:join)
-
+    install_nodejs_dependencies
+    TaskHelper::Executable.new('bundle exec jekyll build', **ruby_environment).start
     sh 'cd _site && ln -s ~/share && cd -'
     sh 'chmod -R 755 _site/'
   end

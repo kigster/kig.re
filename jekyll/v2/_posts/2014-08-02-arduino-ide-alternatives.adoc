@@ -1,7 +1,7 @@
 :page-title: "Arduino IDE Alternatives"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["hardware"]
+:page-category: "hardware"
 :page-comments: true
 :page-excerpt: Review of Arduino IDE Alternatives.
 :page-layout: post

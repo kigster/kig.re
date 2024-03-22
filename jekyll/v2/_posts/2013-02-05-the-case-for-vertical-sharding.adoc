@@ -1,12 +1,12 @@
 :page-title: "The Case For Vertical Sharding"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["programming", "databases", "scalability", "rails", "ruby"]
+:page-tags: ["databases", "scalability", "rails", "ruby"]
+:page-category: "programming"
 :page-comments: true
 :page-excerpt: In this post I share the story of overcoming a massive scalability bottleneck from too many writes ino the Analytics database table used for Event collection, using Vertical Sharding.
 :page-layout: post
 :page-post_image: /assets/images/posts/abstract/shiny-db-cylinders.jpg
-:page-tags: ["sharding", "scalability", "postgresql"]
 :page-asciidoc_toc: true
 
 
