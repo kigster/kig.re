@@ -83,7 +83,9 @@ permalink: /:year/:month/:day/:title:output_ext
 
 theme: minima
 
-gems: [ jekyll-paginate-v2 ]
+gems: 
+  - jekyll-paginate-v2
+  - jekyll-liquify
 
 plugins:
   - jekyll-archives

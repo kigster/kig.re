@@ -28,33 +28,33 @@ gem 'webrick'
 # gem 'github-pages', group: :jekyll_plugins
 
 # If you have any plugins, put them here!
+# gem 'jekyll-last-modified-at'
 gem 'jekyll-archives'
 gem 'jekyll-asciidoc'
+gem 'jekyll-category-pages'
 gem 'jekyll-coffeescript'
 gem 'jekyll-feed' # , '~> 0.6'
-gem 'jekyll-liquify'
+gem 'jekyll-liquify', git: "git@github.com:yasulab/jekyll-liquify.git", branch: 'patch-1'
 gem 'jekyll-paginate-v2'
 gem 'jekyll-sass-converter'
 gem 'jekyll-sitemap'
-gem 'jekyll-toc'
-# gem 'jekyll-last-modified-at'
-gem 'jekyll-category-pages'
 gem 'jekyll-tagging'
+gem 'jekyll-toc'
 
-group :jekyll_plugins do
-  gem 'jekyll-archives'
-  gem 'jekyll-asciidoc'
-  gem 'jekyll-coffeescript'
-  gem 'jekyll-feed' # , '~> 0.6'
-  gem 'jekyll-liquify'
-  gem 'jekyll-paginate-v2'
-  gem 'jekyll-sass-converter'
-  gem 'jekyll-sitemap'
-  gem 'jekyll-toc'
+# group :jekyll_plugins do
+#   gem 'jekyll-archives'
+#   gem 'jekyll-asciidoc'
+#   gem 'jekyll-coffeescript'
+#   gem 'jekyll-feed' # , '~> 0.6'
+#   gem 'jekyll-liquify', git: "git@github.com:yasulab/jekyll-liquify.git"
+#   gem 'jekyll-paginate-v2'
+#   gem 'jekyll-sass-converter'
+#   gem 'jekyll-sitemap'
+#   gem 'jekyll-toc'
   # gem 'jekyll-last-modified-at'
-  gem 'jekyll-category-pages'
+#   gem 'jekyll-category-pages'
   # gem 'jekyll-tagging'
-end
+# end
 
 group :development do
   gem 'childprocess'
