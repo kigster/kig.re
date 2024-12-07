@@ -1,0 +1,224 @@
+= Discovering Terraform for DevOps Engineers
+:page-title: Understanding Terraform
+:page-author_id: 1
+:page-categories: ["devops", "terraform"]
+:page-comments: true
+:page-quote: This post is a quick introduction to HashiCorp Terraform. We compare the approach to Chef and Puppet, and explain some conceptual differences that could help you migrate from Chef or Puppet to Terraform quicker.
+:page-liquid: true
+:page-layout: post
+:page-post_image: /assets/images/posts/terraform/devops.png
+:page-tags: ["devops", "terraform"]
+:page-asciidoc_toc: true
+:page-source-highlighter: rouge
+:page-rouge-style: monokai
+:showtitle:
+:date: 2024-12-06 12:30:00 +08:00
+:icons: fontm
+
+In this post we dive into the basic flow of Terraform, and learn where it differs from eg. Chef or Puppet-like "centralized" workflow. The post is meant as a quick crash-course for those already familiar with DevOps, but new to Terraform. We build upon pre-existing concepts in the previous generation software, and explain how and where Terraform differs.
+
+== Before Terraform
+
+In the mid-2010s, when Terraform was just starting out, many companies finally achieved a fully automated infrastructure management with tools like Chef, Puppet, Ansible, and Saltstack.
+
+Since I am Rubyist, naturally I preferred tools like Chef and Puppet, and between these two I chose Chef because it was more developer-friendly.
+
+=== Chef and Puppet
+
+{%
+  lightbox_image {
+    "url": "posts/terraform/chef-vs-puppet.png",
+    "title": "Chef vs Puppet",
+    "group": "terraform",
+    "a_class": "float-right m-0 ml-4 mb-4 w-100"
+  }
+%}
+
+https://www.chef.io/[Chef] is an orchestration and  infrastructure configuration tool that's based on the model of a centralized Chef Server, and many clients running as daemons on the nodes. They run every N minutes (typically 15 or 30), connect to the server, download any changes to the configuration instructions, and "applies" them (by executing each instruction in sequence).
+
+It's a responsibility of the Chef Cookbook author to ensure that the code is idempotent, and that it can be run multiple times without causing any issues. This, unfortunately, is not always the case and is difficult to enforce.
+
+=== Where Chef Comes Out Short
+
+One issue that's been reported is the "drift" of individual nodes from the recipes or even each other. This is because anyone with "root" access can login to any node and install additional packages and configure additional services, that are not part of Chef's configuration. Since in the Chef-based environment nodes typically don't recycle often such manual modifications end up stuck to the node, and are not easily discoverable.
+
+Below are some of the most common complaints about Chef:
+
+ * **Manually applied changes to some instances** may lead to unexpected results which are not reproducible on other nodes, often requiring to recycle and rebuild the machine to get it back to the desired state.
+
+ ** Having a DevOps team that is disciplined and follows best practices avoids most of these pitfalls. Personally I was quite happy with Chef managing our vast infrastructure that was serving up to
+5,000 requests per second from our Ruby on Rails application in 2013 (I am referring to the now-defunct company  https://www.fastly.com/customers/wanelo[Wanelo.com] where I was a CTO.)
+
+ * Another problem with Chef is the fact that **Chef server is a single point of failure** and is the key component of infrastructure management as it stores the global state of the world. Should that server become inaccessible or down, the infrastructure will likely freeze at the last known configuration, and that's a best case scenario.
+
+ * Yet another critique of Chef is that, while its a decent configuration management tool, it **is not really meant to provision new infrastructure**. And unfortunately provisioning new resources is now a large part of DevOps responsibilities.
+
+ * Chef's "bootstrap" mechanism (which provisions nodes) is **very brittle and is based on SSH session** that runs a BASH script to install Chef client, which then connects to the server and does everything else.
+ ** For cloud-based environments, this is not enough: something else must then provision virtual machines, network disk, queues, and other resources. Chef can not help here.
+
+== Terraform Intro
+
+Hopefully you already know the basics: that Terraform is a tool for **building, changing, and versioning infrastructure**. Terraform can manage cloud infrastructure for most popular cloud providers as well as custom in-house solutions.
+
+
+{%
+  lightbox_image {
+    "url": "posts/terraform/terraform.jpg",
+    "title": "Chef vs Puppet",
+    "group": "terraform",
+    "a_class": "m-0 ml-4 mb-4 p-0 full-width float-right"
+  }
+%}
+
+Terraform accomplishes this by offering a declarative configuration language HCL, which gives users the ability to describe the desired state of the infrastructure — i.e. "what I'd like to have running".
+
+**Notably, HCL never descibes HOW this infrastructure should be provisioned, because "HOW" is the responsibility of the Terraform executable**. It only descibes the "WHAT" should be the desired outcome.
+
+Terraform executable reads HCL file, and constructs a tree of actions (some of which maybe interdependent) to perform against the Cloud Native API on behalf of the user to achive the desired state.
+
+> In a nutshell — **Terraform is a convenient Facade for Cloud Native APIs**.
+
+What it's not — is a Cloud-agnostic tool. It is not cloud agnostic, because resource definitions are often tied to the cloud they are defined on. Most AWS resouces will be named with `aws_` prefix, as not to confuse them with Azure or GCP resources: for example, `aws_instance`, `aws_security_group`, `aws_vpc`, etc.
+
+This is an important point: while HCL language would remain the same if you move from cloud to cloud, you'll probably need to redefine all of your resources via the API of the new cloud, but in the same HCL language.
+
+This does spare you the need to learn ins and outs of the cloud's native API, which is a bonus. But Terraform does not produce cloud-agnostic code, and a codebase of Terraform definitions for AWS will not work on Azure or GCP without modifications.
+
+=== Cloud Native API
+
+One of the main distinguishing aspects of Terraform compared to pretty much any other "previous-generation" DevOps automation is that `terraform` is a compiled binary executable written in Go. It's main purpose is to **leverage the rich Cloud Native APIs that are provided by the cloud providers**.
+
+For instance, for AWS Terraform will download an "aws" module which contains AWS-specific resources, together with the code that knows how to use AWS API to create, modify, and delete those resources.
+
+_Terraform never goes out to SSH into the host_, like Chef did. It sits outside of your Cloud environment, and controls your infrastructure by making API calls to the cloud provider, and comparing it to the state file.
+
+Whenever you modify Terraform resource descriptions in your `*.tf` files and run `terraform plan`, it will compare three things:
+
+1. Using AWS API it will query the objects defined in the local HCL files.
+2. It will also read the state of these objects from the Terraform State file.
+ ** Normally, these two will be the same. If they are not — it means someone made manual modifications to these resources in AWS, and that creates what's known as a "drift".
+ ** In this example lets assume you don't have any drift.
+3. Finally — it will read the desired state as described by your local HCL files.
+
+Terraform will then compare 1 & 3 to show you the difference (and it will warn you about any differences between 1 & 2).
+
+Any changes you made locally should show up as difference. Running `terraform apply` will use AWS API to modify appropriate resources, this syncing the state file with the actual state of the infrastructure and the HCL template.
+
+=== Terraform State
+
+Terraform keeps track of the state of the infrastructure it manages. This state is stored in a file named `terraform.tfstate`. This file is created after the first `terraform apply` command is run, and is updated every time Terraform is run.
+
+For teams larger than one, it is recommended to store the state file on S3. For more information on the best practices related to state management please read about https://spacelift.io/blog/terraform-s3-backend[How to Manage Terraform S3 Backend] on the Spacelift blog.
+
+=== Directories
+
+I've skipped the very basics on how to do `plan` and `apply`, as well as `init` because there are a ton of literature on how to get that setup.
+
+> What I want to talk about in this post is how Terraform Project should be organized, and how directories with `*.tf` files relate to each other, and more importantly — how they link to the infrastructure in the Cloud.
+
+=== Code Example
+
+Below is a very simple example of Terraform configuration file that creates an AWS EC2 instance and a security group:
+
+[%linenums,nginx]
+----
+#
+# Directory: ec2instance
+# File:      main.tf
+#
+provider "aws" {
+  region = "us-west-2"
+}
+
+resource "aws_instance" "example" {
+  ami                    = var.instance_ami
+  instance_type          = var.instance_type
+  vpc_security_group_ids = [aws_security_group.example.id]
+
+  user_data = <<-EOF
+              #!/bin/bash
+              echo "Hello, World" > index.html
+              nohup busybox httpd -f -p 8080 &
+              EOF
+
+  tags = {
+    Name = var.instance_name
+  }
+}
+
+resource "aws_security_group" "example" {
+  vpc_id = "vpc-12345678"
+
+  ingress {
+    from_port   = 3000
+    to_port     = 3000
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+----
+
+[%linenums,nginx]
+----
+#
+# Directory: ec2instance
+# File:      variables.tf
+#
+
+variable "instance_type" {
+  description = "AWS Instance Type"
+  default     = "t2.micro"
+}
+
+variable "instance_ami" {
+  description = "AWS Instance AMI"
+  default     = "ami-0c55b159cbfafe1f0"
+}
+
+variable "instance_name" {
+  description = "AWS Instance Name"
+  default     = "terraform-instance"
+}
+----
+
+What's cool about the above declaration is that can be used as a module to create instances of any type that belong the hardcoded VPC.
+
+We can then use this module in another project (directory) where we would invoke it while setting its variables to the desired values:
+
+[%linenums,nginx]
+----
+module "ec2instance" {
+  source = "../modules/ec2instance"
+
+  instance_type = "t2.large"
+  instance_ami  = "ami-0c55b159cbfafe1f0"
+  instance_name = "terraform-instance-1"
+}
+----
+
+=== File Naming Conventions
+
+When you look at the above example it seems pretty clear. What doesn't seem clear is how to grow this systems architecture. What if we want to add a load balancer, a database, a cache, and a few more instances?
+
+NOTE: In the Chef world, you have reusable "cookbooks", while in Terraform we have "modules". Module is typically a set of `*.tf` files in a single directory. The files in that directory should follow a naming convention, for example, common files are:
+
+* `main.tf` — the main file that defines the module and most resources needed
+* `variables.tf` — input variables
+* `outputs.tf` — output variables
+* `locals.tf` — local variables
+* `data.tf` — read only resources that are results of TF querying the cloud provider
+
+If the module is, say, AWS-specific, then you may also find files such as:
+
+* `iam.tf` — defines necessary IAM roles and policies
+* `s3.tf` — defines S3 buckets
+* `rds.tf` — defines RDS instances
+* `ec2.tf` — defines EC2 instances
+* `alb.tf` — defines Application Load Balancers
+* and so on...
+
+
+== Directories, Modules, and State
+
+

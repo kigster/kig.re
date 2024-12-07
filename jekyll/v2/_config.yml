@@ -49,7 +49,6 @@ sass:
 markdown: kramdown
 markdown_ext: md
 
-
 asciidoc: { }
 asciidoctor:
   base_dir: :docdir
@@ -67,6 +66,7 @@ asciidoctor:
     - toclevels=4
 
 kramdown:
+  input: GFM
   auto_ids: true
   parse_block_html: true
   entity_output: as_char
@@ -83,7 +83,7 @@ permalink: /:year/:month/:day/:title:output_ext
 
 theme: minima
 
-gems: 
+gems:
   - jekyll-paginate-v2
   - jekyll-liquify
 

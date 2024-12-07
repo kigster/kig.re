@@ -80,7 +80,7 @@ body {
   padding-top: 30px;
 }
 
-.fullwidth {
+.fullwidth, .full-width {
   width: 100%;
 }
 
@@ -104,6 +104,7 @@ h3 {
 .page-header {
   .title {
     margin-bottom: 20px;
+    text-transform: capitalize;
 
     h2 {
       margin-left: 50px;
