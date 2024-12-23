@@ -8,22 +8,58 @@
 :page-asciidoc_toc: true
 
 
-== About Konstantin
+== About Konstantin Gredeskoul
 
-NOTICE: Please note that if you are interested in hiring Konstantin, please reach out via the contact info in his https://bit.ly/kig-resume[resume].
+NOTE: Please note that if you are interested in hiring Konstantin, please reach out via the contact info in his https://kig.re/resume[resume].
 
-Konstantin is a type of software engineer who's been coding since he was an infant. Or so the legend goes ;) 
+**Hello, and welcome to my site: a blog reel of musings on culture, technology, and music.**
 
-He worked across a range of Internet companies, as a Systems Architect, Lead Engineer, and, four separate times, a CTO. He loves both attending and speaking at tech conferences, and was invited to speak at https://www.youtube.com/watch?v=fd9i0GAzZI8[RubyConf Australia in 2015], and https://www.youtube.com/watch?v=9Hf8Bfvb3hE[PostgreSQL Silicon Valley] conference shortly thereafter.
+=== Who Am I?
 
-Some Hightlights:
+If you are not familiar with https://rubygems.org/profiles/kigster[my open source work, that's going on 170M downloads], my professional career spanned the role of a Systems Architect, Staff Engineer, and (4 times) a CTO — with extensive experience building, delivering, deploying, maintaining, scaling, and troubleshooting complex distributed applications built for the Internet businesses, spanning 25 years.
 
- * An avid open source contributor, Konstantin authored over https://rubygems.org/profiles/kigster[forty ruby gems] with nearly 20M downloads
+==== Building The Internet As We Know It
 
- * His online presentations have been watched by more than quarter million people worldwide — https://slideshare.net/kigster[slideshare.net/kigster].
+I've dedicated my life to building generations of "Web X.0" applications that were necessarily distributed, had a public and a private web interfaces, APIs, connecting mobile apps. Some required massively scalable email deliveries (e.g. ¼M per day in 2001), some went through exponential traffic growth period (3K RPMs to 300K RPMs in six months around 2012), requiring the team to shard the data layer, add microservices, utilize queues and message buses for asynchronous and pub/sub communications.
 
- * He writes a technology blog at https://kig.re/[kig.re], and actively contributes to libraries in C/C++, CMake, Arduino, Bash, as well as Chef.
+Most of the recent applications I worked on were written in Ruby (at least the backends) — my favorite language by a long shot.
 
- * He owns a small consulting firm https://reinvent.one[Reinvent.ONE], which has helped companies from Hired.com, to Shippo, Returnly, Homebase, Wanelo, and more.
+Many were also based on the Rails framework, but not all of my projects are Rails-related. I consider myself a Ruby programmer first, Rails second. And of course no web application is complete without some spaghetti of CSS/SCSS code, and the JavaScript, which very recently became a generally nice language.
 
-More info — reach in his https://bit.ly/kig-resume[resume].
+Before coding in Ruby I built web backends in C and C++ back in 1999, utilized little-known fantastic C-based framework "Tuxedo" which in the late 90s could effectively network thousands of computers. We used everything from Perl, CGI, to Java EE to produce clean maintainable backends, or so we thought.
+
+== Career Highlights
+
+Some more interesting things I've done are:
+
+* I architected and lead the development of one of the very first email marketing delivery platform called https://www.crunchbase.com/organization/topica-inc[Topica]. Our distributed application used Tuxedo for communication, queues for staging batches of recipients, and modified `qmail` library for SMTP deliveries. Topica built the first ever email marketing engine that not only could track clicks and opens, but could also automate emails to finely tuned audiences, such as those who did not open email, or did not click a particular link. This feature set was about a decade ahead of its time. Unfortunately the company did not survive due to total failure in the business strategy, choosing short-term gains at the cost of long-term survivability. Choosing the wrong customer — mostly spammers who "cheated" on their compliance forms, lead to our IP range being blocked by most large email providers such as Gmail, Yahoo, Hotmail, and AOL. The sales team had a record year, but they didn't listen to the smart people reviewing each new customer and rejecting them outright. They rode this while they could, sending a quarter million emails every day, which in 2001 supposedly was 1% of all daily Internet Email.
+
+* During evenings and weekends I coded a Java (Spring, WebWork, Hibernate)-based platform for managing SMS/MMS subscriptions to various apps and content services. After about a year of coding, me and my partner incorporated as https://www.crunchbase.com/organization/drop-in-media-llc[Drop In Media, LLC], went working full-time and for three years we ran apps and content on Boost Mobile, Verizon and T-Mobile. When US passed the law banning all premium SMS messages except for donations, our business model was over. But, for three years we employed up to ten people, and provided quality content to older phones using our home-grown platform. I eventually hired two outsourced engineers to take over day-to-day coding and worked as a co-founding CTO.
+
+* Then I joined a book self-publishing company https://blurb.com[Blurb.com] and with just four other engineers, all of us learned Ruby and Rails at the same time, and we built the e-commerce marketplace from scratch in around three months. The company is still around if you'd like to check it out.
+
+* While at https://modcloth.com[ModCloth.com] I helped bring in-house and build a top-notch engineering culture at ModCloth.com — a retailer that sells retro-inspired female clothing. The company was later acquired by Walmart.
+
+* In 2012 I joined as a co-founding CTO at https://en.wikipedia.org/wiki/Wanelo[Wanelo], a product bookmarking site, kind of "Pinterest for Shopping". It was the best job I've ever had, because I had an incredibly talented and strong team who agreed to take on full-time pair programming. We also completely rewrote the original Wanelo from Java to Ruby in two months. Wanelo reached 11M active users, but the carelessness of product decisions lead to decline in traffic and an eventual collapse.
+
+* More recently I worked at such companies as https://joinhomebase.com[Homebase], https://fossa.com[Fossa], https://coinbase.com[Coinbase], https://healthsherpa[HealthSherpa] and now I am enjoy the incredible team at https://academia.edu[Academia.edu].
+
+== Extra Curricular Activities
+
+I love attending and speaking at tech conferences. I attended perhaps the very first Rails conference in Vancouver in 2007, and was invited to speak at https://www.youtube.com/watch?v=fd9i0GAzZI8[RubyConf Australia in 2015], and https://www.youtube.com/watch?v=9Hf8Bfvb3hE[PostgreSQL Silicon Valley] conference shortly thereafter.
+
+As an avid open source contributor, I authored over https://rubygems.org/profiles/kigster[forty ruby gems] with nearly 170M downloads.
+
+I uploaded my online presentations to SlideShare, where they have been watched by more than million people worldwide — https://slideshare.net/kigster[slideshare.net/kigster].
+
+I actively contribute to libraries in https://github.com/kigster[Ruby, BASH, C/C++, CMake, Arduino, as well as Chef].
+
+I built some https://kig.re/2014/10/12/borat-bathroom-occupancy-wireless-detection-and-notification-with-arduino.html[useful] and https://kig.re/2014/07/18/back-seat-driver-autonomous-robot-maneuvering.html[fun] things using Arduino, programming ATM chips in C.s
+
+More info — reach in his https://kig.re/resume[resume].
+
+====
+Thank you for reading and visiting my blog! And happy coding :)
+
+Konstantin Gredeskoul.
+====

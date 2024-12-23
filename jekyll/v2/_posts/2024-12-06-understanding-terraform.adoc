@@ -1,0 +1,431 @@
+:page-title: Discovering Terraform for DevOps Engineers
+:page-author_id: 1
+:page-categories: ["devops", "terraform"]
+:page-comments: true
+:page-quote: This post is a quick introduction to HashiCorp Terraform. We compare the approach to Chef and Puppet, and explain some conceptual differences that could help you migrate from Chef or Puppet to Terraform quicker.
+:page-liquid: true
+:page-layout: post
+:page-post_image: /assets/images/posts/terraform/devops.png
+:page-tags: ["devops", "terraform"]
+:page-asciidoc_toc: true
+:page-source-highlighter: rouge
+:page-rouge-style: monokai
+:showtitle:
+:date: 2024-12-06 12:30:00 +08:00
+:icons: font
+
+Today I want to talk Terraform, and in particular some of the "gotchas" that might bite you when you start. I come from an extensive experience of doing large-scale DevOps highly effectively with Chef. There, the model was based on a "centralized" architecture. Terraform is not. Understanding how they differ and where they are similar is without a doubt a useful insight, even if you are already familiar with Terraform.
+
+== Who am I to even Have An Opinion?
+
+****
+If you are not familiar with https://rubygems.org/profiles/kigster[my open source work, that's going on 170M downloads], my professional career spanned the role of a Systems Architect, Staff Engineer, and (4 times) a CTO — with extensive experience building, delivering, deploying, maintaining, scaling, and troubleshooting complex distributed applications built for the Internet businesses, spanning 25 years. I've dedicated my life to building generations of "Web N.0" distributed applications that had a public and a private web interfaces, APIs, connecting mobile apps. Some apps required massive email deliveries (e.g. ¼M per day), some went through exponential traffic growth period (3K RPMs to 300K RPMs in six months), requiring to shard the data layer, add microservices, utilize queues and message buses for asynchronous and pub/sub communications.
+
+In other words, "I've been around" and "seen things"  😂
+****
+
+._Click to read about why I love Ruby so much._
+
+[%collapsible]
+====
+
+****
+Most of the recent applications I worked on were written in Ruby (at least the backends) — my favorite language by a long shot. Most of the applications were also based on the Rails framework, but not all. I consider myself a Ruby programmer first, Rails second. And of course no web application is complete without a spaghetti of CSS/SCSS code, and the JavaScript, which very recently became a generally nice language.
+
+Before coding in Ruby I built web backends in C and C++ back in 1999, utilized little-known fantastic C-based framework "Tuxedo" which in the late 90s could effectively network thousands of computers. We used everything from Perl, CGI, to Java EE to produce clean maintainable backends, or so we thought.
+
+Upon discovering Ruby, I realized just how far the other languages were from being "maintainable", "easy to understand and learn".
+
+But enough about this nostalgic history. I just hope I convinced you that I've seen my share of technology that runs modern online business enough that I can build it in my sleep.
+
+****
+====
+
+
+---
+
+This brings me to the conversation about DevOps, because I saw it birth with my own eyes out of the real pain that I remember like it was yesterday.
+
+Because, dear reader, before DevOps there were just Dev and Ops. And let me tell you that the people working as software developers and people in charge of "operations", i.e. "production" were in a _constant state of war_. Mind you, this was before the Public Cloud proliferation, so the Ops people were often tasked with setting up servers in the datacenter.
+
+And while there is a certain https://world.hey.com/dhh/why-we-re-leaving-the-cloud-654b47e0[push for the comeback to "bare metal"], i.e. to self-hosted data-center based hardware, the move to Cloud took away the "provisioning" headache, and with it often the entire reason for the Ops to exist.
+
+We should be asking ourselves one important question: **why was there a war between engineers and operations people?**
+
+=== The War between Dev & Ops
+
+If you were hired as an Operations Engineer — your job was to procure hardware, install it at the data-center, configure the networking and firewalls, and then keep things running — "up", and that meant keeping them stable and minimizing change. What the Ops team was running was typically a custom-made web application, which Ops folks did not understand and could not fix when they broke. And engineers often times weren't even on call. _These practices created a lot of distrust between ops and engineering._
+
+At the same time, lean startup methodology was telling founders to iterate and fail quickly, as to learn and pivot, rinse repeat until your business model works. All of that meant that until we were successful, the risk of crashing the site was acceptable to business if it meant continuous and rapid delivery of new features.
+
+****
+Unfortunately, that proved a difficult pill to swallow for many seasoned sysadmins and network engineers, who were used to delivering rock-solid infrastructure that ran finished products like Oracle,  or SAP. The startup culture did not need or want anything to resist the continuous delivery of new features, and that meant the Ops either had to adapt and become full-fledged engineers, or find work elsewhere.
+****
+
+This tension was well described in the most excellent book on https://www.amazon.com/Site-Reliability-Engineering-Production-Systems-ebook/dp/B01DCPXKZ6[Site Reliability Engineering: How Google Runs Production Systems], which contains much additional wisdom from Google's point of view.
+
+== DevOps — What Do We Want From It?
+
+DevOps movement coincided with the general availability of public cloud. The cloud removed the need to manage anything in the data center, and without the data center all that was left to configure is severs on the cloud. And this was a lot closer to what experienced Software Engineers already knew how to do.
+
+And so around 2007-2008 the devops movement meant that a newly formed startup did not have to hire a single Ops person. Some of the startups adopted IaC (Infrastructure as Code) mantra, and the infrastructure code was finally committed to a git repo, often changed, and deployed.
+
+The engineers at Wanelo, as an example, learned and delivered Chef recipes and cookbooks that configured components on the cloud together with delivering their feature in Rails.
+
+=== Reaching DevOps Nirvana
+
+In the years 2012-2015 when I was a CTO at Wanelo we went all the way Chef.
+
+We created three non-overlapping environments: dev, staging and production.
+
+Staging and Production were identical, except staging was way smaller. We could try the new Chef cookbook on Staging, and only after confirming it works would we apply it to production.
+
+This often required cloning the repo three times (one per environment) and configuring Chef's environment authentication per folder. That was a bit clunky, if I am being honest.
+
+=== What "Chef" was Great At
+
+As it turned out, having a central database of all of your servers, their roles, and cookbooks that installed various components, made completely automatic configuration of the newly booted servers possible.
+
+But, and this is an important but — we had to first provision the EC2 server using `aws` CLI or web UI, and only then could Chef connect and install itself, and then run pulling all the tasks from the cental server, and then running them until the machine came up with the application (if that was its role) or some other software dictated by the role assigned to the machine.
+
+[TIP]
+As an example: when we configured our load balancers, we configured *nginx* to be a  front-loading HTTP/HTTPS service, routing requests to a local *haproxy* instance, with the configuration file generated entirely by Chef. The `haproxy` recipe performed _a search for all servers marked with the "app-web" role, and added them to haproxy's backend_. As we added or removed the servers, by say deleting them, haproxy would first blacklist them as they were unresponsive, and once they were removed from Chef, and `chef-client` ran on load balancers, the dead server entries would be removed from the backend in the `haproxy` config file.
+
+This ability to search for a particular role, automate routing of all requests in the system using Chef was a pinnacle of my personal DevOps experience.
+
+Since then, I re-created similar Chef-based deployments of Rails applications at least three more times, at three different companies. There was not a single thing in the cloud that was manually configured. Everything was done via Chef, and the codebase was git-committed, peer-reviewed and even had automated tests.
+
+I felt that 100% automation that Chef gave us was incredibly awesome, especially considering manual ways before it. But Chef was not without its own problems.
+
+=== Where Chef Lacked
+
+One big complaint about Chef is that it _mutates infrastructure_. Chef runs once every 30 minutes, and in theory is able to modify the servers it was running on.
+
+On top of that, Chef had no knowledge of any manual modifications performed to any server. This sometimes created drift between servers, and we'd have to replace some of the instances.
+
+NOTE: Personally to me mutable infrastructure did not present any clear and present danger, because we never changed production servers without applying this change via Chef. However, less disciplined organizations most likely ran into major problems with this.
+
+The second thing that Chef really sucked at was _provisioning_ new resources, even as simple as EC2 instances. We had to use `aws` CLI to provision our servers, and Chef's bootstrap mechanism to get Chef installed there, and subsequently whatever configuration is appropriate for that role(s).
+
+**Bootstrap was Chef's Achilles heel. +
+— It was brittle and difficult to do on the first try.**
+
+Next, let's look at how the Chef Repo was structured.
+
+TIP: Why I am talking about Chef Repo in this post will be clear shortly in the context of our Terraform discussion.
+
+=== Organizing Chef's Code
+
+This section briefly reviews how a Chef repo was structured based on "best practices" and personal experience.
+
+NOTE: Remember that Chef had many public cookbooks, some officially supported by Chef, and some written by various open source authors, including yours truly. For some time I maintained the pgbouncer cookbook.
+
+To automate our configuration we had to "adapt" many public cookbooks for our own use (let's say we want to configure `pgbouncer`), we would create a new cookbook that uses (and depends on) the public one, and called it something like `app-pgbouncer`.
+
+This cookbook provided the vast majority of defaults to the public cookbook, but required some input still: like environment (prod/stage), which database to connect to, and what authentication to use. We queried the Chef database for the database network addresses, their authentication arguments, and configured pgbouncer to provide connection pooling to one or more databases on that host.
+
+The way a host was configured was by layering one or more "roles", which were basically a stack of cookbooks to run plus some overrides. For instance, a load balancer role may have looked like:
+
+[%linenums,json]
+----
+{
+  "role": "app-lb",
+  "cookbooks": [
+    "app-nginx",
+    "app-haproxy",
+    "users",
+    "datadog-agent",
+    "datadog-nginx",
+    "datadog-haproxy"
+  ]
+}
+----
+
+But the specific load balancer instance, would have to have additional attributes:
+
+[%linenums,json]
+----
+{
+  "normal": {
+    "name": "lb001-us-west-1a ",
+    "aws-region": "us-west-1",
+    "aws-az": "us-west-1a",
+    "role": "app-lb"
+  }
+}
+----
+
+The cookbooks defined what gets installed, and the attributes define any overrides, like the region and availability zone.
+
+We also configured the Datadog Agent to read stats directly off `nginx` and `haproxy`.
+
+As you can see, giving a server this role turned it into a fully fledged load balancer with full observability by https://datadoghq.com[Datadog].
+
+
+You imagine the dependency graph going something like this:
+
+
+{%
+  lightbox_image {
+    "url": "posts/terraform/uml-chef.png",
+    "title": "Chef vs Puppet",
+    "group": "terraform",
+    "a_class": "float-none m-0 ml-4 mb-4 w-100"
+}
+%}
+
+
+
+
+As I recently was learning Terraform I came across a couple of "Gotcha" moments that caught me off-guard. As with other posts that  I hope that this post will help you understand Terraform better, and help you make the transition from Chef or Puppet to Terraform smoother. If I could read this very post several months ago, I would have saved myself a lot of time and effort because I  misunderstood some fundamental concepts, and had to learn them the hard way.
+
+
+
+Therefore with this post I am hoping that I can, perhaps, pass down some of those "A-HA!" moments to you, and save some time while at it.
+
+Let's get started!
+
+== Before Terraform
+
+In the mid-2010s, when Terraform was just starting out, many companies finally achieved a fully automated infrastructure management with tools like Chef, Puppet, Ansible, and Saltstack.
+
+Since I am Rubyist, naturally I preferred tools like Chef and Puppet, and between these two I chose Chef because it was more developer-friendly.
+
+=== Chef and Puppet
+
+// image:../assets/images/posts/terraform/chef-vs-puppet.png[]
+
+{%
+  lightbox_image {
+    "url": "posts/terraform/chef-vs-puppet.png",
+    "title": "Chef vs Puppet",
+    "group": "terraform",
+    "a_class": "float-right m-0 ml-4 mb-4 w-100"
+  }
+%}
+
+https://www.chef.io/[Chef] is an orchestration and  infrastructure configuration tool that's based on the model of a centralized Chef Server, and many clients running as daemons on the nodes. They run every N minutes (typically 15 or 30), connect to the server, download any changes to the configuration instructions, and "applies" them (by executing each instruction in sequence).
+
+It's a responsibility of the Chef Cookbook author to ensure that the code is idempotent, and that it can be run multiple times without causing any issues. This, unfortunately, is not always the case and is difficult to enforce.
+
+=== Where Chef Comes Out Short
+
+One issue that's been reported is the "drift" of individual nodes from the recipes or even each other. This is because anyone with "root" access can login to any node and install additional packages and configure additional services, that are not part of Chef's configuration. Since in the Chef-based environment nodes typically don't recycle often such manual modifications end up stuck to the node, and are not easily discoverable.
+
+Below are some of the most common complaints about Chef:
+
+ * **Manually applied changes to some instances** may lead to unexpected results which are not reproducible on other nodes, often requiring to recycle and rebuild the machine to get it back to the desired state.
+
+ ** Having a DevOps team that is disciplined and follows best practices avoids most of these pitfalls. Personally I was quite happy with Chef managing our vast infrastructure that was serving up to
+5,000 requests per second from our Ruby on Rails application in 2013 (I am referring to the now-defunct company  https://www.fastly.com/customers/wanelo[Wanelo.com] where I was a CTO.)
+
+ * Another problem with Chef is the fact that **Chef server is a single point of failure** and is the key component of infrastructure management as it stores the global state of the world. Should that server become inaccessible or down, the infrastructure will likely freeze at the last known configuration, and that's a best case scenario.
+
+ * Yet another critique of Chef is that, while its a decent configuration management tool, it **is not really meant to provision new infrastructure**. And unfortunately provisioning new resources is now a large part of DevOps responsibilities.
+
+ * Chef's "bootstrap" mechanism (which provisions nodes) is **very brittle and is based on SSH session** that runs a BASH script to install Chef client, which then connects to the server and does everything else.
+ ** For cloud-based environments, this is not enough: something else must then provision virtual machines, network disk, queues, and other resources. Chef can not help here.
+
+== Terraform Intro
+
+Hopefully you already know the basics: that Terraform is a tool for **building, changing, and versioning infrastructure**. Terraform can manage cloud infrastructure for most popular cloud providers as well as custom in-house solutions.
+
+// image:../assets/images/posts/terraform/terraform.jpg[]
+
+{%
+  lightbox_image {
+    "url": "posts/terraform/terraform.jpg",
+    "title": "Chef vs Puppet",
+    "group": "terraform",
+    "a_class": "m-0 ml-4 mb-4 p-0 full-width float-right"
+  }
+%}
+
+Terraform accomplishes this by offering a declarative configuration language HCL, which gives users the ability to describe the desired state of the infrastructure — i.e. "what I'd like to have running".
+
+**Notably, HCL never descibes HOW this infrastructure should be provisioned, because "HOW" is the responsibility of the Terraform executable**. It only descibes the "WHAT" should be the desired outcome.
+
+Terraform executable reads HCL file, and constructs a tree of actions (some of which maybe interdependent) to perform against the Cloud Native API on behalf of the user to achive the desired state.
+
+> In a nutshell — **Terraform is a convenient Facade for Cloud Native APIs**.
+
+// image:../assets/images/posts/terraform/terraform-providers.png[]
+
+{%
+  lightbox_image {
+    "url": "posts/terraform/terraform-providers.png",
+    "title": "Chef vs Puppet",
+    "group": "terraform",
+    "a_class": "full-width float-none"
+  }
+%}
+
+// image:../assets/images/posts/terraform/terraform-no-connections.png[]
+
+{%
+  lightbox_image {
+    "url": "posts/terraform/terraform-no-connections.png",
+    "title": "Chef vs Puppet",
+    "group": "terraform",
+    "a_class": "full-width float-none"
+  }
+%}
+
+// image:../assets/images/posts/terraform/terraform-connections.png[]
+
+{%
+  lightbox_image {
+    "url": "posts/terraform/terraform-connections.png",
+    "title": "Chef vs Puppet",
+    "group": "terraform",
+    "a_class": "full-width float-none"
+  }
+%}
+
+=== What Terraform is Not
+
+It's worthwhile to say what Terraform isn't:
+
+* While Terraform works with pretty much any cloud these days, it is *not cloud-portable*, because HCL resource definitions are often tied to the specific cloud they belong to. For example you will find that the `aws` provider gives access to many AWS resouces, but they are all universally named with the `aws_` prefix, as not to confuse them with Azure or GCP resources: for example, `aws_instance`, `aws_security_group`, `aws_vpc`, etc.
++
+While the language (HCL) remains the same when describing infrastructure on AWS or Google Cloud, if you do migrate from one to another you will need to redefine all of your resources via the resources of the new cloud.
+* Terraform isn't
+
+=== Cloud Native API
+
+One of the main distinguishing aspects of Terraform compared to pretty much any other "previous-generation" DevOps automation is that `terraform` is a compiled binary executable written in Go. It's main purpose is to **leverage the rich Cloud Native APIs that are provided by the cloud providers**.
+
+For instance, for AWS Terraform will download an "aws" module which contains AWS-specific resources, together with the code that knows how to use AWS API to create, modify, and delete those resources.
+
+_Terraform never goes out to SSH into the host_, like Chef did. It sits outside of your Cloud environment, and controls your infrastructure by making API calls to the cloud provider, and comparing it to the state file.
+
+Whenever you modify Terraform resource descriptions in your `*.tf` files and run `terraform plan`, it will compare three things:
+
+1. Using AWS API it will query the objects defined in the local HCL files.
+2. It will also read the state of these objects from the Terraform State file.
+ ** Normally, these two will be the same. If they are not — it means someone made manual modifications to these resources in AWS, and that creates what's known as a "drift".
+ ** In this example lets assume you don't have any drift.
+3. Finally — it will read the desired state as described by your local HCL files.
+
+Terraform will then compare 1 & 3 to show you the difference (and it will warn you about any differences between 1 & 2).
+
+Any changes you made locally should show up as difference. Running `terraform apply` will use AWS API to modify appropriate resources, this syncing the state file with the actual state of the infrastructure and the HCL template.
+
+=== Terraform State
+
+Terraform keeps track of the state of the infrastructure it manages. This state is stored in a file named `terraform.tfstate`. This file is created after the first `terraform apply` command is run, and is updated every time Terraform is run.
+
+For teams larger than one, it is recommended to store the state file on S3. For more information on the best practices related to state management please read about https://spacelift.io/blog/terraform-s3-backend[How to Manage Terraform S3 Backend] on the Spacelift blog.
+
+=== Directories
+
+I've skipped the very basics on how to do `plan` and `apply`, as well as `init` because there are a ton of literature on how to get that setup.
+
+> What I want to talk about in this post is how Terraform Project should be organized, and how directories with `*.tf` files relate to each other, and more importantly — how they link to the infrastructure in the Cloud.
+
+=== Code Example
+
+Below is a very simple example of Terraform configuration file that creates an AWS EC2 instance and a security group:
+
+[%linenums,nginx]
+----
+#
+# Directory: ec2instance
+# File:      main.tf
+#
+provider "aws" {
+  region = "us-west-2"
+}
+
+resource "aws_instance" "example" {
+  ami                    = var.instance_ami
+  instance_type          = var.instance_type
+  vpc_security_group_ids = [aws_security_group.example.id]
+
+  user_data = <<-EOF
+              #!/bin/bash
+              echo "Hello, World" > index.html
+              nohup busybox httpd -f -p 8080 &
+              EOF
+
+  tags = {
+    Name = var.instance_name
+  }
+}
+
+resource "aws_security_group" "example" {
+  vpc_id = "vpc-12345678"
+
+  ingress {
+    from_port   = 3000
+    to_port     = 3000
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+----
+
+[%linenums,nginx]
+----
+#
+# Directory: ec2instance
+# File:      variables.tf
+#
+
+variable "instance_type" {
+  description = "AWS Instance Type"
+  default     = "t2.micro"
+}
+
+variable "instance_ami" {
+  description = "AWS Instance AMI"
+  default     = "ami-0c55b159cbfafe1f0"
+}
+
+variable "instance_name" {
+  description = "AWS Instance Name"
+  default     = "terraform-instance"
+}
+----
+
+What's cool about the above declaration is that can be used as a module to create instances of any type that belong the hardcoded VPC.
+
+We can then use this module in another project (directory) where we would invoke it while setting its variables to the desired values:
+
+[%linenums,nginx]
+----
+module "ec2instance" {
+  source = "../modules/ec2instance"
+
+  instance_type = "t2.large"
+  instance_ami  = "ami-0c55b159cbfafe1f0"
+  instance_name = "terraform-instance-1"
+}
+----
+
+=== File Naming Conventions
+
+When you look at the above example it seems pretty clear. What doesn't seem clear is how to grow this systems architecture. What if we want to add a load balancer, a database, a cache, and a few more instances?
+
+NOTE: In the Chef world, you have reusable "cookbooks", while in Terraform we have "modules". Module is typically a set of `*.tf` files in a single directory. The files in that directory should follow a naming convention, for example, common files are:
+
+* `main.tf` — the main file that defines the module and most resources needed
+* `variables.tf` — input variables
+* `outputs.tf` — output variables
+* `locals.tf` — local variables
+* `data.tf` — read only resources that are results of TF querying the cloud provider
+
+If the module is, say, AWS-specific, then you may also find files such as:
+
+* `iam.tf` — defines necessary IAM roles and policies
+* `s3.tf` — defines S3 buckets
+* `rds.tf` — defines RDS instances
+* `ec2.tf` — defines EC2 instances
+* `alb.tf` — defines Application Load Balancers
+* and so on...
+
+
+== Directories, Modules, and State
+
+
