@@ -5,7 +5,7 @@
 :page-quote: This post is a quick introduction to HashiCorp Terraform. We compare the approach to Chef and Puppet, and explain some conceptual differences that could help you migrate from Chef or Puppet to Terraform quicker.
 :page-liquid: true
 :page-layout: post
-:page-post_image: /assets/images/posts/terraform/devops.png
+:page-post_image: /assets/images/posts/terraform/devops.jpg
 :page-tags: ["devops", "terraform"]
 :page-asciidoc_toc: true
 :page-source-highlighter: rouge

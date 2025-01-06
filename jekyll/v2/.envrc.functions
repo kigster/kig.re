@@ -1,0 +1,9 @@
+# vim: ft=bash
+
+function PATH_add() {
+  while true; do
+    [[ -z "$1" ]] && return 0
+    export PATH="${PATH}:${1}"
+    shift
+  done
+}

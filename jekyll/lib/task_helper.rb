@@ -34,10 +34,9 @@ module TaskHelper
     ],
     'Darwin' => [
       'command -v brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"',
-      "bash -c .envrc",
+      "source .envrc",
       "command -v node && VERSION=$(node --version) && [[ ${VERSION} == v#{NODE_VERSION} ]] && echo 'Node Versions match [✔]' || echo 'Node Versions do NOT match, got ${VERSION}'",
       'rbenv install -s $(cat .ruby-version); ',
-      'gem install bundler -N',
       'bundle check || bundle install -j 20'
     ]
   }.freeze
@@ -109,7 +108,7 @@ module TaskHelper
     install 'yarn' unless have_command? 'yarn'
     install 'gulp' unless have_command? 'gulp'
 
-    sh 'source .envrc && yarn install && yarn build'
+    sh 'yarn install --frozen-lockfile'
   end
 
   def generate_new_post(args)

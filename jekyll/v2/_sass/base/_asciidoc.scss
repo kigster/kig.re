@@ -124,7 +124,7 @@ blockquote,
 dt,
 td.content,
 span.alt {
-  font-size: 1.0625rem;
+  //font-size: 1.0625rem;
 }
 
 p {
@@ -223,7 +223,8 @@ table.tableblock #preamble > .sectionbody > [class="paragraph"]:first-of-type p 
 
   td.content {
     color: #888;
-    font-size: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.4rem;
 
     p,
     li,
