@@ -14,12 +14,12 @@
 :date: 2024-12-06 12:30:00 +08:00
 :icons: font
 
-Today I want to talk Terraform, and in particular some of the "gotchas" that might bite you when you start. I come from an extensive experience of doing large-scale DevOps highly effectively with Chef. There, the model was based on a "centralized" architecture. Terraform is not. Understanding how they differ and where they are similar is without a doubt a useful insight, even if you are already familiar with Terraform.
+Today I want to retrospect on the last decade of DevOps automation, talk about Terraform, and in particular some of the "gotchas" that might bite you when you start. I come from an extensive experience of doing large-scale DevOps highly effectively with Chef. There, the model was based on a "centralized" architecture. Terraform is not. Understanding how they differ and where they are similar is without a doubt a useful insight, even if you are already familiar with Terraform.
 
 == Who am I to even Have An Opinion?
 
 ****
-If you are not familiar with https://rubygems.org/profiles/kigster[my open source work, that's going on 170M downloads], my professional career spanned the role of a Systems Architect, Staff Engineer, and (4 times) a CTO — with extensive experience building, delivering, deploying, maintaining, scaling, and troubleshooting complex distributed applications built for the Internet businesses, spanning 25 years. I've dedicated my life to building generations of "Web N.0" distributed applications that had a public and a private web interfaces, APIs, connecting mobile apps. Some apps required massive email deliveries (e.g. ¼M per day), some went through exponential traffic growth period (3K RPMs to 300K RPMs in six months), requiring to shard the data layer, add microservices, utilize queues and message buses for asynchronous and pub/sub communications.
+I've been a software engineer since late teens, going on three decades now. If you are not familiar with https://rubygems.org/profiles/kigster[my open source work, that's going on 170M downloads], let's just say my professional career had me be in charge of the systems architecture, be a  Staff Engineer, and (4 times) a hands-on CTO of a startup. I've dedicated my life to building generations of "Web N.0" distributed applications that had a public and a private web interfaces, APIs, connecting mobile apps. Some apps required massive email deliveries (e.g. ¼M per day), some went through exponential traffic growth period (3K RPMs to 300K RPMs in six months), requiring to shard the data layer, add microservices, utilize queues and message buses for asynchronous and pub/sub communications.
 
 In other words, "I've been around" and "seen things"  😂
 ****
@@ -76,7 +76,7 @@ The engineers at Wanelo, as an example, learned and delivered Chef recipes and c
 
 In the years 2012-2015 when I was a CTO at Wanelo we went all the way Chef.
 
-We created three non-overlapping environments: dev, staging and production.
+We created three non-overlapping environments: **dev, staging and production.**
 
 Staging and Production were identical, except staging was way smaller. We could try the new Chef cookbook on Staging, and only after confirming it works would we apply it to production.
 
@@ -234,7 +234,7 @@ Hopefully you already know the basics: that Terraform is a tool for **building, 
 
 {%
   lightbox_image {
-    "url": "posts/terraform/terraform.jpg",
+    "url": "posts/terraform/terraform.png",
     "title": "Chef vs Puppet",
     "group": "terraform",
     "a_class": "m-0 ml-4 mb-4 p-0 full-width float-right"
@@ -247,40 +247,48 @@ Terraform accomplishes this by offering a declarative configuration language HCL
 
 Terraform executable reads HCL file, and constructs a tree of actions (some of which maybe interdependent) to perform against the Cloud Native API on behalf of the user to achive the desired state.
 
-> In a nutshell — **Terraform is a convenient Facade for Cloud Native APIs**.
+In a nutshell — **Terraform is a convenient Facade for Cloud Native APIs**.
 
-// image:../assets/images/posts/terraform/terraform-providers.png[]
+=== Terraform Providers
+
+We'll build out a diagram that, hopefully, will assist in understanding how Terraform fits into the picture.
+
 
 {%
-  lightbox_image {
-    "url": "posts/terraform/terraform-providers.png",
-    "title": "Chef vs Puppet",
-    "group": "terraform",
-    "a_class": "full-width float-none"
-  }
+lightbox_image {
+"url": "posts/terraform/terraform-providers.png",
+"title": "Chef vs Puppet",
+"group": "terraform",
+"a_class": "float-right m-0 border-0"
+}
 %}
 
-// image:../assets/images/posts/terraform/terraform-no-connections.png[]
+This first diagram shows how Terraform binary, using a "plugin architecture" design pattern, is able to load a specific adaptor for any specific cloud. Terraform allows us to define desired resources in a consistent declarative language, HCL. That achieves some uniformity among infrastructure as code efforts.
+
+In reality, however, each cloud is done so differently that there is no universal Terraform language that is Cloud-agnostic. Terraform can _speak_ to every cloud for which a provider has been written. But Terraform can only deal with resources and actions that are available in that particular cloud, and supported by the given provider.
+
+==== Terraform is Not Cloud Agnostic
+
+For example, to create a virtual instance in:
+
+* Google Cloud — one must use a resource called https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance[`google_compute_instance`]
+* AWS – one must use a different resource https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance[`aws_instance`]
+
+== Terragrunt & Infrastructure as Code Repos
+
+
 
 {%
   lightbox_image {
     "url": "posts/terraform/terraform-no-connections.png",
     "title": "Chef vs Puppet",
     "group": "terraform",
-    "a_class": "full-width float-none"
+    "a_class": "float-right m-0 border-0"
   }
 %}
 
 // image:../assets/images/posts/terraform/terraform-connections.png[]
 
-{%
-  lightbox_image {
-    "url": "posts/terraform/terraform-connections.png",
-    "title": "Chef vs Puppet",
-    "group": "terraform",
-    "a_class": "full-width float-none"
-  }
-%}
 
 === What Terraform is Not
 
@@ -290,6 +298,16 @@ It's worthwhile to say what Terraform isn't:
 +
 While the language (HCL) remains the same when describing infrastructure on AWS or Google Cloud, if you do migrate from one to another you will need to redefine all of your resources via the resources of the new cloud.
 * Terraform isn't
+
+
+{%
+lightbox_image {
+"url": "posts/terraform/terraform-connections.png",
+"title": "Chef vs Puppet",
+"group": "terraform",
+"a_class": "float-right m-0 border-0"
+}
+%}
 
 === Cloud Native API
 
