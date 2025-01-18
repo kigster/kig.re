@@ -87,27 +87,31 @@ gems: [ jekyll-paginate-v2 ]
 
 plugins:
   - jekyll-archives
+  - jekyll-asciidoc
+  - jekyll-coffeescript
   - jekyll-feed
-  - jekyll-paginate
+  - jekyll-liquify
   - jekyll-paginate-v2
   - jekyll-sass-converter
-  - jekyll-asciidoc
-  - jekyll-liquify
   - jekyll-sitemap
-  - jekyll-category-pages
+  - jekyll-toc
+  - jekyll-last-modified-at
+  - jekyll-tagging-lite
 
 safe: false
 
 whitelist:
   - jekyll-archives
+  - jekyll-asciidoc
+  - jekyll-coffeescript
   - jekyll-feed
-  - jekyll-paginate
+  - jekyll-liquify
   - jekyll-paginate-v2
   - jekyll-sass-converter
-  - jekyll-asciidoc
-  - jekyll-liquify
   - jekyll-sitemap
-  - jekyll-category-pages
+  - jekyll-toc
+  - jekyll-last-modified-at
+  - jekyll-tagging-lite
 
 ###################################################################
 # Site configuration for the Jekyll 2 Pagination Gem
@@ -154,7 +158,7 @@ autopages:
     layouts:
       - 'category.html'
     title: ':cat'
-    permalink: '/category/:cat'
+    permalink: /:year/:month/:day/:title:output_ext
     silent: false
     slugify:
       mode: 'default'   # :cat is slugified. Modes: default, raw, pretty, ascii, latin

@@ -2,6 +2,9 @@
 # vim: ft=bash
 # shellcheck disable=SC2155,SC2015,SC2310
 
+export lock_file=/tmp/jekyll-envrc
+
+
 declare volta_installed >/dev/null
 declare nodejs_installed >/dev/null
 declare python_installed >/dev/null
@@ -146,8 +149,8 @@ function install-ruby() {
   log.info "Installing Ruby Version   : ${ruby_version}"
   log.info "RUBY_CONFIGURE_OPTS       : ${RUBY_CONFIGURE_OPTS}"
 
-  ${package_installer} install rbenv ruby-build || true
-  ${package_installer} upgrade rbenv ruby-build || true
+  command -V rbenv >/dev/null 2>&1 || ${package_installer} install rbenv ruby-build || true
+  ${package_installer} upgrade rbenv ruby-build >/dev/null 2>&1 || true
 
   if rbenv versions | grep -q ${ruby_version}; then
     rbenv local "${ruby_version}"
@@ -201,7 +204,7 @@ function setup-nodejs() {
         volta run npm install -g yarn
         volta pin yarn
       }
-      yarn install --immutable
+      # yarn install --immutable
       set +e
       export volta_installed=true
       # shellcheck disable=SC2155
@@ -262,6 +265,20 @@ is.set() {
   [[ -n ${!var} && ${!var} == 1 ]]
 }
 
+is.already-running() {
+  if [[ -f ${lock_file} ]] ; then
+    log.error "Lock file found in [${lock_file}], so skipping envrc initialization."
+    log.error "If no other process is running, remove this file by hand and retry."
+    return 1
+  fi
+
+  touch "${lock_file}"
+}
+
+finished.running() {
+  rm -f "${lock_file}"
+}
+
 # ┌────────────────────────────────────────────────────────────────────────┐
 # │ Main Interface                                                         │
 # └────────────────────────────────────────────────────────────────────────┘
@@ -295,4 +312,7 @@ function prepare-environment() {
     setup-ruby && {
     log.ok "Environment is ready, run ./start to start the server."
   }
+
+  finished.running
 }
+

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# vim: ft=bash
+# © 2025 Konstantin Gredeskoul
+#
+# This script:
+# 1. Downloads sitemap
+#
+
+source ~/.bashmatic/init >/dev/null
+
+[[ -z $* || $* =~ -h || $* =~ --help ]] && {
+  printf "
+${bldgrn}DESCRIPTION${clr}
+  For a site that contains /sitemap.xml file at the root folder,
+  this script downloads the file and uses curl to hit every URL
+  in that XML file. This can be usedful for Cache warning.
+
+${bldgrn}USAGE:
+  ${bldylw}$(basename $0) <site base url>
+
+${bldgrn}EXAMPLE:
+  ${bldylw}$(basename $0) https://kig.re/
+"
+  exit 0
+}
+
+export site="${1:-https://kig.re}"
+
+pwd="$(pwd -P)"
+dir=/tmp/kig-re-sitemaps
+run "mkdir -p ${dir}"
+cd "${dir}"
+
+rm -f sitemap.xml
+run "curl -fsSL https://kig.re/sitemap.xml > sitemap.xml"
+run "grep https sitemap.xml | sed 's/^<loc>//g; s/<\/loc>//g' | sort | uniq > ${pwd}/sitemap.list"
+run "cd -"
+
+echo
+
+for url in $(cat sitemap.list); do 
+  hits="$(curl -I $url -q 2>/dev/null | grep "[x]-cache-hits:" | tr '\n' ' '| tr -d '\r' | awk '{print $2}')" 
+  time.with-duration.start
+  printf "${txtblu}%5d (${bldylw}%10.10s${txtgrn} %s\n" $hits "$(time.with-duration.end)" $url 
+done
+

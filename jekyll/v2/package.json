@@ -1,8 +1,7 @@
 {
   "name": "kig.re",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Personal blog based on primula responsive jekyll theme",
-  "demo": "https://jekyll-primula.themeix.com",
   "scripts": {
     "build": "yarn run gulp"
   },
@@ -56,6 +55,6 @@
   },
   "volta": {
     "node": "22.12.0",
-    "yarn": "4.5.3"
+    "yarn": "4.6.0"
   }
 }
