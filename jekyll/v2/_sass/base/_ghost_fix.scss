@@ -1,3 +1,5 @@
+@use "variable" as *;
+
 body {
   overflow-x: hidden;
 }
@@ -287,11 +289,11 @@ body {
   }
 
   strong {
-    color: color(var(--darkgrey) l(-5%));
+    color: #333;
   }
 
   em {
-    color: color(var(--darkgrey) l(-5%));
+    color: #333;
   }
 
   small {

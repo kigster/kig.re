@@ -1,6 +1,7 @@
 /* Menu CSS */
 
-@import "variable";
+@use "variable" as *;
+@use "media_query" as *;
 
 nav.navbar {
   border-bottom: 0px solid #ddd !important;

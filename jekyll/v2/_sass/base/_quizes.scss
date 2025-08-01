@@ -1,4 +1,4 @@
-@import "variable";
+@use "variable" as *;
 
 div.quiz {
   form.quiz-form {

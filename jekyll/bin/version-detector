@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# vim: ft=bash
+
+# @description This function attempts to deal with various arbitrary 
+#              strings that various programs produce when asked for
+#              their versions. Extracting an actual version out of \
+#              of it is not a simple task. This function covers perhaps
+#              high 90% of all executables, and returns just the version
+#              without any additional text.
+#
+# @example 
+#   * $ ruby --version
+#     ruby 3.3.6 (2024-11-05 revision 75015d4c1f) [arm64-darwin24]
+#   * $ xcodebuild -version
+#       Xcode 16.2
+#       Build version 16C5032a
+# 
+function version-of() {
+    local executable="$1"
+    command -v "${executable}" >/dev/null || {
+        echo "Invalid Command: ${executable}"
+        return 1
+    }
+    (${executable} --version 2>/dev/null ||
+        ${executable} -version 2>/dev/null ||
+        ${executable} version) |
+        sed -E 's/^([a-zA-Z(), -/]*) ?([0-9.]+) ?.*$/\2/g' |
+        sed -E 's/\.$//g' |
+        head -1
+}
+
+[[ -z $* ]] && {
+    printf "%s" "\
+USAGE:
+  $(basename $0) program program program ... 
+
+DESCRIPTION:
+  This script runs the given program(s) and attempts to extract
+  just the version number from each executable.
+"
+  exit 0
+}
+    
+
+for program in "$@"; do
+    printf "%20.20s -> %s\n" "${program}" "$(version-of "${program}")"
+done

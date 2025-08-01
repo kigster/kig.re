@@ -22,20 +22,20 @@ CSS Index
 17.Style Guide Css
 
 ------------------------------------------------------------------------------*/
-@import "base/variable";
-@import "base/prefix";
-@import "base/media_query";
-@import "base/common";
-@import "base/main_menu";
-@import "base/ghost_fix";
-@import "base/lightbox";
-@import "base/asciidoc";
-@import "base/mailchimp_form";
-@import "base/blog_numbers";
-@import "base/custom";
-@import "base/quizes";
-@import "base/toc";
-@import "base/print";
+@use "base/variable" as *;
+@use "base/prefix" as *;
+@use "base/media_query" as *;
+@use "base/common" as *;
+@use "base/main_menu" as *;
+@use "base/ghost_fix" as *;
+@use "base/lightbox" as *;
+@use "base/asciidoc" as *;
+@use "base/mailchimp_form" as *;
+@use "base/blog_numbers" as *;
+@use "base/custom" as *;
+@use "base/quizes" as *;
+@use "base/toc" as *;
+@use "base/print" as *;
 
 /* ################
 Banner-Area CSS

@@ -12,7 +12,7 @@ const {
 } = require('gulp');
 const log = require('fancy-log');
 
-sass.compiler = require('node-sass');
+sass.compiler = require('sass');
 
 const cleanCSS = require('gulp-clean-css');
 const autoprefixer = require('gulp-autoprefixer');
@@ -55,9 +55,9 @@ const paths = {
       '_vendor/js/isotope.pkgd.min.js',
       '_vendor/js/owl.carousel.min.js',
       '_vendor/js/owl.navigation.js',
-      '_vendor/js/prism.js',
       '_vendor/js/wow.min.js',
       '_vendor/js/hotkeys.min.js',
+      '_vendor/js/prism.js',
     ],
     sourcemaps: [
       '_vendor/js/lightbox.min.map',
