@@ -1,3 +1,6 @@
+@use "variable" as *;
+@use "media_query" as *;
+
 #email_form #mc_embed_signup #mc_embed_signup_scroll {
   clear: left;
   text-align: left;

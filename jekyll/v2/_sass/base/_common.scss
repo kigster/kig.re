@@ -4,6 +4,9 @@ Common Css
 ################
 */
 
+@use "variable" as *;
+@use "media_query" as *;
+
 a:hover {
   text-decoration: none;
   transition: all 0.4s ease-out;

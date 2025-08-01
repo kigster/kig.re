@@ -28,16 +28,10 @@ help:	   			## Prints help message auto-generated from the comments
 
 ruby:		## Installs the correct version of Ruby using rbenv and ruby-build
 		$(INSTALLER) install rbenv ruby-build || $(INSTALLER) upgrade rbenv ruby-build || true
-		cd jekyll/v2 && rbenv install -s $(RUBY_VERSION); cd -
-		"
+		cd jekyll/v2 && bash -c `curl -fsSL https://bit.ly/ruby-install-sh` -- $(RUBY_VERSION)
 
 bundle: 	ruby ## Installs Ruby, bundle and opens the project in VSCode
-		echo "installer: $(INSTALLER)"
-		echo "dir: $(DIR)"
 		cd $(DIR) && bundle check || bundle install --jobs 20 
-		cd $(DIR) && bundle exec rake 
-		cd $(DIR) && command -v code >/dev/null || brew install cask vscode 
-		cd $(DIR) && command -v code >/dev/null && code . || true
 
 deploy:		## Deploys the current master branch to production
 		cd $(DIR) && ../bin/deploy
@@ -45,15 +39,13 @@ deploy:		## Deploys the current master branch to production
 			source ~/.bashmatic/init; \
 			run \" source $(HOME)/.bashatic/init\" ; \
 			run \" cd jekyll/v2 && bundle check && bundle install --jobs 20 \"; \
-			run \" cd jekyll/v2 && command -v code >/dev/null || $(INSTALLER) install cask vscode\" ; \
-			run \" cd jekyll/v2 && command -v code >/dev/null && code . || true \" \
 		"
 
-start:	 	code ## starts the website locally on a non-standard port		
-		@bash -c "cd jekyll/v2 && bundle exec rake serve"
+start:	 	## starts the website locally on a non-standard port		
+		@bash -c "source ~/.bash_profile; cd jekyll/v2 && bundle check || bundle install -j 4; bundle exec rake jekyll:preview"
 
 
-cap-deploy:	ruby code ## deploy the latest version to production
+cap-deploy:	ruby ## deploy the latest version to production
 		@echo "Starting the deployment..."
 		@bash -c " \
 			source $(BASHMATIC_HOME:~/.bashmatic)/init.sh; \

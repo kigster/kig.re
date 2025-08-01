@@ -1,4 +1,4 @@
-@import "variable";
+@use "variable" as *;
 
 #toc {
   position: sticky;
@@ -70,7 +70,7 @@
           &:active {
             width: 90%;
             box-shadow: 10px 10px 10px rgba(46%, 46%, 46%, 0.6);
-            background-color: $hover - 100;
+            background-color: darken($hover, 20%);
             color: white !important;
             border-radius: 10px;
             padding: 20px !important;
@@ -101,7 +101,7 @@
 
         ul.sectlevel3 {
           li > a {
-            color: $nav-level3 + 50;
+            color: lighten($nav-level3, 15%);
             font-size: 1.1rem;
             line-height: 1rem;
           }

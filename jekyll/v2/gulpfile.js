@@ -12,7 +12,7 @@ const {
 } = require('gulp');
 const log = require('fancy-log');
 
-sass.compiler = require('node-sass');
+sass.compiler = require('sass');
 
 const cleanCSS = require('gulp-clean-css');
 const autoprefixer = require('gulp-autoprefixer');

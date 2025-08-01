@@ -1,4 +1,4 @@
-@import "variable";
+@use "variable" as *;
 
 .imageblock {
   .content {
@@ -28,7 +28,7 @@
     font-size: 1.5rem;
     text-align: left;
     font-family: $font-cursive;
-    color: $primary-color + 60;
+    color: lighten($primary-color, 20%);
     margin: 20px 0;
 
     font-weight: 200 !important;

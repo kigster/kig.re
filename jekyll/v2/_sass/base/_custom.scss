@@ -3,7 +3,7 @@
  * Author: Konstantin Gredeskoul
  * NOTE:   This is not part of the template. */
 
-@import "variable";
+@use "variable" as *;
 
 body {
   .min-w-500 {
@@ -338,7 +338,7 @@ body {
         padding: 0 20px !important;
 
         .paragraph p {
-          color: $primary-color + 50 !important;
+          color: lighten($primary-color, 15%) !important;
           font-weight: 300;
           padding: 0 !important;
           margin: 0 !important;
