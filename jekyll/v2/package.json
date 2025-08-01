@@ -21,6 +21,7 @@
     "gulp": "^4.0.2",
     "gulp-cli": "^2.3.0",
     "hotkeys-js": "^3.8.1",
+    "prismjs": "^1.29.0",
     "sass-embedded": "^1.89.2",
     "scss": "^0.2.4"
   },

@@ -48,7 +48,7 @@ sass:
 
 markdown: kramdown
 markdown_ext: md
-
+highlighter: none
 
 asciidoc: { }
 asciidoctor:
@@ -56,29 +56,27 @@ asciidoctor:
   safe: unsafe
   require_front_matter_header: true
   attributes:
+    - source-highlighter=prism
     - doctype=book
     - hide-uri-scheme=true
     - icons=font
     - idprefix=_
     - idseparator=_
     - showtitle=@
-    - source-highlighter=prism
     - toc-collapsable
     - toclevels=4
 
 kramdown:
+  syntax_highlighter: prism
   auto_ids: true
   parse_block_html: true
   entity_output: as_char
   toc_levels: [ 1, 2, 3, 4, 5, 6 ]
-  smart_quotes:
   hard_wrap: false
   footnote_nr: 1
   show_warnings: false
-  syntax_highlighter: prism
 
 timezone: "America/Los_Angeles"
-highlighter: rouge
 permalink: /:year/:month/:day/:title:output_ext
 
 theme: minima
@@ -185,7 +183,6 @@ jekyll-archives:
 
 collections:
   authors:
-    title: Authors
     output: true
     permalink: /authors/:path/
 

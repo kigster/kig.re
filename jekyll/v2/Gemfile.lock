@@ -269,7 +269,6 @@ DEPENDENCIES
   puma
   rake
   redcarpet
-  rouge
   tty-box
   tty-cursor
   tty-screen

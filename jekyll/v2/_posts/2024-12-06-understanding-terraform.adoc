@@ -212,7 +212,7 @@ I've skipped the very basics on how to do `plan` and `apply`, as well as `init` 
 
 Below is a very simple example of Terraform configuration file that creates an AWS EC2 instance and a security group:
 
-[source,terraform]
+[source,toml]
 ----
 provider "aws" {
   region = "us-west-2"
@@ -246,8 +246,7 @@ resource "aws_security_group" "example" {
 }
 ----
 
-
-[source,terraform]
+[source,toml]
 ----
 # Directory: `ec2instance`
 # File: `variables.tf`
@@ -272,9 +271,8 @@ What's cool about the above declaration is that can be used as a module to creat
 
 We can then use this module in another project (directory) where we would invoke it while setting its variables to the desired values:
 
-[source,tf]
+[source,toml]
 ----
-
 module "ec2instance" {
   source = "../modules/ec2instance"
 
@@ -350,8 +348,10 @@ Terraform provides `terraform_remote_state` data sources to reference outputs fr
 
 **networking/outputs.tf:**
 
-[source,tf]
+[source,toml]
 ----
+# networking/outputs.tf
+
 output "vpc_id" {
   description = "ID of the VPC"
   value       = aws_vpc.main.id
@@ -365,7 +365,7 @@ output "private_subnet_ids" {
 
 **database/main.tf:**
 
-[source,hcl]
+[source,toml]
 ----
 # Reference networking state to get VPC information
 data "terraform_remote_state" "networking" {
@@ -476,7 +476,7 @@ infrastructure/
 
 **networking/terragrunt.hcl:**
 
-[source,tf]
+[source,hcl]
 ----
 terraform {
   source = "."
@@ -496,7 +496,7 @@ remote_state {
 
 **database/terragrunt.hcl:**
 
-[source,tf]
+[source,hcl]
 ----
 terraform {
   source = "."
@@ -557,7 +557,7 @@ Terragrunt automatically:
 **DRY Configuration:**
 Terragrunt can generate provider configuration, avoiding repetition:
 
-[source,tf]
+[source,hcl]
 ----
 # terragrunt.hcl (root level)
 generate "provider" {

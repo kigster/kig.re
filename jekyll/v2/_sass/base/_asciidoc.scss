@@ -77,6 +77,10 @@ ol dd,
   background: #ededed;
   -webkit-border-radius: 4px;
   border-radius: 4px;
+  font-family: "Barlow Condensed", $font-family, sans-serif;  
+  font-weight: 400;
+  border-radius: 10px; 
+  box-shadow: 5px 5px 15px rgba(40, 9, 0, 0.7);
 }
 
 .sidebarblock > :first-child {
@@ -185,8 +189,50 @@ table.tableblock #preamble > .sectionbody > [class="paragraph"]:first-of-type p 
   font-size: inherit;
 }
 
-.admonitionblock {
+.section > .admonitionblock > table > tr {
   margin-bottom: 0;
+  border-radius: 10px; 
+  border: 1px solid #1b1e21;
+  box-shadow: 5px 5px 15px rgba(40, 9, 0, 0.7);
+}
+
+.sectionbody .admonitionblock > table {
+  td.content {
+    background-color: #fefff7ec;
+    width: 100%;
+    font-size: 1.1rem !important;
+    font-family: "Barlow Condensed", $font-family, sans-serif;  
+    font-weight: 400;
+  }
+  td.icon {
+    background-color: #fefff7ec;
+  }
+}
+.sectionbody .admonitionblock.note > table {
+  td.content {
+    background-color: #7cf7b5ed;
+  }
+  td.icon {
+    background-color: #7cf7b5ed;
+  }
+}
+
+.sectionbody .admonitionblock.important > table {
+  td.content {
+    background-color: #fbffaeec;
+  }
+  td.icon {
+    background-color: #fbffaeec;
+  }
+}
+
+.sectionbody .admonitionblock.tip > table {
+  td.content {
+    background-color: #3ac1ff8b;
+  }
+  td.icon {
+    background-color: #3ac1ff8b;
+  }
 }
 
 .sectionbody .admonitionblock > table {
@@ -199,6 +245,10 @@ table.tableblock #preamble > .sectionbody > [class="paragraph"]:first-of-type p 
   overflow: hidden !important;
 
   td.icon {
+    font-size: 0.9rem;
+    line-height: 1.4rem;
+    background-color: #aef7ffec;
+
     text-align: center;
     padding: 10px 10px 10px 40px;
     overflow: hidden;
@@ -222,9 +272,9 @@ table.tableblock #preamble > .sectionbody > [class="paragraph"]:first-of-type p 
   }
 
   td.content {
-    color: #888;
-    font-size: 1.1rem;
+    font-size: 0.9rem;
     line-height: 1.4rem;
+    background-color: #aef7ffec;
 
     p,
     li,
