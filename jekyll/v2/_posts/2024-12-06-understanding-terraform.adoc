@@ -8,43 +8,20 @@
 :page-post_image: /assets/images/posts/terraform/devops.jpg
 :page-tags: ["devops", "terraform"]
 :page-asciidoc_toc: true
-:page-source-highlighter: rouge
-:page-rouge-style: monokai
 :showtitle:
 :date: 2024-12-06 12:30:00 +08:00
 :icons: font
 
-Today I want to retrospect on the last decade of DevOps automation, talk about Terraform, and in particular some of the "gotchas" that might bite you when you start. I come from an extensive experience of doing large-scale DevOps highly effectively with Chef. There, the model was based on a "centralized" architecture. Terraform is not. Understanding how they differ and where they are similar is without a doubt a useful insight, even if you are already familiar with Terraform.
+Today I'd like to review some of the popular players in the DevOps automation space. Specifically, I want to chat about Terraform, and in particular some of the "gotchas" that might bite you when you start with it, especially if you come from Chef. 
 
-== Who am I to even Have An Opinion?
+I come from doing large-scale DevOps highly effectively with Chef, and I grew to like it. There, the model was based on a "centralized" architecture. **Terraform is not**. Understanding how they differ and where they are similar with help you get up to speed with Terraform, if you are already familiar with other infrastructure or configuration management software. 
 
-****
-I've been a software engineer since late teens, going on three decades now. If you are not familiar with https://rubygems.org/profiles/kigster[my open source work, that's going on 170M downloads], let's just say my professional career had me be in charge of the systems architecture, be a  Staff Engineer, and (4 times) a hands-on CTO of a startup. I've dedicated my life to building generations of "Web N.0" distributed applications that had a public and a private web interfaces, APIs, connecting mobile apps. Some apps required massive email deliveries (e.g. ¼M per day), some went through exponential traffic growth period (3K RPMs to 300K RPMs in six months), requiring to shard the data layer, add microservices, utilize queues and message buses for asynchronous and pub/sub communications.
-
-In other words, "I've been around" and "seen things"  😂
-****
-
-._Click to read about why I love Ruby so much._
-
-[%collapsible]
-====
-
-****
-Most of the recent applications I worked on were written in Ruby (at least the backends) — my favorite language by a long shot. Most of the applications were also based on the Rails framework, but not all. I consider myself a Ruby programmer first, Rails second. And of course no web application is complete without a spaghetti of CSS/SCSS code, and the JavaScript, which very recently became a generally nice language.
-
-Before coding in Ruby I built web backends in C and C++ back in 1999, utilized little-known fantastic C-based framework "Tuxedo" which in the late 90s could effectively network thousands of computers. We used everything from Perl, CGI, to Java EE to produce clean maintainable backends, or so we thought.
-
-Upon discovering Ruby, I realized just how far the other languages were from being "maintainable", "easy to understand and learn".
-
-But enough about this nostalgic history. I just hope I convinced you that I've seen my share of technology that runs modern online business enough that I can build it in my sleep.
-
-****
-====
+In any case these tools help us deploy what's commonly called "Infrastructure as Code", or DevOps, so let's take a look at whether we get what we were promised...
 
 
----
+== The Dev Against the Ops Problem
 
-This brings me to the conversation about DevOps, because I saw it birth with my own eyes out of the real pain that I remember like it was yesterday.
+This brings us to the conversation about DevOps, because I saw how it was born in front of own eyes out of the real pain that I remember clearly, like it was yesterday.
 
 Because, dear reader, before DevOps there were just Dev and Ops. And let me tell you that the people working as software developers and people in charge of "operations", i.e. "production" were in a _constant state of war_. Mind you, this was before the Public Cloud proliferation, so the Ops people were often tasked with setting up servers in the datacenter.
 
@@ -107,124 +84,16 @@ NOTE: Personally to me mutable infrastructure did not present any clear and pres
 
 The second thing that Chef really sucked at was _provisioning_ new resources, even as simple as EC2 instances. We had to use `aws` CLI to provision our servers, and Chef's bootstrap mechanism to get Chef installed there, and subsequently whatever configuration is appropriate for that role(s).
 
-**Bootstrap was Chef's Achilles heel. +
-— It was brittle and difficult to do on the first try.**
+This gap between configuration management and infrastructure provisioning is exactly what Terraform was designed to solve.
 
-Next, let's look at how the Chef Repo was structured.
+== Why Configuration Management Tools Fell Short
 
-TIP: Why I am talking about Chef Repo in this post will be clear shortly in the context of our Terraform discussion.
+Configuration management tools like Chef and Puppet had several limitations for modern cloud infrastructure:
 
-=== Organizing Chef's Code
-
-This section briefly reviews how a Chef repo was structured based on "best practices" and personal experience.
-
-NOTE: Remember that Chef had many public cookbooks, some officially supported by Chef, and some written by various open source authors, including yours truly. For some time I maintained the pgbouncer cookbook.
-
-To automate our configuration we had to "adapt" many public cookbooks for our own use (let's say we want to configure `pgbouncer`), we would create a new cookbook that uses (and depends on) the public one, and called it something like `app-pgbouncer`.
-
-This cookbook provided the vast majority of defaults to the public cookbook, but required some input still: like environment (prod/stage), which database to connect to, and what authentication to use. We queried the Chef database for the database network addresses, their authentication arguments, and configured pgbouncer to provide connection pooling to one or more databases on that host.
-
-The way a host was configured was by layering one or more "roles", which were basically a stack of cookbooks to run plus some overrides. For instance, a load balancer role may have looked like:
-
-[%linenums,json]
-----
-{
-  "role": "app-lb",
-  "cookbooks": [
-    "app-nginx",
-    "app-haproxy",
-    "users",
-    "datadog-agent",
-    "datadog-nginx",
-    "datadog-haproxy"
-  ]
-}
-----
-
-But the specific load balancer instance, would have to have additional attributes:
-
-[%linenums,json]
-----
-{
-  "normal": {
-    "name": "lb001-us-west-1a ",
-    "aws-region": "us-west-1",
-    "aws-az": "us-west-1a",
-    "role": "app-lb"
-  }
-}
-----
-
-The cookbooks defined what gets installed, and the attributes define any overrides, like the region and availability zone.
-
-We also configured the Datadog Agent to read stats directly off `nginx` and `haproxy`.
-
-As you can see, giving a server this role turned it into a fully fledged load balancer with full observability by https://datadoghq.com[Datadog].
-
-
-You imagine the dependency graph going something like this:
-
-
-{%
-  lightbox_image {
-    "url": "posts/terraform/uml-chef.png",
-    "title": "Chef vs Puppet",
-    "group": "terraform",
-    "a_class": "float-none m-0 ml-4 mb-4 w-100"
-}
-%}
-
-
-
-
-As I recently was learning Terraform I came across a couple of "Gotcha" moments that caught me off-guard. As with other posts that  I hope that this post will help you understand Terraform better, and help you make the transition from Chef or Puppet to Terraform smoother. If I could read this very post several months ago, I would have saved myself a lot of time and effort because I  misunderstood some fundamental concepts, and had to learn them the hard way.
-
-
-
-Therefore with this post I am hoping that I can, perhaps, pass down some of those "A-HA!" moments to you, and save some time while at it.
-
-Let's get started!
-
-== Before Terraform
-
-In the mid-2010s, when Terraform was just starting out, many companies finally achieved a fully automated infrastructure management with tools like Chef, Puppet, Ansible, and Saltstack.
-
-Since I am Rubyist, naturally I preferred tools like Chef and Puppet, and between these two I chose Chef because it was more developer-friendly.
-
-=== Chef and Puppet
-
-// image:../assets/images/posts/terraform/chef-vs-puppet.png[]
-
-{%
-  lightbox_image {
-    "url": "posts/terraform/chef-vs-puppet.png",
-    "title": "Chef vs Puppet",
-    "group": "terraform",
-    "a_class": "float-right m-0 ml-4 mb-4 w-100"
-  }
-%}
-
-https://www.chef.io/[Chef] is an orchestration and  infrastructure configuration tool that's based on the model of a centralized Chef Server, and many clients running as daemons on the nodes. They run every N minutes (typically 15 or 30), connect to the server, download any changes to the configuration instructions, and "applies" them (by executing each instruction in sequence).
-
-It's a responsibility of the Chef Cookbook author to ensure that the code is idempotent, and that it can be run multiple times without causing any issues. This, unfortunately, is not always the case and is difficult to enforce.
-
-=== Where Chef Comes Out Short
-
-One issue that's been reported is the "drift" of individual nodes from the recipes or even each other. This is because anyone with "root" access can login to any node and install additional packages and configure additional services, that are not part of Chef's configuration. Since in the Chef-based environment nodes typically don't recycle often such manual modifications end up stuck to the node, and are not easily discoverable.
-
-Below are some of the most common complaints about Chef:
-
- * **Manually applied changes to some instances** may lead to unexpected results which are not reproducible on other nodes, often requiring to recycle and rebuild the machine to get it back to the desired state.
-
- ** Having a DevOps team that is disciplined and follows best practices avoids most of these pitfalls. Personally I was quite happy with Chef managing our vast infrastructure that was serving up to
-5,000 requests per second from our Ruby on Rails application in 2013 (I am referring to the now-defunct company  https://www.fastly.com/customers/wanelo[Wanelo.com] where I was a CTO.)
-
- * Another problem with Chef is the fact that **Chef server is a single point of failure** and is the key component of infrastructure management as it stores the global state of the world. Should that server become inaccessible or down, the infrastructure will likely freeze at the last known configuration, and that's a best case scenario.
-
- * Yet another critique of Chef is that, while its a decent configuration management tool, it **is not really meant to provision new infrastructure**. And unfortunately provisioning new resources is now a large part of DevOps responsibilities.
-
- * Chef's "bootstrap" mechanism (which provisions nodes) is **very brittle and is based on SSH session** that runs a BASH script to install Chef client, which then connects to the server and does everything else.
- ** For cloud-based environments, this is not enough: something else must then provision virtual machines, network disk, queues, and other resources. Chef can not help here.
+* **Infrastructure Provisioning Gap**: These tools configured servers but couldn't create the underlying cloud resources (VPCs, databases, load balancers)
+* **Mutable Infrastructure**: Changes were applied to existing servers, leading to configuration drift over time
+* **Bootstrap Complexity**: Getting the initial configuration management agent installed and connected was often brittle
+* **Limited Cloud Integration**: They weren't designed to leverage cloud-native APIs for resource management
 
 == Terraform Intro
 
@@ -275,8 +144,6 @@ For example, to create a virtual instance in:
 * AWS – one must use a different resource https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance[`aws_instance`]
 
 == Terragrunt & Infrastructure as Code Repos
-
-
 
 {%
   lightbox_image {
@@ -345,12 +212,9 @@ I've skipped the very basics on how to do `plan` and `apply`, as well as `init` 
 
 Below is a very simple example of Terraform configuration file that creates an AWS EC2 instance and a security group:
 
-[%linenums,nginx]
+[source,terraform]
 ----
-#
-# Directory: ec2instance
-# File:      main.tf
-#
+
 provider "aws" {
   region = "us-west-2"
 }
@@ -381,15 +245,13 @@ resource "aws_security_group" "example" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
-
 ----
 
-[%linenums,nginx]
+
+[source,terraform]
 ----
-#
-# Directory: ec2instance
-# File:      variables.tf
-#
+# Directory: `ec2instance`
+# File: `variables.tf`
 
 variable "instance_type" {
   description = "AWS Instance Type"
@@ -411,8 +273,9 @@ What's cool about the above declaration is that can be used as a module to creat
 
 We can then use this module in another project (directory) where we would invoke it while setting its variables to the desired values:
 
-[%linenums,nginx]
+[%source,tf]
 ----
+
 module "ec2instance" {
   source = "../modules/ec2instance"
 
@@ -445,5 +308,319 @@ If the module is, say, AWS-specific, then you may also find files such as:
 
 
 == Directories, Modules, and State
+
+One of the most surprising discoveries when learning Terraform is understanding how directories, modules, and state files relate to each other. This is fundamentally different from Chef's centralized model and can catch newcomers off-guard.
+
+=== The Directory-State Relationship
+
+**Each directory containing `*.tf` files maintains its own separate state file.** This is a crucial concept that isn't immediately obvious:
+
+[%linenums,bash]
+----
+my-terraform-project/
+├── networking/
+│   ├── main.tf
+│   ├── variables.tf
+│   └── terraform.tfstate       # State for networking resources
+├── database/
+│   ├── main.tf
+│   ├── variables.tf
+│   └── terraform.tfstate       # State for database resources
+└── compute/
+    ├── main.tf
+    ├── variables.tf
+    └── terraform.tfstate       # State for compute resources
+----
+
+This means when you run `terraform apply` in the `networking/` directory, it only knows about and manages the resources defined in that directory's `*.tf` files. It has no knowledge of resources defined in `database/` or `compute/` directories.
+
+=== The Dependency Challenge
+
+This isolation creates a fundamental challenge: **How do you handle dependencies between directories?**
+
+Consider a typical infrastructure setup:
+1. **VPC and Subnets** (networking layer)
+2. **RDS Database** (needs VPC subnets)
+3. **EC2 Instances** (needs VPC subnets and database connection info)
+
+Since each directory has its own state, how does the `database/` directory know which VPC subnets were created by the `networking/` directory?
+
+=== Solution 1: Remote State Data Sources
+
+Terraform provides `terraform_remote_state` data sources to reference outputs from other state files:
+
+**networking/outputs.tf:**
+
+[%source,tf]
+----
+output "vpc_id" {
+  description = "ID of the VPC"
+  value       = aws_vpc.main.id
+}
+
+output "private_subnet_ids" {
+  description = "IDs of the private subnets"
+  value       = aws_subnet.private[*].id
+}
+----
+
+**database/main.tf:**
+
+[%linenumbers,hcl]
+====
+# Reference networking state to get VPC information
+data "terraform_remote_state" "networking" {
+  backend = "s3"
+  config = {
+    bucket = "my-terraform-state"
+    key    = "networking/terraform.tfstate"
+    region = "us-west-2"
+  }
+}
+
+resource "aws_db_subnet_group" "main" {
+  name       = "main"
+  subnet_ids = data.terraform_remote_state.networking.outputs.private_subnet_ids
+
+  tags = {
+    Name = "Main DB subnet group"
+  }
+}
+====
+
+=== The Application Order Problem
+
+With separate directories and state files, you now face the **dependency ordering problem**:
+
+1. You must apply `networking/` **before** `database/`
+2. You must apply `database/` **before** `compute/`
+3. If you need to destroy infrastructure, the order reverses
+
+**Manual Dependency Management:**
+[%linenums,bash]
+----
+# Correct application order
+cd networking/
+terraform apply
+
+cd ../database/
+terraform apply
+
+cd ../compute/
+terraform apply
+
+# Correct destruction order (reverse)
+cd compute/
+terraform destroy
+
+cd ../database/
+terraform destroy
+
+cd ../networking/
+terraform destroy
+----
+
+This manual process is error-prone and doesn't scale well for complex infrastructure with many interdependencies.
+
+=== Solution 2: Monolithic State (Not Recommended)
+
+You *could* put everything in a single directory with one state file, but this creates other problems:
+
+* **Blast radius**: Any mistake affects all infrastructure
+* **Team collaboration**: Multiple people can't work on different components simultaneously
+* **Apply time**: Every `terraform plan` checks all resources, even unchanged ones
+* **State locking**: Only one person can apply changes at a time across all infrastructure
+
+=== The Need for Dependency Management
+
+This is where the limitations of vanilla Terraform become apparent. Managing dependencies manually across multiple directories is:
+
+* **Error-prone**: Easy to apply in wrong order
+* **Time-consuming**: Manual tracking of what depends on what
+* **Fragile**: Changes in one directory can break assumptions in others
+* **Not scalable**: Becomes unmanageable with large, complex infrastructure
+
+This dependency challenge is exactly what tools like **Terragrunt** were created to solve.
+
+== Terragrunt: Solving Terraform's Dependency Problem
+
+https://terragrunt.gruntwork.io/[Terragrunt] is a thin wrapper around Terraform that provides tools for working with multiple Terraform modules. It was created by Gruntwork to address many of Terraform's limitations around:
+
+* **Dependency management** between modules
+* **DRY (Don't Repeat Yourself)** configurations  
+* **Remote state management**
+* **Locking and encryption**
+
+=== How Terragrunt Manages Dependencies
+
+Terragrunt introduces a `terragrunt.hcl` configuration file that can specify dependencies between modules:
+
+**File Structure with Terragrunt:**
+
+[%linenums,bash]
+----
+infrastructure/
+├── networking/
+│   ├── main.tf
+│   ├── variables.tf
+│   └── terragrunt.hcl
+├── database/
+│   ├── main.tf
+│   ├── variables.tf
+│   └── terragrunt.hcl         # Declares dependency on networking
+└── compute/
+    ├── main.tf
+    ├── variables.tf
+    └── terragrunt.hcl         # Declares dependencies on networking & database
+----
+
+**networking/terragrunt.hcl:**
+
+[%linenums,hcl]
+----
+terraform {
+  source = "."
+}
+
+remote_state {
+  backend = "s3"
+  config = {
+    bucket = "my-terraform-state"
+    key    = "networking/${path_relative_to_include()}/terraform.tfstate"
+    region = "us-west-2"
+    encrypt = true
+    dynamodb_table = "terraform-locks"
+  }
+}
+----
+
+**database/terragrunt.hcl:**
+
+[%linenums,hcl]
+----
+terraform {
+  source = "."
+}
+
+# Declare dependency on networking module
+dependency "networking" {
+  config_path = "../networking"
+  
+  mock_outputs = {
+    vpc_id = "vpc-fake-id"
+    private_subnet_ids = ["subnet-fake-1", "subnet-fake-2"]
+  }
+}
+
+inputs = {
+  vpc_id = dependency.networking.outputs.vpc_id
+  subnet_ids = dependency.networking.outputs.private_subnet_ids
+}
+
+remote_state {
+  backend = "s3"
+  config = {
+    bucket = "my-terraform-state"
+    key    = "database/${path_relative_to_include()}/terraform.tfstate"
+    region = "us-west-2"
+    encrypt = true
+    dynamodb_table = "terraform-locks"
+  }
+}
+----
+
+=== Terragrunt Dependency Resolution
+
+With Terragrunt, you can now run:
+
+[%linenums,bash]
+----
+# Apply everything in correct dependency order
+terragrunt run-all apply
+
+# Destroy everything in reverse dependency order  
+terragrunt run-all destroy
+
+# Plan all modules
+terragrunt run-all plan
+----
+
+Terragrunt automatically:
+1. **Analyzes the dependency graph** across all modules
+2. **Determines the correct application order**
+3. **Applies modules in parallel** where possible (no dependencies)
+4. **Handles failures gracefully** by stopping dependent modules
+
+=== Additional Terragrunt Benefits
+
+**DRY Configuration:**
+Terragrunt can generate provider configuration, avoiding repetition:
+
+[%linenums,hcl]
+----
+# terragrunt.hcl (root level)
+generate "provider" {
+  path      = "provider.tf"
+  if_exists = "overwrite_terragrunt"
+  contents  = <<EOF
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-west-2"
+}
+EOF
+}
+----
+
+**Mock Outputs for Development:**
+The `mock_outputs` feature allows you to work on dependent modules even when dependencies aren't deployed yet.
+
+**Built-in Remote State Management:**
+Terragrunt automatically configures S3 backends with DynamoDB locking, eliminating boilerplate.
+
+=== When to Use Terragrunt
+
+**Use Terragrunt when:**
+* You have multiple Terraform modules with dependencies
+* You're working in a team environment
+* You want to avoid duplicating provider and remote state configuration
+* You need to deploy/destroy infrastructure in dependency order
+
+**Stick with vanilla Terraform when:**
+* You have simple, single-module infrastructure
+* Dependencies are minimal or easily managed manually
+* You prefer to avoid additional tooling complexity
+
+== Conclusion: From Chef's Centralization to Terraform's Distribution
+
+The journey from Chef to Terraform represents a fundamental shift in infrastructure management philosophy:
+
+**Chef's Centralized Model:**
+* Single source of truth (Chef Server)
+* Automatic discovery and configuration
+* Built-in dependency resolution
+* But: Single point of failure, mutable infrastructure, brittle bootstrapping
+
+**Terraform's Distributed Model:**
+* Declarative, immutable infrastructure
+* API-driven, no agents required
+* Isolated state per directory/module
+* But: Manual dependency management, learning curve for state management
+
+**The Terragrunt Solution:**
+* Combines Terraform's strengths with dependency management
+* Maintains the distributed, immutable benefits
+* Adds the automation and orchestration capabilities
+
+Understanding the directory-state relationship and dependency challenges in Terraform is crucial for anyone transitioning from Chef/Puppet or building complex infrastructure. While Terraform's isolated state model can seem daunting at first, tools like Terragrunt provide elegant solutions that maintain the benefits of Infrastructure as Code while solving real-world operational challenges.
+
+The key insight is recognizing that **each Terraform directory is its own isolated universe**, and planning your module structure and dependencies accordingly. This fundamental understanding will save you countless hours of debugging and frustration as you scale your infrastructure automation efforts.
 
 

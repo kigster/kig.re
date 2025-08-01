@@ -28,7 +28,7 @@ help:	   			## Prints help message auto-generated from the comments
 
 ruby:		## Installs the correct version of Ruby using rbenv and ruby-build
 		$(INSTALLER) install rbenv ruby-build || $(INSTALLER) upgrade rbenv ruby-build || true
-		cd jekyll/v2 && bash -c `curl -fsSL https://bit.ly/ruby-install-sh` -- $(RUBY_VERSION)
+		cd jekyll/v2 && bash -c "$$(curl -fsSL https://bit.ly/ruby-install-sh)" -- $(RUBY_VERSION)
 
 bundle: 	ruby ## Installs Ruby, bundle and opens the project in VSCode
 		cd $(DIR) && bundle check || bundle install --jobs 20 

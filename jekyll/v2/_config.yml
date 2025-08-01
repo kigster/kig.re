@@ -75,7 +75,7 @@ kramdown:
   hard_wrap: false
   footnote_nr: 1
   show_warnings: false
-  syntax_highlighter: rouge
+  syntax_highlighter: prism
 
 timezone: "America/Los_Angeles"
 highlighter: rouge
@@ -158,7 +158,7 @@ autopages:
     layouts:
       - 'category.html'
     title: ':cat'
-    permalink: /:year/:month/:day/:title:output_ext
+    permalink: /category/:cat
     silent: false
     slugify:
       mode: 'default'   # :cat is slugified. Modes: default, raw, pretty, ascii, latin

@@ -3,7 +3,8 @@
   "version": "0.1.1",
   "description": "Personal blog based on primula responsive jekyll theme",
   "scripts": {
-    "build": "yarn run gulp"
+    "build": "yarn run gulp",
+    "serve": "bundle check || bundle install -j 4; bundle exec rake jekyll:preview"
   },
   "repository": {
     "type": "git",
@@ -54,7 +55,6 @@
     "vinyl-fs": "^3.0.3"
   },
   "volta": {
-    "node": "22.17.1",
-    "yarn": "4.9.2"
+    "node": "22.18.0"
   }
 }
