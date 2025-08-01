@@ -49,7 +49,7 @@ function deploy.tar() {
 
   run.set-all abort-on-error
   run "cd ${SCRIPT_PATH} && find . -name 'site.tgz' -delete"
-  run "cd ${SCRIPT_PATH}/../v2 && tar cvzf site.tgz --exclude ./node_modules _site"
+  run "cd ${SCRIPT_PATH}/../v2 && tar czf site.tgz --exclude ./node_modules _site"
   local site_backup="_site.${NOW}"
   run.set-all show-output-off
   run.set-all abort-on-error
