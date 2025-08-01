@@ -164,7 +164,7 @@ It's worthwhile to say what Terraform isn't:
 * While Terraform works with pretty much any cloud these days, it is *not cloud-portable*, because HCL resource definitions are often tied to the specific cloud they belong to. For example you will find that the `aws` provider gives access to many AWS resouces, but they are all universally named with the `aws_` prefix, as not to confuse them with Azure or GCP resources: for example, `aws_instance`, `aws_security_group`, `aws_vpc`, etc.
 +
 While the language (HCL) remains the same when describing infrastructure on AWS or Google Cloud, if you do migrate from one to another you will need to redefine all of your resources via the resources of the new cloud.
-* Terraform isn't
+* Terraform isn't a configuration toolkit. you provision your resource (which can be a server, a queue, an RDS database), but for a virtual server you dont have install software on it, or start something up: the most common task done with Chef. These days people seem to be using Ansible for this purpose, once the Terraform resource is up.
 
 
 {%
@@ -178,7 +178,7 @@ lightbox_image {
 
 === Cloud Native API
 
-One of the main distinguishing aspects of Terraform compared to pretty much any other "previous-generation" DevOps automation is that `terraform` is a compiled binary executable written in Go. It's main purpose is to **leverage the rich Cloud Native APIs that are provided by the cloud providers**.
+One of the main distinguishing aspects of Terraform compared to pretty much any other "previous-generation" DevOps automation is that `terraform` is a compiled binary executable written in Go. It's main purpose is to "**leverage the rich Cloud Native APIs that are provided by the cloud providers**".
 
 For instance, for AWS Terraform will download an "aws" module which contains AWS-specific resources, together with the code that knows how to use AWS API to create, modify, and delete those resources.
 
@@ -214,7 +214,6 @@ Below is a very simple example of Terraform configuration file that creates an A
 
 [source,terraform]
 ----
-
 provider "aws" {
   region = "us-west-2"
 }
@@ -273,7 +272,7 @@ What's cool about the above declaration is that can be used as a module to creat
 
 We can then use this module in another project (directory) where we would invoke it while setting its variables to the desired values:
 
-[%source,tf]
+[source,tf]
 ----
 
 module "ec2instance" {
@@ -315,7 +314,7 @@ One of the most surprising discoveries when learning Terraform is understanding 
 
 **Each directory containing `*.tf` files maintains its own separate state file.** This is a crucial concept that isn't immediately obvious:
 
-[%linenums,bash]
+[source,bash]
 ----
 my-terraform-project/
 ├── networking/
@@ -351,7 +350,7 @@ Terraform provides `terraform_remote_state` data sources to reference outputs fr
 
 **networking/outputs.tf:**
 
-[%source,tf]
+[source,tf]
 ----
 output "vpc_id" {
   description = "ID of the VPC"
@@ -366,8 +365,8 @@ output "private_subnet_ids" {
 
 **database/main.tf:**
 
-[%linenumbers,hcl]
-====
+[source,hcl]
+----
 # Reference networking state to get VPC information
 data "terraform_remote_state" "networking" {
   backend = "s3"
@@ -386,7 +385,7 @@ resource "aws_db_subnet_group" "main" {
     Name = "Main DB subnet group"
   }
 }
-====
+----
 
 === The Application Order Problem
 
@@ -397,7 +396,8 @@ With separate directories and state files, you now face the **dependency orderin
 3. If you need to destroy infrastructure, the order reverses
 
 **Manual Dependency Management:**
-[%linenums,bash]
+
+[source,bash]
 ----
 # Correct application order
 cd networking/
@@ -457,7 +457,7 @@ Terragrunt introduces a `terragrunt.hcl` configuration file that can specify dep
 
 **File Structure with Terragrunt:**
 
-[%linenums,bash]
+[source,bash]
 ----
 infrastructure/
 ├── networking/
@@ -476,7 +476,7 @@ infrastructure/
 
 **networking/terragrunt.hcl:**
 
-[%linenums,hcl]
+[source,tf]
 ----
 terraform {
   source = "."
@@ -496,7 +496,7 @@ remote_state {
 
 **database/terragrunt.hcl:**
 
-[%linenums,hcl]
+[source,tf]
 ----
 terraform {
   source = "."
@@ -533,7 +533,7 @@ remote_state {
 
 With Terragrunt, you can now run:
 
-[%linenums,bash]
+[source,bash]
 ----
 # Apply everything in correct dependency order
 terragrunt run-all apply
@@ -546,6 +546,7 @@ terragrunt run-all plan
 ----
 
 Terragrunt automatically:
+
 1. **Analyzes the dependency graph** across all modules
 2. **Determines the correct application order**
 3. **Applies modules in parallel** where possible (no dependencies)
@@ -556,7 +557,7 @@ Terragrunt automatically:
 **DRY Configuration:**
 Terragrunt can generate provider configuration, avoiding repetition:
 
-[%linenums,hcl]
+[source,tf]
 ----
 # terragrunt.hcl (root level)
 generate "provider" {
@@ -580,20 +581,24 @@ EOF
 ----
 
 **Mock Outputs for Development:**
+
 The `mock_outputs` feature allows you to work on dependent modules even when dependencies aren't deployed yet.
 
 **Built-in Remote State Management:**
+
 Terragrunt automatically configures S3 backends with DynamoDB locking, eliminating boilerplate.
 
 === When to Use Terragrunt
 
 **Use Terragrunt when:**
+
 * You have multiple Terraform modules with dependencies
 * You're working in a team environment
 * You want to avoid duplicating provider and remote state configuration
 * You need to deploy/destroy infrastructure in dependency order
 
 **Stick with vanilla Terraform when:**
+
 * You have simple, single-module infrastructure
 * Dependencies are minimal or easily managed manually
 * You prefer to avoid additional tooling complexity
@@ -603,18 +608,21 @@ Terragrunt automatically configures S3 backends with DynamoDB locking, eliminati
 The journey from Chef to Terraform represents a fundamental shift in infrastructure management philosophy:
 
 **Chef's Centralized Model:**
+
 * Single source of truth (Chef Server)
 * Automatic discovery and configuration
 * Built-in dependency resolution
 * But: Single point of failure, mutable infrastructure, brittle bootstrapping
 
 **Terraform's Distributed Model:**
+
 * Declarative, immutable infrastructure
 * API-driven, no agents required
 * Isolated state per directory/module
 * But: Manual dependency management, learning curve for state management
 
 **The Terragrunt Solution:**
+
 * Combines Terraform's strengths with dependency management
 * Maintains the distributed, immutable benefits
 * Adds the automation and orchestration capabilities
