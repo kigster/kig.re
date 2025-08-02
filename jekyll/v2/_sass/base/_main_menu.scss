@@ -40,7 +40,7 @@ nav.navbar {
     font-family: $font-monospace-family;
     font-size: $font-monospace-size - 0.2rem;
     letter-spacing: $font-monospace-spacing;
-    font-weight: 400;
+    font-weight: $font-monospace-weight;
     position: relative;
     display: inline-block;
     width: 60px;

@@ -36,6 +36,7 @@ CSS Index
 @use "base/quizes" as *;
 @use "base/toc" as *;
 @use "base/print" as *;
+@use "base/fonts" as *;
 
 /* ################
 Banner-Area CSS
@@ -1167,7 +1168,7 @@ code {
   font-size: inherit !important;
   letter-spacing: $font-monospace-spacing !important;
   line-height: $font-monospace-line-height !important;
-  font-weight: 400;
+  font-weight: $font-monospace-weight !important;
 }
 
 body .admonitionblock table {
