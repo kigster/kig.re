@@ -56,7 +56,6 @@ const paths = {
       '_vendor/js/owl.carousel.min.js',
       '_vendor/js/owl.navigation.js',
       '_vendor/js/wow.min.js',
-      '_vendor/js/hotkeys.min.js',
       '_vendor/js/prism.js',
     ],
     sourcemaps: [

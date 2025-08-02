@@ -3,8 +3,8 @@
 *  2.Variables
 * ============================
 */
-$primary-font-size: 14.5pt;
-$primary-font-line-height: 19pt;
+$primary-font-size: 19pt;
+$primary-font-line-height: 22pt;
 $primary-font-size-small: 14pt;
 $primary-font-family: 'Dosis', 'Titillium Web', 'Corbel', 'Tahoma', sans-serif;
 
@@ -12,18 +12,18 @@ $font-family: $primary-font-family;
 $font-preamble-family: "Yanone Kaffeesatz", sans-serif;
 $font-family-serif: "Noto Serif Myanmar", serif;
 
-$font-monospace-family: "Share Tech Mono", "Consolas", "Menlo", "Monaco", monospace;
-$font-monospace-size: 1rem;
+$font-monospace-family: "Fantasque Sans Mono", "Share Tech Mono", "Consolas", "Menlo", "Monaco", monospace;
+$font-monospace-size: 1.2rem;
 $font-monospace-spacing:  -0.05rem;
-$font-monospace-line-height:  1.4rem;
+$font-monospace-line-height:  1.45rem;
 
-$h1-font-size: 70px;
-$h2-font-size: 24px;
-$font-20: 22pt;
+$h1-font-size: 50px;
+$h2-font-size: 28px;
+$font-20: 24pt;
 $smaller-font: 18pt;
-$line-height-1: 24px;
-$line-height-2: 30px;
-$line-height-3: 36px;
+$line-height-1: 54px;
+$line-height-2: 40px;
+$line-height-3: 40px;
 $font-bold: 700;
 $font-medium: 600;
 $font-normal: 400;
@@ -36,7 +36,7 @@ $hover: #fe6061;
 $font-cursive: "Zilla Slab", serif;
 $font-blockquote: "Zilla Slab", serif;
 $font-menu: "Yanone Kaffeesatz", sans-serif;
-$font-menu-size: 1.4rem;
+$font-menu-size: 1.8rem;
 
 $nav-level1: #af3030;
 $nav-level3: #ff4040;

@@ -1,76 +1,46 @@
 :favicon: /assets/images/site/favicon.png
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "ruby"]
+:page-categories: ["programming", "ruby", "cli", "rspec", "aruba"]
+:page-tags: ["ruby", "cli", "rspec", "aruba", "githuh"]
 :page-comments: true
-:page-title: "Writing command-line utilities in Ruby."
+:page-title: "How to Write Awesome CLI tools in Ruby and test them with RSpec and Aruba"
+:page-quote: This post details how to use dry-cli gem to create multi-command and sub-command CLI tools, and how to test them using RSpec and Aruba.
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/ruby/pt.png
-:page-quote: "I am prepared for the worst, but hope for the best." ― Benjamin Disraeli, British politician
-:page-tags: [github, api, gems, cli, pivotal-tracker, migration, issues]
 :icons: font
 
 You may or may not know that I love writing CLI utilities in Ruby and open-sourcing them as ruby gems. You can install a ruby gem with *gem install name* on nearly any UNIX system, including a Mac.
 
-== Git-Huh?
+== The Gem _githuh_
 
-One out of a few dozen ruby gems I authored is a neat utility called https://github.com/kigster/githuh[`githuh`] — a play on GitHub®, of course.
+One out of a few dozen ruby gems I authored is a neat utility called https://github.com/kigster/githuh[`githuh`] — a play on GitHub™, of course.
 
+[TIP]
+====
 Once you install the gem, the command https://github.com/kigster/githuh[`githuh`] will be in your path, offering a CLI interface to Github's API v3 and is an extensible utility that supports any number of commands and sub-commands with optional arguments and options.
+====
 
 I hoped to create an easy-to-extend ruby library that would let others add useful Github-related functionality and share it with others by means of this gem, by submitting a pull-request.
 
-'''
+== So What Is This Post About?
 
-A good way to kick off this post is to address the following questions:
+This post is about writing CLI tools in Ruby. It's about:
 
-* What is this https://github.com/kigster/githuh[`githuh`]?
-* Why did I write it? 
-* Can it be useful to you?
-* And, perhaps most importantly — what did I learn by writing a CLI tool in Ruby, and how can I save you some time?
+ * How using dry-cli gem makes it easy to write extensible CLI tools that accept commands, sub-commands, command-specific arguments and options.
+ * How to test CLI tools using RSpec and Aruba.
+ * How to use Aruba's in-process mode to speed up your test suite.
+ * How to use the `dry-cli` gem to create multi-command and sub-command CLI tools.
+ * And least importantly — what the gem 'githuh' does, perhaps you might need it once day.
 
-First of all, `githuh` is a CLI tool — a command-line interface program. You run it in the Terminal, pass it arguments and flags, and it does the thing you want it to do.
+=== Why _dry-cli_?
 
 When you write CLI tools, you generally want to use a library that performs argument parsing and the "help message" generation automatically. Ruby has plenty of those, from the standard library's `optparse,` to Chef's `Slop,` `Thor,` and a more recent newcomer — `Dry::CLI.`
 
 I am a big fan of the https://dry-rb.org[Dry-Rb collection of gems, target="_blank"], and so I have been trying to use https://github.com/dry-rb/dry-cli[Dry-CLI] gem for some time and across several projects. Despite a few https://github.com/dry-rb/dry-cli/pull/54[small hiccups], this is perhaps the best and most versatile CLI framework I found. Should you be starting a new CLI tool today — it's the one I would recommend.
 
-=== What can `githuh` do for you?
-
-`Githuh` is a CLI tool for interfacing with Github.
-
-At the moment, it offers only two useful features:
-
-== How to Auto-Generate "List of Prior Inventions" based on your Open Source Repos
-
-=== Command `githuh repo list`
-
-It can generate a markdown file listing all of your own "source" repositories on Github, suitable for supplying your potential employer with a https://github.com/kigster/githuh#12-repo-list[list of prior inventions]. Most of the tech companies are asking for it these days in employment contracts.
-
-[source,bash]
-----
-$ gem install githuh --no-doc
-$ githuh repo list --api-token=NNNN \
-    --format=markdown \
-    --file=inventions.md
-----
-
-== How to Import Github Issues into Pivotal Tracker as Stories
-
-=== Command `githuh issue export`
-
-NOTE: This functionality was written to migrate a bunch of Github Issues into Pivotal Tracker, using PT's CSV Import feature.
-
-This command allows you to https://github.com/kigster/githuh#11-issue-export[export Github Issues] from a Github repo/project into to a CSV file, so that it can be imported into a https://www.pivotaltracker.com/[Pivotal Tracker] — arguably, the most streamlined tool for software development project management out there.
-
-[source,bash]
-----
-$ gem install githuh --no-doc
-$ githuh issue export kigster/simple-feed \
-   --api-token=NNN \
-   --file=simple-feed.issues.csv
-----
+==== Using Commands and Sub-Commands
 
 `Githuh` uses commands and sub-commands, which have arguments and options.
 
@@ -95,7 +65,7 @@ Options:
   --api-token=VALUE    # Github API token; if not given, user.token is read from ~/.gitconfig
 ----
 
-== Developing and Testing CLI scripts in Ruby
+== Developing and Testing CLI scripts in Ruby using RSpec and Aruba
 
 One of the challenges of writing CLI tools is automated testing.
 
@@ -340,6 +310,48 @@ module Commands
   end
 end
 ```
+
+== What can `githuh` CLI do for you?
+
+* Why did I write it? 
+
+`Githuh` is a CLI tool for interfacing with Github's API.
+
+At the moment, it offers only two useful features:
+
+1. It can generate a list of your open source projects, suitable for supplying your potential employer with a list of prior inventions.
+
+2. It can export Github Issues into a CSV file, so that it can be imported into a Pivotal Tracker (which, as of this update, is no longer available).
+
+== How to Auto-Generate "List of Prior Inventions" based on your Open Source Repos
+
+=== Command `githuh repo list`
+
+It can generate a markdown file listing all of your own "source" repositories on Github, suitable for supplying your potential employer with a https://github.com/kigster/githuh#12-repo-list[list of prior inventions]. Most of the tech companies are asking for it these days in employment contracts.
+
+[source,bash]
+----
+$ gem install githuh --no-doc
+$ githuh repo list --api-token=NNNN \
+    --format=markdown \
+    --file=inventions.md
+----
+
+== How to Import Github Issues into Pivotal Tracker as Stories
+
+=== Command `githuh issue export`
+
+NOTE: This functionality was written to migrate a bunch of Github Issues into Pivotal Tracker, using PT's CSV Import feature.
+
+This command allows you to https://github.com/kigster/githuh#11-issue-export[export Github Issues] from a Github repo/project into to a CSV file, so that it can be imported into a https://www.pivotaltracker.com/[Pivotal Tracker] — arguably, the most streamlined tool for software development project management out there.
+
+[source,bash]
+----
+$ gem install githuh --no-doc
+$ githuh issue export kigster/simple-feed \
+   --api-token=NNN \
+   --file=simple-feed.issues.csv
+----
 
 == Summary
 

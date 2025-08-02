@@ -109,6 +109,8 @@ h3 {
     margin-bottom: 20px;
 
     h2 {
+      line-height: 85px !important;
+      font-size: 80px !important;
       margin-left: 50px;
       margin-top: 60px;
       margin-bottom: 20px;
@@ -275,7 +277,7 @@ input[type="search"] {
   }
 }
 
-.headerr-image img {
+.header-image img {
   width: 50% !important;
   border-radius: 15px;
   padding: 0;
@@ -301,7 +303,7 @@ input[type="search"] {
         }
       }
 
-      .headerr-image {
+      .header-image {
         width: 100%;
 
         img {
