@@ -1,0 +1,42 @@
+<!-- Post Sidebar -->
+<nav class="post-sidebar" id="post-sidebar">
+  <div class="sidebar-header">
+    <h3>Posts</h3>
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Close sidebar">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  
+  <div class="sidebar-content">
+    {% for post in site.posts %}
+    <div class="post-item">
+      <div class="post-header">
+        <button class="expand-btn" data-post-id="{{ forloop.index }}" aria-expanded="false">+</button>
+        <a href="{{ post.url }}" class="post-title-link">
+          <span class="post-date">{{ post.date | date: '%b %Y' }}</span>
+          <span class="post-title">{{ post.title }}</span>
+        </a>
+      </div>
+      
+      <div class="post-abstract" id="abstract-{{ forloop.index }}">
+        {% if post.description %}
+          <p>{{ post.description }}</p>
+        {% elsif post.excerpt %}
+          <p>{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
+        {% else %}
+          <p>{{ post.content | strip_html | truncatewords: 50 }}</p>
+        {% endif %}
+        <a href="{{ post.url }}" class="post-read-action"><i class="fa-solid fa-info-circle"></i>&nbsp; read ❯ </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</nav>
+
+<!-- Sidebar Toggle Button (when closed) -->
+<button class="sidebar-open-btn" id="sidebar-open-btn" aria-label="Open posts sidebar">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>

@@ -102,5 +102,93 @@
     "Show me the answer!",
     "Hide the solution..."
   );
+
+  // Post Sidebar Functionality
+  class PostSidebar {
+    constructor() {
+      this.sidebar = $('#post-sidebar');
+      this.openBtn = $('#sidebar-open-btn');
+      this.closeBtn = $('#sidebar-toggle');
+      this.overlay = $('#sidebar-overlay');
+      this.expandBtns = $('.expand-btn');
+      
+      this.init();
+    }
+
+    init() {
+      this.bindEvents();
+      this.handleResponsive();
+      $(window).on('resize', () => this.handleResponsive());
+    }
+
+    bindEvents() {
+      // Open sidebar
+      this.openBtn.on('click', () => this.openSidebar());
+      
+      // Close sidebar
+      this.closeBtn.on('click', () => this.closeSidebar());
+      this.overlay.on('click', () => this.closeSidebar());
+      
+      // Toggle abstracts
+      this.expandBtns.on('click', (e) => this.toggleAbstract(e));
+      
+      // Close on escape key
+      $(document).on('keydown', (e) => {
+        if (e.key === 'Escape' && this.sidebar.hasClass('open')) {
+          this.closeSidebar();
+        }
+      });
+    }
+
+    openSidebar() {
+      if (window.innerWidth >= 1000) {
+        this.sidebar.addClass('open');
+        this.overlay.addClass('active');
+        $('body').addClass('sidebar-open');
+      }
+    }
+
+    closeSidebar() {
+      this.sidebar.removeClass('open');
+      this.overlay.removeClass('active');
+      $('body').removeClass('sidebar-open');
+    }
+
+    toggleAbstract(e) {
+      e.preventDefault();
+      const btn = $(e.target);
+      const postId = btn.data('post-id');
+      const abstract = $('#abstract-' + postId);
+      const isExpanded = btn.attr('aria-expanded') === 'true';
+      
+      // Close all other abstracts first
+      this.closeAllAbstracts();
+      
+      if (!isExpanded) {
+        abstract.addClass('expanded');
+        btn.text('−').attr('aria-expanded', 'true');
+      }
+    }
+
+    closeAllAbstracts() {
+      $('.post-abstract').removeClass('expanded');
+      $('.expand-btn').text('+').attr('aria-expanded', 'false');
+    }
+
+    handleResponsive() {
+      if (window.innerWidth < 1000) {
+        this.closeSidebar();
+        this.sidebar.hide();
+        this.openBtn.hide();
+      } else {
+        this.sidebar.show();
+        this.openBtn.show();
+      }
+    }
+  }
+
+  // Initialize post sidebar
+  new PostSidebar();
+
 })(jQuery);
 

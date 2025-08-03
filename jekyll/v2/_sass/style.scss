@@ -37,6 +37,7 @@ CSS Index
 @use "base/toc" as *;
 @use "base/print" as *;
 @use "base/fonts" as *;
+@use "base/post_sidebar" as *;
 
 /* ################
 Banner-Area CSS
@@ -305,7 +306,8 @@ Footer-area Css Here
 
   .footer-text {
     @include tablet {
-      text-align: left !important;
+      text-align: center;
+      font-size: 1rem;
     }
 
     a {
@@ -912,6 +914,26 @@ Authors-area css
     align-items: baseline;
     width: 100%;
     height: auto;
+  }
+
+  a.post-category-link {
+    display: inline-block;
+    padding: 0.5rem;
+    margin: 0.1rem 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #555;
+    border-radius: 0.3rem;
+    background-color: rgba(255, 204, 0, 0.761) !important;
+    border: 1px solid rgba(207, 166, 2, 0.761) !important;
+
+    &:hover {
+      background-color: rgba(255, 119, 0, 0.9) !important;
+    }  
+    
+    &:active {
+      background-color: rgb(255, 208, 0) !important;
+    }
   }
 }
 
