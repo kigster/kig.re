@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collapsible Table of Contents Example</title>
+    <style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+        .container {
+          display: flex;
+          max-width: 1200px;
+          margin: 0 auto;
+          gap: 2rem;
+        }
+
+        .content {
+          flex: 1;
+          max-width: 800px;
+        }
+
+        .toc-container {
+          width: min(400px, 30%);
+          position: sticky;
+          top: 20px;
+          align-self: flex-start;
+          max-height: calc(100vh - 40px);
+          overflow-y: auto;
+          border: 1px solid #e1e1e1;
+          border-radius: 8px;
+          padding: 1rem;
+          background: #f9f9f9;
+        }
+
+        .toc-title {
+          font-weight: bold;
+          font-size: 1.1em;
+          margin-bottom: 1rem;
+          color: #333;
+        }
+
+        .toc-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+
+        .toc-item {
+          margin: 0;
+        }
+
+        .toc-item.h2 {
+          margin-bottom: 0.5rem;
+        }
+
+        .toc-item.h3 {
+          margin-left: 28px;
+          margin-bottom: 0.25rem;
+        }
+
+        .toc-item.h4 {
+          margin-left: 38px;
+          margin-bottom: 0.25rem;
+        }
+
+        .toc-item.h5 {
+          margin-left: 48px;
+          margin-bottom: 0.25rem;
+        }
+
+        .toc-item.h6 {
+          margin-left: 58px;
+          margin-bottom: 0.25rem;
+        }
+
+        .toc-link {
+          display: block;
+          color: #666;
+          text-decoration: none;
+          padding: 0.25rem 0;
+          border-radius: 4px;
+          font-size: 0.9em;
+          transition: color 0.2s ease;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .toc-link:hover {
+          color: #0066cc;
+          background-color: #f0f0f0;
+        }
+
+        .toc-item.h2 .toc-link {
+          font-weight: 600;
+          color: #333;
+          font-size: 1em;
+        }
+
+        .expand-btn {
+          background: #f0f0f0;
+          border: 1px solid #ddd;
+          font-size: 0.9em;
+          cursor: pointer;
+          padding: 2px 6px;
+          margin-right: 0.5rem;
+          color: #333;
+          width: 20px;
+          height: 20px;
+          text-align: center;
+          font-family: monospace;
+          border-radius: 3px;
+          font-weight: bold;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s ease;
+        }
+
+        .expand-btn:hover {
+          background: #e0e0e0;
+          border-color: #bbb;
+          color: #0066cc;
+        }
+
+        .expand-btn:active {
+          background: #d0d0d0;
+        }
+
+        .toc-subsection {
+          display: none;
+          margin-top: 0.25rem;
+        }
+
+        .toc-subsection.expanded {
+          display: block;
+        }
+
+        .h2-container {
+          border-bottom: 1px solid #eee;
+          padding-bottom: 0.5rem;
+          margin-bottom: 0.5rem;
+          transition: background-color 0.2s ease;
+          border-radius: 4px;
+          padding: 0.5rem;
+        }
+
+        .h2-container:last-child {
+          border-bottom: none;
+          margin-bottom: 0;
+        }
+
+        .h2-container.expanded {
+          background-color: #f8f9fa;
+          border: 1px solid #e1e8ed;
+        }
+
+        /* Content styling */
+        .content h1 {
+          color: #2c3e50;
+          border-bottom: 3px solid #3498db;
+          padding-bottom: 0.5rem;
+        }
+
+        .content h2 {
+          color: #34495e;
+          margin-top: 2rem;
+          border-bottom: 2px solid #ecf0f1;
+          padding-bottom: 0.5rem;
+        }
+
+        .content h3 {
+          color: #5d6d7e;
+          margin-top: 1.5rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+          .container {
+            flex-direction: column;
+          }
+
+          .toc-container {
+            width: 100%;
+            position: static;
+            max-height: none;
+            order: -1;
+          }
+        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Table of Contents -->
+      <nav class="toc-container">
+        <div class="toc-title">Table of Contents</div>
+        <ul class="toc-list" id="tocList">
+          <!-- Will be populated by JavaScript -->
+        </ul>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="content">
+        <h1>Discovering Terraform for DevOps Engineers</h1>
+
+        <h2 id="the_dev_against_the_ops_problem">The Dev Against the Ops Problem</h2>
+        <p>This brings us to the conversation about DevOps, because I saw how it was born in front of own eyes out of the real pain that I remember clearly, like it was yesterday.</p>
+
+        <h3 id="the_war_between_dev_ops">The War between Dev & Ops</h3>
+        <p>If you were hired as an Operations Engineer — your job was to procure hardware, install it at the data-center, configure the networking and firewalls...</p>
+
+        <h2 id="devops_what_do_we_want_from_it">DevOps — What Do We Want From It?</h2>
+        <p>DevOps movement coincided with the general availability of public cloud. The cloud removed the need to manage anything in the data center...</p>
+
+        <h3 id="reaching_devops_nirvana">Reaching DevOps Nirvana</h3>
+        <p>In the years 2012-2015 when I was a CTO at Wanelo we went all the way Chef.</p>
+
+        <h3 id="what_chef_was_great_at">What "Chef" was Great At</h3>
+        <p>As it turned out, having a central database of all of your servers, their roles, and cookbooks...</p>
+
+        <h3 id="where_chef_lacked">Where Chef Lacked</h3>
+        <p>One big complaint about Chef is that it mutates infrastructure. Chef runs once every 30 minutes...</p>
+
+        <h2 id="why_configuration_management_tools_fell_short">Why Configuration Management Tools Fell Short</h2>
+        <p>Configuration management tools like Chef and Puppet had several limitations for modern cloud infrastructure...</p>
+
+        <h2 id="terraform_intro">Terraform Intro</h2>
+        <p>Hopefully you already know the basics: that Terraform is a tool for building, changing, and versioning infrastructure...</p>
+
+        <h3 id="terraform_providers">Terraform Providers</h3>
+        <p>We'll build out a diagram that, hopefully, will assist in understanding how Terraform fits into the picture.</p>
+
+        <h3 id="terraform_is_not_cloud_agnostic">Terraform is Not Cloud Agnostic</h3>
+        <p>For example, to create a virtual instance in different clouds...</p>
+
+        <h2 id="terragrunt_infrastructure_as_code_repos">Terragrunt & Infrastructure as Code Repos</h2>
+        <p>What Terraform is Not</p>
+
+        <h3 id="what_terraform_is_not">What Terraform is Not</h3>
+        <p>It's worthwhile to say what Terraform isn't...</p>
+
+        <h3 id="cloud_native_api">Cloud Native API</h3>
+        <p>One of the main distinguishing aspects of Terraform compared to pretty much any other "previous-generation" DevOps automation...</p>
+
+        <h4 id="terraform_state">Terraform State</h4>
+        <p>Terraform keeps track of the state of the infrastructure it manages...</p>
+
+        <h2 id="directories_modules_and_state">Directories, Modules, and State</h2>
+        <p>One of the most surprising discoveries when learning Terraform is understanding how directories, modules, and state files relate to each other...</p>
+
+        <h3 id="the_directory_state_relationship">The Directory-State Relationship</h3>
+        <p>Each directory containing *.tf files maintains its own separate state file...</p>
+
+        <h3 id="the_dependency_challenge">The Dependency Challenge</h3>
+        <p>This isolation creates a fundamental challenge: How do you handle dependencies between directories?</p>
+
+        <h4 id="solution_1_remote_state_data_sources">Solution 1: Remote State Data Sources</h4>
+        <p>Terraform provides terraform_remote_state data sources to reference outputs from other state files...</p>
+
+        <h4 id="the_application_order_problem">The Application Order Problem</h4>
+        <p>With separate directories and state files, you now face the dependency ordering problem...</p>
+
+        <h4 id="solution_2_monolithic_state">Solution 2: Monolithic State (Not Recommended)</h4>
+        <p>You could put everything in a single directory with one state file, but this creates other problems...</p>
+
+        <h3 id="the_need_for_dependency_management">The Need for Dependency Management</h3>
+        <p>This is where the limitations of vanilla Terraform become apparent...</p>
+
+        <h2 id="terragrunt_solving_terraforms_dependency_problem">Terragrunt: Solving Terraform's Dependency Problem</h2>
+        <p>Terragrunt is a thin wrapper around Terraform that provides tools for working with multiple Terraform modules...</p>
+
+        <h3 id="how_terragrunt_manages_dependencies">How Terragrunt Manages Dependencies</h3>
+        <p>Terragrunt introduces a terragrunt.hcl configuration file that can specify dependencies between modules...</p>
+
+        <h3 id="terragrunt_dependency_resolution">Terragrunt Dependency Resolution</h3>
+        <p>With Terragrunt, you can now run automated commands...</p>
+
+        <h3 id="additional_terragrunt_benefits">Additional Terragrunt Benefits</h3>
+        <p>DRY Configuration: Terragrunt can generate provider configuration, avoiding repetition...</p>
+
+        <h4 id="mock_outputs_for_development">Mock Outputs for Development</h4>
+        <p>The mock_outputs feature allows you to work on dependent modules...</p>
+
+        <h4 id="built_in_remote_state_management">Built-in Remote State Management</h4>
+        <p>Terragrunt automatically configures S3 backends with DynamoDB locking...</p>
+
+        <h3 id="when_to_use_terragrunt">When to Use Terragrunt</h3>
+        <p>Use Terragrunt when you have multiple Terraform modules with dependencies...</p>
+
+        <h2 id="conclusion_from_chefs_centralization_to_terraforms_distribution">Conclusion: From Chef's Centralization to Terraform's Distribution</h2>
+        <p>The journey from Chef to Terraform represents a fundamental shift in infrastructure management philosophy...</p>
+
+        <h3 id="chefs_centralized_model">Chef's Centralized Model</h3>
+        <p>Single source of truth (Chef Server), automatic discovery and configuration...</p>
+
+        <h3 id="terraforms_distributed_model">Terraform's Distributed Model</h3>
+        <p>Declarative, immutable infrastructure, API-driven, no agents required...</p>
+
+        <h3 id="the_terragrunt_solution">The Terragrunt Solution</h3>
+        <p>Combines Terraform's strengths with dependency management...</p>
+      </main>
+    </div>
+
+    <script>
+      class CollapsibleTOC {
+        constructor() {
+          this.tocList = document.getElementById('tocList');
+          this.init();
+        }
+
+        init() {
+          this.generateTOC();
+        }
+
+        generateTOC() {
+          const headings = document.querySelectorAll('.content h2, .content h3, .content h4, .content h5');
+          const tocStructure = this.buildTOCStructure(headings);
+          this.renderTOC(tocStructure);
+        }
+
+        buildTOCStructure(headings) {
+          const structure = [];
+          let currentH2 = null;
+
+          headings.forEach(heading => {
+            const level = parseInt(heading.tagName.charAt(1));
+            const id = heading.id || this.generateId(heading.textContent);
+            const text = heading.textContent;
+
+            if (level === 2) {
+              currentH2 = {
+                level,
+                id,
+                text,
+                children: []
+              };
+              structure.push(currentH2);
+            } else if (currentH2 && level > 2) {
+              currentH2.children.push({
+                level,
+                id,
+                text
+              });
+            }
+          });
+
+          return structure;
+        }
+
+        generateId(text) {
+          return text.toLowerCase()
+            .replace(/[^\w\s-]/g, '')
+            .replace(/\s+/g, '_');
+        }
+
+        renderTOC(structure) {
+          this.tocList.innerHTML = '';
+
+          structure.forEach(h2Item => {
+            const h2Container = document.createElement('div');
+            h2Container.className = 'h2-container';
+
+            const h2Li = document.createElement('li');
+            h2Li.className = 'toc-item h2';
+
+            const h2Link = document.createElement('a');
+            h2Link.href = `#${h2Item.id}`;
+            h2Link.className = 'toc-link';
+            h2Link.textContent = h2Item.text;
+
+            if (h2Item.children.length > 0) {
+              const expandBtn = document.createElement('button');
+              expandBtn.className = 'expand-btn';
+              expandBtn.textContent = '+';
+              expandBtn.setAttribute('aria-expanded', 'false');
+              expandBtn.setAttribute('aria-label', `Toggle ${h2Item.text} subsections`);
+              expandBtn.title = 'Click to expand subsections';
+
+              const headerContainer = document.createElement('div');
+              headerContainer.style.display = 'flex';
+              headerContainer.style.alignItems = 'center';
+
+              const subsectionDiv = document.createElement('div');
+              subsectionDiv.className = 'toc-subsection';
+
+              const subsectionList = document.createElement('ul');
+              subsectionList.className = 'toc-list';
+
+              h2Item.children.forEach(child => {
+                const childLi = document.createElement('li');
+                childLi.className = `toc-item h${child.level}`;
+
+                const childLink = document.createElement('a');
+                childLink.href = `#${child.id}`;
+                childLink.className = 'toc-link';
+                childLink.textContent = child.text;
+
+                childLi.appendChild(childLink);
+                subsectionList.appendChild(childLi);
+              });
+
+              subsectionDiv.appendChild(subsectionList);
+
+              expandBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.toggleSection(expandBtn, subsectionDiv);
+              });
+
+              headerContainer.appendChild(expandBtn);
+              headerContainer.appendChild(h2Link);
+              h2Li.appendChild(headerContainer);
+              h2Container.appendChild(h2Li);
+              h2Container.appendChild(subsectionDiv);
+            } else {
+              const emptyBtn = document.createElement('div');
+              emptyBtn.className = 'expand-btn';
+              emptyBtn.style.cursor = 'default';
+              emptyBtn.style.opacity = '0.3';
+
+              const headerContainer = document.createElement('div');
+              headerContainer.style.display = 'flex';
+              headerContainer.style.alignItems = 'center';
+
+              headerContainer.appendChild(emptyBtn);
+              headerContainer.appendChild(h2Link);
+              h2Li.appendChild(headerContainer);
+              h2Container.appendChild(h2Li);
+            }
+
+            this.tocList.appendChild(h2Container);
+          });
+        }
+
+        toggleSection(button, subsectionDiv) {
+          const isExpanded = subsectionDiv.classList.contains('expanded');
+          const h2Container = button.closest('.h2-container');
+
+          // Close all other expanded sections first
+          this.closeAllSections();
+
+          if (!isExpanded) {
+            subsectionDiv.classList.add('expanded');
+            h2Container.classList.add('expanded');
+            button.textContent = '−';
+            button.setAttribute('aria-expanded', 'true');
+          }
+        }
+
+        closeAllSections() {
+          const allSubsections = this.tocList.querySelectorAll('.toc-subsection');
+          const allButtons = this.tocList.querySelectorAll('button.expand-btn');
+          const allContainers = this.tocList.querySelectorAll('.h2-container');
+
+          allSubsections.forEach(subsection => {
+            subsection.classList.remove('expanded');
+          });
+
+          allButtons.forEach(button => {
+            button.textContent = '+';
+            button.setAttribute('aria-expanded', 'false');
+          });
+
+          allContainers.forEach(container => {
+            container.classList.remove('expanded');
+          });
+        }
+      }
+
+      // Initialize the collapsible TOC when the DOM is loaded
+      document.addEventListener('DOMContentLoaded', () => {
+        new CollapsibleTOC();
+      });
+
+      // Smooth scrolling for anchor links
+      document.addEventListener('click', (e) => {
+        if (e.target.matches('a[href^="#"]')) {
+          e.preventDefault();
+          const targetId = e.target.getAttribute('href').substring(1);
+          const targetElement = document.getElementById(targetId);
+
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

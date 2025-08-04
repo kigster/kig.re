@@ -46,6 +46,7 @@ const paths = {
   js: {
     src: [
       '_vendor/js/jquery-3.4.1.min.js',
+      '_vendor/js/hotkeys.min.js',
       '_vendor/js/jquery.fitvids.js',
       '_vendor/js/jquery.waypoints.min.js',
       '_vendor/js/popper.min.js',

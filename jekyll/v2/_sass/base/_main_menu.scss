@@ -40,20 +40,26 @@ nav.navbar {
     font-family: $font-monospace-family;
     font-size: $font-monospace-size - 0.2rem;
     letter-spacing: $font-monospace-spacing;
-    font-weight: 400;
+    font-weight: $font-monospace-weight;
     position: relative;
     display: inline-block;
-    width: 60px;
+    width: 70px;
     padding: 0;
     margin-left: -15px;
+    white-space: nowrap;
+    vertical-align: middle;
     border-right: 1px solid #eee;
   }
 
   .post-title {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    vertical-align: middle;
     padding: 0;
     margin: 0 0 0 10px;
     font-family: $font-menu;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     line-height: 1.4rem;
     font-weight: 400;
   }

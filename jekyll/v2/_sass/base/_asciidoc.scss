@@ -199,8 +199,10 @@ table.tableblock #preamble > .sectionbody > [class="paragraph"]:first-of-type p 
 .sectionbody .admonitionblock > table {
   td.content {
     background-color: #fefff7ec;
+    color: #777;
     width: 100%;
-    font-size: 1.1rem !important;
+    font-size: 1.4rem !important;
+    line-height: 1.5rem !important;
     font-family: "Barlow Condensed", $font-family, sans-serif;  
     font-weight: 400;
   }

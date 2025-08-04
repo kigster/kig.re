@@ -70,20 +70,20 @@
     <link href="https://fonts.googleapis.com/css2?Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Dosis:wght@200..800&display=swap" rel="stylesheet">
     <!-- JAVASCRIPTS -->
     <!-- Newrelic Browser Lite -->
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/newrelic.min.js?t={{ now }}&r={{ random }}" ></script>
+    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/newrelic.min.js?t={{ now }}&r={{ random }}" async ></script>
     <!-- font-awesome -->
-    <script crossorigin="anonymous" src="https://kit.fontawesome.com/09a9169bd2.js"></script>
+    <script crossorigin="anonymous" src="https://kit.fontawesome.com/09a9169bd2.js" async></script>
     <!-- gulp:js -->
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/site.min.js?t={{ now }}&r={{ random }}"></script>
+    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/site.min.js?t={{ now }}&r={{ random }}" defer></script>
     <!-- endgulp -->
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/disquss_embed.js" data-dojo-config="usePlainJson: true, isDebug: false"></script>
-    <script type="text/javascript">
+    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/disquss_embed.js" data-dojo-config="usePlainJson: true, isDebug: false" defer></script>
+    <script type="text/javascript" defer>
       window.dojoRequire(["mojo/signup-forms/Loader"], function (L) {
         L.start({ baseUrl: "mc.us19.list-manage.com", uuid: "ab7fddab964c6ba596338bf84", lid: "d7802cdf53", uniqueMethods: true });
       });
     </script>
     <!-- Amplitude -->
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/amplitude.min.js?t={{ now }}&r={{ random }}"></script>
+    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/amplitude.min.js?t={{ now }}&r={{ random }}" defer></script>
   </head>
   <body
     class="{%- if page.layout == 'post' %}post-template{%- endif %}{%- if page.url == '/index.html' %} home-template{%- endif%}{%- if page.layout == 'tag_page' %} tag-template{%- endif%}{%- if page.parmalink %} page-template {%- endif %}"
@@ -94,8 +94,9 @@
       {% include header.html %}
     </header>
     <div class="clearfix"></div>
+    {% include post_sidebar.html %}
     {{ content }} {% include footer.html %}
-    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/app.js?t={{ now }}&r={{ random }}"></script>
+    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/app.js?t={{ now }}&r={{ random }}" defer></script>
     {% include analytics.html %}
   </body>
 </html>

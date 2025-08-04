@@ -1,0 +1,305 @@
+/**
+ * Post Sidebar Styles
+ */
+@use "variable" as *;
+
+// Sidebar container
+.post-sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: max(20vw, 400px);
+  height: 100vh;
+  background: #f9f9f9;
+  border-right: 1px solid #e1e1e1;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 1050;
+  transition: left 0.3s ease;
+  overflow-y: auto;
+
+  &.open {
+    left: 0;
+  }
+
+  @media (max-width: 999px) {
+    display: none !important;
+  }
+}
+
+// Sidebar header
+.sidebar-header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #e1e1e1;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+
+  h3 {
+    margin: 0;
+    font-family: $font-menu;
+    font-size: 1.4rem;
+    color: $primary-color;
+    font-weight: $font-medium;
+  }
+}
+
+// Sidebar toggle button (close)
+.sidebar-toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #666;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f0f0f0;
+    color: $primary-link;
+  }
+
+  i {
+    font-size: 1.1rem;
+  }
+}
+
+// Sidebar content
+.sidebar-content {
+  padding: 0;
+}
+
+// Post items
+.post-item {
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: #f8f9fa !important;
+  }
+}
+
+// Post header (title + expand button)
+.post-header {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.75rem;
+  gap: 0.5rem;
+}
+
+// Expand button (based on examples/menu.html)
+.expand-btn {
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  color: #333;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  font-family: monospace;
+  border-radius: 3px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-top: 2px;
+
+  &:hover {
+    background: #e0e0e0;
+    border-color: #bbb;
+    color: $primary-link;
+  }
+
+  &:active {
+    background: #d0d0d0;
+  }
+}
+
+// Post title link
+a.post-title-link {
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+
+  span.post-title:hover {
+    text-decoration: underline;
+    color: $primary-link;
+  }
+
+  .post-date {
+    text-decoration: none !important;
+  }
+}
+
+// Post date
+.post-date {
+  display: block;
+  font-size: 0.9rem;
+  color: #888;
+  font-weight: $font-medium;
+  margin-bottom: 0.25rem;
+  font-family: $font-menu;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none !important;
+  }
+}
+
+// Post title
+.post-title {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: $font-medium;
+  line-height: 1.3;
+  color: $primary-link;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+// Post abstract (collapsible)
+.post-abstract {
+  display: none;
+  padding: 0 0.75rem 0.75rem 0.75rem;
+  margin-left: 30px; // Align with title
+  background: rgba(255, 131, 131, 0.05) !important;
+
+  &.expanded {
+    border-radius: 0.5rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: block;
+    animation: slideDown 0.3s ease;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    margin: 0.5rem 0 0 0;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #666;
+  }
+
+  a.post-read-action {
+    padding-top: 0.5rem;
+    display: block;
+    width: 100%;
+    text-align: right;
+    font-size: 1rem;
+    color: $primary-link;
+    font-family: $font-menu;
+    font-weight: 200;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Open button (when sidebar is closed)
+.sidebar-open-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: $primary-link;
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  z-index: 1040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+
+  &:hover {
+    background: scale-color($primary-link, $lightness: -16.6666666667%) !important;
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  i {
+    font-size: 1.3rem;
+  }
+
+  @media (max-width: 999px) {
+    display: none !important;
+  }
+}
+
+// Overlay
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (max-width: 999px) {
+    display: none !important;
+  }
+}
+
+// Body adjustments when sidebar is open
+body.sidebar-open {
+  @media (min-width: 1000px) {
+    overflow: hidden;
+  }
+}
+
+// Animation for sliding down abstracts
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+
+  to {
+    opacity: 1;
+    max-height: 200px;
+  }
+}
+
+// Hide sidebar elements on smaller screens
+@media (max-width: 999px) {
+
+  .post-sidebar,
+  .sidebar-open-btn,
+  .sidebar-overlay {
+    display: none !important;
+  }
+}

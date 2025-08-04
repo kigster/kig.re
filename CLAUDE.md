@@ -42,4 +42,6 @@ In generate, the rake command `rake jekyll:preview` runs `gulp` tasks to compile
 
 ## The goal
 
-The most immediate goal is to fix the sass and page simply being able to run `gulp` in the `jekyll/v2` folder. I believe this may require porting our current SASS to the new system described in above mentioned link.
+~~The most immediate goal is to fix the sass and page simply being able to run `gulp` in the `jekyll/v2` folder. I believe this may require porting our current SASS to the new system described in above mentioned link.~~
+
+**UPDATE**: SASS compilation has been fixed and `gulp` is now working properly in the `jekyll/v2` folder.
