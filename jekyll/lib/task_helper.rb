@@ -34,7 +34,7 @@ module TaskHelper
     ],
     'Darwin' => [
       'command -v brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"',
-      "source .envrc",
+      "test -f .envrc && source .envrc",
       "command -v node && VERSION=$(node --version) && [[ ${VERSION} == v#{NODE_VERSION} ]] && echo 'Node Versions match [✔]' || echo 'Node Versions do NOT match, got ${VERSION}'",
       'rbenv install -s $(cat .ruby-version); ',
       'bundle check || bundle install -j 20'
