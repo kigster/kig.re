@@ -2,11 +2,11 @@
 :page-liquid:
 :page-author_id: 1
 :page-categories: ["devops", "cloud"]
+:page-tags: ["aws", "ec2", "ubuntu", "nvme", "nvme-io-timeout", "fsck"]
 :page-comments: true
 :page-excerpt: In this short post I describe the read-only file system issue that happened to one of our C5 hosts, and how we fixed it.
 :page-layout: post
 :page-post_image: /assets/images/posts/aws/nvme-disks.jpg
-:page-tags: ["aws", "ec2", "ubuntu"]
 :page-asciidoc_toc: true
 
 This post describes how I was able to fix the "read-only filesystem" issue on one of my C5 instances in AWS EC2.

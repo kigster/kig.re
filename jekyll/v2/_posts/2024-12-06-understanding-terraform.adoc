@@ -1,18 +1,18 @@
-:page-title: Discovering Terraform for DevOps Engineers
+:page-title: Evaluating Terraform for DevOps Engineers
 :page-author_id: 1
-:page-categories: ["devops"]
 :page-comments: true
 :page-quote: This post is a quick introduction to HashiCorp Terraform. We compare the approach to Chef and Puppet, and explain some conceptual differences that could help you migrate from Chef or Puppet to Terraform quicker.
 :page-liquid: true
 :page-layout: post
 :page-post_image: /assets/images/posts/terraform/devops.jpg
+:page-categories: ["devops"]
 :page-tags: ["terraform", "chef", "puppet", "cloud"]
 :page-asciidoc_toc: true
 :showtitle:
 :date: 2024-12-06 12:30:00 +08:00
 :icons: font
 
-Today I'd like to review some of the popular players in the DevOps automation space. Specifically, I want to chat about Terraform, and in particular some of the "gotchas" that might bite you when you start with it, especially if you come from Chef. 
+In this post we dive deep into a comparison between Terraform, Chef & Puppet, talk at length about module dependency management, see what's a simple Terraform config, and what you need to do as you scale out your infrastrucutre.
 
 I come from doing large-scale DevOps highly effectively with Chef, and I grew to like it. There, the model was based on a "centralized" architecture. **Terraform is not**. Understanding how they differ and where they are similar with help you get up to speed with Terraform, if you are already familiar with other infrastructure or configuration management software. 
 

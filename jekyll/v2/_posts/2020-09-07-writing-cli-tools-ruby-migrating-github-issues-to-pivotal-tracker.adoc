@@ -1,8 +1,8 @@
 :favicon: /assets/images/site/favicon.png
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "ruby", "cli", "rspec", "aruba"]
-:page-tags: ["ruby", "cli", "rspec", "aruba", "githuh"]
+:page-categories: ["programming", "ruby"]
+:page-tags: ["ruby", "cli", "dry-cli", "dry-rb","rspec", "aruba", "github api"]
 :page-comments: true
 :page-title: "How to Write Awesome CLI tools in Ruby and test them with RSpec and Aruba"
 :page-quote: This post details how to use dry-cli gem to create multi-command and sub-command CLI tools, and how to test them using RSpec and Aruba.

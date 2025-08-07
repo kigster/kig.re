@@ -1,13 +1,13 @@
 :favicon: /assets/images/site/favicon.png
+:page-title: "Turbo Agile™: Optimizing Efficiency of the Engineering Process for Maximum Velocity."
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "process", "agile"]
+:page-categories: ["programming", "agile-process"]
+:page-tags: ["pivotal", "tracker", "project management"]
 :page-comments: true
-:page-title: "Turbo Agile™: Optimizing Efficiency of the Engineering Process for Maximum Velocity."
 :page-layout: post
 :page-liquid: true
 :page-post_image: /assets/images/posts/agile/process-00.jpg
-:page-tags: ["pivotal", "tracker", "process", "agile", "planner", "retrospectives"]
 :icons: font
 
 This post is about a software engineering process most similar to what is practiced by Pivotal Labs consultancy, with some SCRUM sprinkled in, and with some tweaks and adjustments applied.
@@ -57,7 +57,6 @@ The process described below addresses all of the above goals, and we will point 
 
 At the heart of this is a process known as a "Story Writing and Estimation". There are https://www.thoughtworks.com/insights/blog/how-estimating-story-counts-worked-us[numerous resources] on the subject.
 
-
 === Why Estimate Stories?
 
 If you never participated in a well-oiled story estimation meeting, you may be thinking that this is an unnecessary overhead, or even a bureaucracy. If you are coding alone and your work does not affect anyone, then perhaps you are right. And yet, most of the time engineers working in teams, or groups, i.e. not in isolation -- must constantly communicate. For the team to be effective everyone needs to be on the same page. Which in turn requires an effort of some sort -- sprint planner just happens to be one of the most effective ways to address multiple desires and goals listed above at the same time.
@@ -79,7 +78,7 @@ The planner not only puts everyone on the same page with respect to the above po
 
 With this in mind, let's get to it -- in the next section we'll describe this process in detail.
 
-= Turbo Agile in a Nutshell
+== Turbo Agile in a Nutshell
 
 The Turbo Agile is really just *a software engineering process focused on constant collaboration, continuous and incremental updates and deployments, rigorous automated testing, CI/CD pipelines, and a set of very specific meetings + tools + practices.*
 

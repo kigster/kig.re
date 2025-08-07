@@ -4,13 +4,13 @@
 :page-asciidoc_toc: true
 :page-toc: true
 :page-author_id: 1
-:page-categories: ["programming", "concurrency", "ruby"]
+:page-categories: ["programming", "ruby"]
+:page-tags: ["concurrency", "activity feed", "redis", "gem", "rubygems", "social network", "twemproxy"]
 :page-comments: true
 :page-excerpt: This gem implements a flexible time-ordered activity feeds commonly used within social networking applications. As events occur, they are pushed into the Feed and distributed to all users that need to see the event. Upon the user visiting their 'feed page', a pre-populated ordered list of events is returned by the library.
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/misc/social-connections.png
-:page-tags: ["activity", "feed", "redis", "ruby-gem", "ruby", "gems", "open-source"]
 :page-title: Add a Social Activity Feed for your Site in Minutes with the simple-feed Ruby Gem
 :bl: pass:[ +]
 

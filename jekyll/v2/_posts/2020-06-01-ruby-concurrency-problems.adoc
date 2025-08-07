@@ -1,14 +1,14 @@
 :favicon: /assets/images/site/favicon.png
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "concurrency", "ruby"]
+:page-categories: ["programming", "ruby"]
+:page-tags: ["concurrency", "puma", "sidekiq", "multi-threading", "multi-process", "fibers","parallelism"]
 :page-comments: true
 :page-excerpt: "Test your understanding of how Ruby Concurrency works with these two simple multiple-choice questions."
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/concurrency/multi-process-3d.png
 :page-quote: "I love deadlines. I like the whooshing sound they make as they fly by." - Douglas Adamso
-:page-tags: [bazel, intellij, docker, build-systems, ide]
 :page-title: Test your Understanding of Ruby Concurrency
 
 :showtitle:

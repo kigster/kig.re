@@ -1,13 +1,13 @@
 :favicon: "/assets/images/site/favicon.png"
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "ruby", "rails"]
 :page-comments: true
 :page-title: "Yes! It's 2021, and Ruby 3.0, and Ruby on Rails 6.1 are alive and thriving. Are you?"
 :page-layout: post
 :page-liquid: true
+:page-categories: ["programming", "ruby"]
 :page-post_image: /assets/images/posts/rails/ruby-on-rails.png
-:page-tags: ["ruby", "rails", "software"]
+:page-tags: ["ruby", "rails", "software", "ruby on rails"]
 :icons: font
 
 The decision of which framework or language to choose from is not a simple one and rests on both the company values and project values. For simplicity's sake, we can refer to values or priorities.
@@ -53,6 +53,7 @@ NOTE: Personally, I would never use MySQL — I am a big PostgreSQL proponent fo
 
 == Summary
 
+[CAUTION]
 So, NO — **I don't think it's dying, if anything it changed from being the cool new kid on the block to a "pro" athlete that nobody can beat at the game. Yet.**
 
 Look, people thought that NodeJS would beat Rails, but the poor value system in Javascript, a heavily fragmented ecosystem, poor testing practices, and the async hell leads to unreliable code throughout. I've seen this again and again.

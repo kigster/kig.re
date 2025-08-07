@@ -1,12 +1,12 @@
 :page-title: "BackSeat Driver: Autonomous Vehicle Library for Arduino"
 :page-liquid:
 :page-author_id: 1
-:page-categories: ["hardware"]
+:page-categories: ["programming", "arduino"]
 :page-comments: true
 :page-excerpt: Back Seat Driver is a library for programming autonomous (or not) Arduino based robots. This library provides a convenient non-blocking command API to programmatically drive an autonomous vehicle. Current implementation is aimed at a 2-wheeled robot, with the two Servo motors setup opposite each other. Therefore to move the robot forward (or backward), two Servos need to rotate in the opposite direction (this is certainly true in the current version of the library, but may be more flexible in the future if need arises).
 :page-layout: post
 :page-post_image: /assets/images/posts/arduino/bot_dc_header.jpg
-:page-tags: ["robots", "arduino", "c++"]
+:page-tags: ["robots", "c++", "robotics", "autonomous", "sonar", "motion", "light"]
 :page-asciidoc_toc: true
 :showtitle:
 :icons: fontm

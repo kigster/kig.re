@@ -1,12 +1,12 @@
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming", "devops", "cloud", "databases"]
+:page-categories: ["programming", "postgresql"]
 :page-comments: true
 :page-excerpt: In this post, I'll go over some of our settings in postgresql.conf, which have been adjusted for high-performance/throughput and large RAM sizes. I would like to credit Josh Berkus and his PGExperts consultancy for providing us with timely and necessary assistance in tuning PostgreSQL these last few months.
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/postgres/animated-distributed-postgres.svg
-:page-tags: ["postgresql"]
+:page-tags: ["postgresql", "joyent", "cloud", "high-performance", "scaling", "wanelo", "zfs", "postgresql.conf"]
 :page-title: "How to configure PostgreSQL for very high read/write throughput"
 
 

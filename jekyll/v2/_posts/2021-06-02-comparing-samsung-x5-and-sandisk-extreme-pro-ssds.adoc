@@ -1,15 +1,15 @@
 :favicon: "/assets/images/site/favicon.png"
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["electronics"]
 :page-comments: true
 :page-title: "Ultra-Fast External SSD Drives: Samsung X5 vs SanDisk Extreme Pro V2"
 :page-subtitle: "A new generation of SSD drives promises speeds above 1GB/sec..."
 :page-layout: post
-:page-liquid: true
 :page-post_image: /assets/images/posts/ssds/ssds-side-by-side.png
+:page-liquid: true
 :page-post_header_image: /assets/images/posts/ssds/ssds-horizontal.png
-:page-tags: ["usb", "music", "performance", "electronics" ]
+:page-categories: ["consumer-electronics"]
+:page-tags: ["usb", "thunderbolt", "ssd", "write speed", "read speed", "performance" ]
 :icons: font
 
 In this post I wanted to document a comparison between two of the leading fastest external SSD drives I could find on Amazon -- with a price difference of nearly 2X! I wanted to see if, perhaps, the two drives were similar in performance, which would mean that I could get away with buying the much more cost-effective SanDisk.

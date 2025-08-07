@@ -1,10 +1,10 @@
 :page-author_id: 1
-:page-categories: ["programming"]
+:page-categories: ["programming", "javascript"]
 :page-comments: true
 :page-excerpt: MixMax enhances, enriches, extends (EEE!) the standard Gmail functionality with a lot of goodies, accessible from both the GUI as well as via the slash commands while composing an email.
 :page-layout: post
 :page-post_image: /assets/images/posts/mixmax/mixmax.gif
-:page-tags: ["nodejs", "mixmax"]
+:page-tags: ["nodejs", "mixmax", "gmail", "slash commands", "calendar", "polls"]
 :page-asciidoc_toc: true
 :page-title: "Mixmax And My First Nodejs App."
 :page-liquid:

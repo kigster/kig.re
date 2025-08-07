@@ -1,12 +1,12 @@
 :page-title: "Arduino IDE Alternatives"
 :page-liquid:
 :page-author_id: 1
-:page-category: "hardware"
+:page-categories: ["programming", "arduino"]
 :page-comments: true
 :page-excerpt: Review of Arduino IDE Alternatives.
 :page-layout: post
 :page-post_image: /assets/images/posts/arduino/ide-arduino-arduino.jpg
-:page-tags: ["arduino", "ide", "c++"]
+:page-tags: ["ide", "c++", "visual studio", "xcode", "eclipse"]
 :page-asciidoc_toc: true
 
 NOTE: This article was originally written in 2014. It had recently been updated for 2020.

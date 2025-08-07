@@ -1,12 +1,12 @@
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: ["programming"]
+:page-categories: ["programming", "build-systems"]
+:page-tags: ["c99", "c++", "cmake", "coding", "beginner"]
 :page-comments: true
 :page-excerpt: In this post we'll explore some of the things that a beginner C++ programmers (but not general beginner programmers) might find useful in getting quickly up to speed.
 :page-layout: post
 :page-liquid:
 :page-post_image: /assets/images/posts/cpp/c-cpp.jpg
-:page-tags: ["c++", "build-systems", "coding", "learning"]
 :page-title: "C++ Newbie Tour: Getting Started with C++ on Mac OSX"
 :page-toc: 
 :showtitle:

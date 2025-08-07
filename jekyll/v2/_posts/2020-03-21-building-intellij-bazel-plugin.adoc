@@ -1,7 +1,7 @@
 = Building IntelliJ Bazel Plugin from Sources
 :page-asciidoc_toc: true
 :page-author_id: 1
-:page-categories: [programming]
+:page-categories: [programming, build-systems]
 :page-comments: true
 :page-excerpt: "Overview of Bazel support in IntelliJ Family of products, and instructions on how to build the plugin from sources."
 :page-layout: post
