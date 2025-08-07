@@ -38,8 +38,10 @@ namespace :jekyll do
   task :generate do
     install_nodejs_dependencies
     sh 'chmod -R 755 _site/'
-    TaskHelper::Executable.new('bundle exec jekyll build', **ruby_environment).start
-    sh 'cd _site && ln -s ~/share && cd -'
+    executable = TaskHelper::Executable.new('bundle exec jekyll build', **ruby_environment)
+    executable.start
+    executable.join
+    sh 'bash -c "sleep 1 ; set -e; cd _site && pwd -P && ln ~/share ./share "'
   end
 
   desc 'Prettify HTML'
