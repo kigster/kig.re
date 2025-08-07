@@ -37,9 +37,9 @@ namespace :jekyll do
   desc 'Generate all static pages into _site folder'
   task :generate do
     install_nodejs_dependencies
+    sh 'chmod -R 755 _site/'
     TaskHelper::Executable.new('bundle exec jekyll build', **ruby_environment).start
     sh 'cd _site && ln -s ~/share && cd -'
-    sh 'chmod -R 755 _site/'
   end
 
   desc 'Prettify HTML'

@@ -23,3 +23,8 @@ task default: %w[node jekyll:preview]
 desc 'Install dependencies and generate the site into _site folder'
 task build: 'jekyll:generate'
 
+namespace :jekyll do
+  desc 'Re-render all the static pages. Wipes out _site.'
+  task :build => [ :generate ] 
+end
+
