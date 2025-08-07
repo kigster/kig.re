@@ -80,7 +80,7 @@ on in the issues or pull requests.
 The speed value passed into the APIs provided by the library are expected to be always positive,
 and expressed in percent % of the total max speed of the servos.
 
-[source,c++]
+[source,cpp]
 ----
     // puts motors into 100% speed, forward motion,
     // and immediately return from the function
@@ -89,7 +89,7 @@ and expressed in percent % of the total max speed of the servos.
 
 or
 
-[source,c++]
+[source,cpp]
 ----
    // go backwards @ 50% speed, for 1 second, and then call
    // turnAround() local function (defined elsewhere)
@@ -116,7 +116,7 @@ when specifying microseconds directly.
 Duratation based API calls, such as
 
 
-[source,c++]
+[source,cpp]
 ----
 // load specific Adapter for our motors
 #include <BackSeatDriver_TwoServoAdapter.h>
@@ -159,7 +159,7 @@ This example algorithm is setup in a just a few lines of code using C/C++ style 
 pointers used as callbacks at the end of each maneuver, but provide for a pretty effective
 obstacle avoidance strategy (but albeit a random direction).
 
-[source,c++]
+[source,cpp]
 ----
 // Define the two pins used by the two Servos attached to
 // the wheels (expected to be attached
