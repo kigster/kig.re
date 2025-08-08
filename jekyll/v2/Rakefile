@@ -25,6 +25,6 @@ task build: 'jekyll:generate'
 
 namespace :jekyll do
   desc 'Re-render all the static pages. Wipes out _site.'
-  task :build => [ :generate ] 
+  task :build => [ :'jekyll:generate' ] 
 end
 

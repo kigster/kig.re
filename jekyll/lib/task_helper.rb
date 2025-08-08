@@ -108,7 +108,7 @@ module TaskHelper
     install 'yarn' unless have_command? 'yarn'
     install 'gulp' unless have_command? 'gulp'
 
-    sh 'yarn install'
+    sh 'source ~/.bash_profile; yarn install'
   end
 
   def generate_new_post(args)
