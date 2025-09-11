@@ -14,7 +14,7 @@ const configDefaults = {
 const sdk = new HoneycombWebSDK({
   // endpoint: "https://api.eu1.honeycomb.io/v1/traces", // Send to EU instance of Honeycomb. Defaults to sending to US instance.
   debug: false, // Set to false for production environment.
-  apiKey: 'hcaik_01k4xehh8x35y9tbdsd9p0fr2jq97sb4hby9axq5a4n9spbrmkjnt92vgp', // Replace with your Honeycomb Ingest API Key.
+  apiKey: 'SynJuaS2QUAnEjfa2SCJZH', // Replace with your Honeycomb Ingest API Key.
   serviceName: 'kig.re', // Replace with your application name. Honeycomb uses this string to find your dataset when we receive your data. When no matching dataset exists, we create a new one with this name if your API Key has the appropriate permissions.
   instrumentations: [getWebAutoInstrumentations({
     // Loads custom configuration for xml-http-request instrumentation.
