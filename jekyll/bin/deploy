@@ -4,10 +4,11 @@
 
 set +xe
 
-declare -a args=("$@")
+declare -a args=()
 export args
 
-while [[ -n $* ]]; do
+while [[ -n "$*" ]]; do
+  args+=("$1")
   shift
 done
 
