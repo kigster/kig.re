@@ -13,7 +13,14 @@ export BASHMATIC_HOME="${BASHMATIC_HOME:-${HOME}/.bashmatic}"
 
 [[ -d ${BASHMATIC_HOME} ]] || bash -c "$(curl -fsSL https://bashmatic.re1.re); bashmatic-install -q"
 # shellcheck disable=1090
-source "${BASHMATIC_HOME}/init.sh"
+
+declare -a args=($@)
+
+while [[ -n $* ]]; do
+  shift
+done
+
+source "${BASHMATIC_HOME}/init"
 
 export os="${BASHMATIC_OS}"
 
@@ -136,13 +143,13 @@ function deploy.do() {
   exit 0
 }
 
-deploy.validate "$@" || 
-  return 1
-
-echo ${BASH_SOURCE[0]}
+deploy.validate "$@" || return 1
 
 if [[ $(basename ${BASH_SOURCE[0]}) == deploy ]]; then
-  deploy.do "$@"
+  deploy.do "${args[@]}
 else
   info "File was sourced in, not executed."
 fi
+
+
+
