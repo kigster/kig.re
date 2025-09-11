@@ -3,6 +3,13 @@
 
 set +xe
 
+declare -a args=($@)
+export args
+
+while [[ -n $* ]]; do
+  shift
+done
+
 # shellcheck disable=2155
 export ROOT_PATH="$(pwd)"
 export SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
@@ -14,14 +21,16 @@ export BASHMATIC_HOME="${BASHMATIC_HOME:-${HOME}/.bashmatic}"
 [[ -d ${BASHMATIC_HOME} ]] || bash -c "$(curl -fsSL https://bashmatic.re1.re); bashmatic-install -q"
 # shellcheck disable=1090
 
-declare -a args=($@)
-
-while [[ -n $* ]]; do
-  shift
-done
 
 source "${BASHMATIC_HOME}/init"
 
+[[ $1 == "-h" ]] && {
+  usage-box "deploy [ -h | -n ] © Deploys the code to production" \
+    " " " " \
+    "-n" "Dry run" \
+    "-h" "Print this help message"
+  exit 0
+}
 export os="${BASHMATIC_OS}"
 
 export REMOTE_HOST=kig.re
@@ -135,13 +144,6 @@ function deploy.do() {
   shift
 }
 
-[[ $1 == "-h" ]] && {
-  usage-box "deploy [ -h | -n ] © Deploys the code to production" \
-    " " " " \
-    "-n" "Dry run" \
-    "-h" "Print this help message"
-  exit 0
-}
 
 deploy.validate "$@" || return 1
 
