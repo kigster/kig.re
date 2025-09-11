@@ -28,9 +28,9 @@ export BASHMATIC_HOME="${BASHMATIC_HOME:-${HOME}/.bashmatic}"
 [[ -d ${BASHMATIC_HOME} ]] || bash -c "$(curl -fsSL https://bashmatic.re1.re); bashmatic-install -q"
 
 # shellcheck disable=1090,1091
-source "${BASHMATIC_HOME}/init"
+source "${BASHMATIC_HOME}/init" >/dev/null
 
-[[ $1 == "-h" ]] && {
+[[ ${args[1]} == "-h" ]] && {
   usage-box "deploy [ -h | -n ] © Deploys the code to production" \
     " " " " \
     "-n" "Dry run" \
