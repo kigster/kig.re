@@ -60,7 +60,9 @@ function deploy.tar() {
   h "Unpacking archive..."
   run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && tar xzf site.tgz'\""
   run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH}/_site && ln -nfs ~/share;'\""
-  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && rm -rf ${site_backup} site.tgz ;'\""
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && find . -name site.tgz -type f -delete -print;'\""
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && find . -name '._*' -delete -print;'\""
+  success "deploy.tar() completed."
 }
 
 function deploy.linux() {
