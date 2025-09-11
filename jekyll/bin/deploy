@@ -30,7 +30,7 @@ export BASHMATIC_HOME="${BASHMATIC_HOME:-${HOME}/.bashmatic}"
 # shellcheck disable=1090,1091
 source "${BASHMATIC_HOME}/init" >/dev/null
 
-[[ ${args[1]} == "-h" ]] && {
+[[ ${args[*]} =~ -h ]] && {
   usage-box "deploy [ -h | -n ] © Deploys the code to production" \
     " " " " \
     "-n" "Dry run" \
