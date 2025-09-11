@@ -1,4 +1,4 @@
-SC2154#!/usr/bin/env bash
+#!/usr/bin/env bash
 # vim: ft=bash
 # shellcheck disable=SC2154
 
