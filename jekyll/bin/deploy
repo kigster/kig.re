@@ -5,6 +5,7 @@ set +xe
 
 # shellcheck disable=2155
 export SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+export SCRIPT_NAME="${BASH_SOURCE[0]}"
 export PROJ=$(dirname $(dirname ${SCRIPT_PATH}))
 
 export BASHMATIC_HOME="${BASHMATIC_HOME:-${HOME}/.bashmatic}"
@@ -135,6 +136,8 @@ function deploy.do() {
 deploy.validate "$@" || 
   return 1
 
-bashmatic.run-if-subshell && 
+if [[ ${BASH_SOURCE[0]} =~ "deploy$" ]]; then
   deploy.do "$@"
- 
+else
+  info "File was sourced in, not executed."
+fi
