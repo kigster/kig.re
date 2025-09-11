@@ -138,7 +138,7 @@ deploy.validate "$@" ||
 
 echo ${BASH_SOURCE[0]}
 
-if [[ ${BASH_SOURCE[0]} =~ "deploy$" ]]; then
+if [[ $(basename ${BASH_SOURCE[0]}) == deploy ]]; then
   deploy.do "$@"
 else
   info "File was sourced in, not executed."
