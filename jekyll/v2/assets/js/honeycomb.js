@@ -1,4 +1,4 @@
-// index.js or main.js
+'use strict';
 
 // other import statements...
 import { HoneycombWebSDK } from '@honeycombio/opentelemetry-web';
