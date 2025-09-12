@@ -81,7 +81,7 @@ function deploy.tar() {
   h "Pushing the TAR ball over the wire..."
   run "scp site.tgz ${SCP_PATH}"
   h "Making a backup of the existing"
-  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && mv _site ${site_backup}'\""
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && test -d _site && mv _site ${site_backup}'\""
   h "Unpacking archive..."
   run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && tar xzf site.tgz'\""
   run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH}/_site && ln -nfs ~/share;'\""
