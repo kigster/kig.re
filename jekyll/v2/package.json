@@ -17,6 +17,7 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@honeycombio/opentelemetry-web": "^1.0.2",
     "@opentelemetry/auto-instrumentations-web": "^0.51.0",
     "global": "^4.4.0",
     "gulp": "^5.0.1",

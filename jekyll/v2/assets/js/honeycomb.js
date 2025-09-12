@@ -1,5 +1,3 @@
-'use strict';
-
 // other import statements...
 import { HoneycombWebSDK } from '@honeycombio/opentelemetry-web';
 import { getWebAutoInstrumentations } from '@opentelemetry/auto-instrumentations-web';
