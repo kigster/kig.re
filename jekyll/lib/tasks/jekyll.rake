@@ -35,9 +35,8 @@ namespace :jekyll do
   end
 
   desc 'Generate all static pages into _site folder'
-  task :generate do
+  task :generate => :clean do
     install_nodejs_dependencies
-    sh 'chmod -R 755 _site/'
     TaskHelper::Executable.new('bundle exec jekyll build', **ruby_environment).start
     require 'etc'
     sh 'cd _site && ln -s ~/share && cd -' if Etc.uname[:sysname] == "Linux"
@@ -64,7 +63,7 @@ namespace :jekyll do
   task serve: %i(clean deps watch)
 
   task :browser do
-    spawn 'sleep 30 && open http://0.0.0.0:4000'
+    spawn 'sleep 15 && open http://0.0.0.0:4000'
   end
 
   desc 'Starts Jekyll in serve --watch mode and opens the browser'

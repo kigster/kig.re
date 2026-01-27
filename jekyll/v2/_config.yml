@@ -111,6 +111,14 @@ whitelist:
   - jekyll-last-modified-at
   - jekyll-tagging-lite
 
+    # defaults:
+    #   -
+    #   scope:
+    #
+    #     path:            "/shared/**/*"
+    #    values:
+    #      sitemap:         false
+
 ###################################################################
 # Site configuration for the Jekyll 2 Pagination Gem
 ###################################################################
