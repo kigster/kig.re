@@ -78,14 +78,23 @@ function deploy.tar() {
   local site_backup="_site.${NOW}"
   run.set-all show-output-off
   run.set-all abort-on-error
-  h "Pushing the TAR ball over the wire..."
+  h3bg "Pushing the TAR ball over the wire..."
   run "scp site.tgz ${SCP_PATH}"
-  h "Making a backup of the existing"
+
+  h1bg "Making a backup of the existing"
   run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && if [[ -d _site ]]; then mv _site ${site_backup}; fi'\""
-  h "Unpacking archive..."
+
+  h2bg "Unpacking archive..."
   run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && tar xzf site.tgz'\""
   run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH}/_site && ln -nfs ~/share;'\""
-  run.set-next show-output-on
+
+  h4bg "Copying PDF downloads..."
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH}/_site && mkdir -p downloads && chmod 755 downloads'\""
+  run "cd ${SCRIPT_PATH}/../v2/downloads && scp *.pdf kig@kig.re:${PROJECT_PATH}/_site/downloads/"
+  run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH}/_site && chmod 644 downloads/*.pdf'\""
+  
+  h2bg "Deleting old files..."
+  run.set-next show-output-off
   run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && find . -name site.tgz -type f -delete -print;' 2>/dev/null\""
   run.set-next show-output-on
   run "ssh kig@kig.re \"bash -l -c 'set -x; cd ${PROJECT_PATH} && find . -name \\\"._*\\\" -delete -print;' 2>/dev/null\""
@@ -148,7 +157,7 @@ function deploy.do() {
   success "Deploy took ${bldylw}${duration}"
 }
 
-[[ $args[0] == "-n" ]] && {
+[[ ${args[0]} == "-n" ]] && {
   run.set-all dry-run-on
   shift
 }
@@ -160,6 +169,7 @@ if [[ "$(basename "${BASH_SOURCE[0]}")" == deploy ]]; then
 else
   warn "File was sourced in, not executed."
 fi
+
 
 
 
