@@ -22,6 +22,7 @@ The site is built using **Jekyll** with **AsciiDoc** as the primary content form
 │   ├── lib/              # Custom Ruby extensions and helpers
 │   └── bin/              # Build and deployment scripts
 ├── Makefile              # High-level build commands
+├── doc                   # Additional documentation
 └── README.md             # This file
 ```
 
@@ -39,10 +40,12 @@ The site is built using **Jekyll** with **AsciiDoc** as the primary content form
 **On macOS:**
 ```bash
 # Install basic tools
-brew install rbenv ruby-build nvm
+brew bundle
 
 # Install Ruby version
 cd jekyll/v2
+# use custom ruby installer
+bash -c "$(curl -fsSL https://bit.ly/ruby-install-0-2-1)" -- 3.4.1`
 rbenv install $(cat .ruby-version)
 
 # Install Node.js version  
@@ -161,6 +164,7 @@ bundle exec rake jekyll:new["Your Post Title"]
 This creates a new AsciiDoc file in `_posts/` with the proper filename and front matter.
 
 **Content Format:**
+
 - Blog posts use **AsciiDoc** format (`.adoc` files)
 - Front matter in YAML format
 - Images and assets go in `assets/images/`
